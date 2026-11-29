@@ -7,6 +7,7 @@ import { classifyBroadcast } from "./cmm.mjs";
 import { sourceHealth as describeSourceHealth } from "./source-health.mjs";
 import { projectFabricaMariaCorrection } from "./fabrica-maria-override.mjs";
 import { applyEmilianoZapataCount } from "./emiliano-zapata-count-override.mjs";
+import { applyVerifiedZacatecasCards } from "./verified-zacatecas-cards.mjs";
 
 
 /* Horas de inicio verificadas del festejo, no horas de emisión.
@@ -2607,6 +2608,9 @@ async function main() {
   }
 
   applyEmilianoZapataCount(merged);
+  for (const report of applyVerifiedZacatecasCards(merged)) {
+    if (report.status === "needs_review") console.warn("Cartel de Zacatecas requiere revisión:", report.id);
+  }
 
   if (removeJalpaNewYearGuest(merged) === "needs_review") {
     console.warn("El cartel de Año Nuevo de Jalpa requiere revisión; se deja según la fuente.");
