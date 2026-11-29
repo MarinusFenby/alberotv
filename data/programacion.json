@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-28T21:32:22.147Z",
+  "generatedAt": "2026-11-29T02:48:52.829Z",
   "degraded": true,
   "eventCount": 773,
   "bullfightingEventCount": 692,
   "programCount": 81,
   "mergeStats": {
-    "historicalCandidates": 1402,
-    "historicalPreserved": 701,
+    "historicalCandidates": 1409,
+    "historicalPreserved": 708,
     "historicalDuplicatesMerged": 701,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 81,
-    "merged": 38,
+    "added": 74,
+    "merged": 44,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
     "reschedulesApplied": 0,
@@ -27,13 +27,13 @@
     "lasVentas": 12,
     "vaDeToros": 21,
     "aplausos": 0,
-    "alToroMexico": 43
+    "alToroMexico": 42
   },
   "sourceHealth": {
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2026-11-28T21:31:33.755Z",
+      "fetchedAt": "2026-11-29T02:48:04.268Z",
       "status": "ok",
       "error": null
     },
@@ -43,19 +43,19 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2026-11-28T21:32:22.216Z"
+      "lastAttemptAt": "2026-11-29T02:48:52.915Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
       "eventCount": 12,
-      "fetchedAt": "2026-11-28T21:32:20.418Z",
+      "fetchedAt": "2026-11-29T02:48:50.479Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2026-11-28T21:31:50.022Z",
+      "fetchedAt": "2026-11-29T02:48:19.868Z",
       "status": "ok",
       "error": null
     },
@@ -63,20 +63,22 @@
       "label": "CMM",
       "eventCount": 10,
       "fetchedAt": "2026-11-28T21:31:50.061Z",
-      "status": "ok",
-      "error": null
+      "status": "degraded",
+      "error": "El lector comunica errores o cobertura incompleta.",
+      "reportedStatus": "stale",
+      "errorCount": 2
     },
     "canalExtremadura": {
       "label": "Canal Extremadura",
       "eventCount": 2,
-      "fetchedAt": "2026-11-28T21:31:55.733Z",
+      "fetchedAt": "2026-11-29T02:48:26.541Z",
       "status": "ok",
       "error": null
     },
     "mundoToro": {
       "label": "Mundotoro",
       "eventCount": 16,
-      "fetchedAt": "2026-11-28T21:32:01.076Z",
+      "fetchedAt": "2026-11-29T02:48:31.230Z",
       "status": "ok",
       "error": null
     },
@@ -117,8 +119,8 @@
     },
     "alToroMexico": {
       "label": "Al Toro México",
-      "eventCount": 43,
-      "fetchedAt": "2026-11-28T21:32:04.988Z",
+      "eventCount": 42,
+      "fetchedAt": "2026-11-29T02:48:33.288Z",
       "status": "ok",
       "error": null
     }
@@ -29871,7 +29873,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%2023%20al%2029%20de%20noviembre%20de%202026.v2.pdf",
-          "fetchedAt": "2026-11-28T21:31:55.733Z"
+          "fetchedAt": "2026-11-29T02:48:26.541Z"
         }
       ],
       "fieldSources": {
@@ -29906,7 +29908,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-28T21:32:20.418Z"
+          "fetchedAt": "2026-11-29T02:48:50.479Z"
         }
       ],
       "fieldSources": {
@@ -30016,13 +30018,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30071,7 +30073,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30111,7 +30113,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         }
       ],
       "fieldSources": {
@@ -30152,13 +30154,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30203,13 +30205,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30253,13 +30255,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30299,7 +30301,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%2023%20al%2029%20de%20noviembre%20de%202026.v2.pdf",
-          "fetchedAt": "2026-11-28T21:31:55.733Z"
+          "fetchedAt": "2026-11-29T02:48:26.541Z"
         }
       ],
       "fieldSources": {
@@ -30348,7 +30350,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30392,7 +30394,7 @@
           "name": "El Muletazo",
           "confidence": 90,
           "sourceUrl": "https://elmuletazo.com/agenda-de-toros-en-television/",
-          "fetchedAt": "2026-11-28T21:31:33.755Z"
+          "fetchedAt": "2026-11-29T02:48:04.268Z"
         }
       ],
       "fieldSources": {
@@ -30428,7 +30430,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-28T21:32:20.418Z"
+          "fetchedAt": "2026-11-29T02:48:50.479Z"
         }
       ],
       "fieldSources": {
@@ -30468,13 +30470,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30528,7 +30530,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30573,7 +30575,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30615,13 +30617,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30666,13 +30668,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30724,7 +30726,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30765,13 +30767,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30821,7 +30823,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30869,7 +30871,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30911,13 +30913,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -30961,13 +30963,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31007,7 +31009,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-28T21:32:20.418Z"
+          "fetchedAt": "2026-11-29T02:48:50.479Z"
         }
       ],
       "fieldSources": {
@@ -31051,7 +31053,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31093,13 +31095,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31144,13 +31146,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31199,7 +31201,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31240,7 +31242,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-28T21:32:01.076Z"
+          "fetchedAt": "2026-11-29T02:48:31.230Z"
         }
       ],
       "fieldSources": {
@@ -31286,7 +31288,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31323,7 +31325,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-28T21:32:20.418Z"
+          "fetchedAt": "2026-11-29T02:48:50.479Z"
         }
       ],
       "fieldSources": {
@@ -31368,7 +31370,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31415,7 +31417,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31460,7 +31462,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31507,7 +31509,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31544,7 +31546,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-28T21:32:20.418Z"
+          "fetchedAt": "2026-11-29T02:48:50.479Z"
         }
       ],
       "fieldSources": {
@@ -31589,7 +31591,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31635,7 +31637,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31683,7 +31685,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31720,7 +31722,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-28T21:32:20.418Z"
+          "fetchedAt": "2026-11-29T02:48:50.479Z"
         }
       ],
       "fieldSources": {
@@ -31764,7 +31766,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31809,7 +31811,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31858,7 +31860,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31903,7 +31905,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31948,7 +31950,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -31985,7 +31987,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-28T21:32:20.418Z"
+          "fetchedAt": "2026-11-29T02:48:50.479Z"
         }
       ],
       "fieldSources": {
@@ -32020,7 +32022,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-28T21:32:20.418Z"
+          "fetchedAt": "2026-11-29T02:48:50.479Z"
         }
       ],
       "fieldSources": {
@@ -32060,7 +32062,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -32107,7 +32109,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -32153,7 +32155,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -32190,7 +32192,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-28T21:32:20.418Z"
+          "fetchedAt": "2026-11-29T02:48:50.479Z"
         }
       ],
       "fieldSources": {
@@ -32225,7 +32227,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-28T21:32:20.418Z"
+          "fetchedAt": "2026-11-29T02:48:50.479Z"
         }
       ],
       "fieldSources": {
@@ -32269,7 +32271,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -32315,7 +32317,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -32352,7 +32354,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-28T21:32:20.418Z"
+          "fetchedAt": "2026-11-29T02:48:50.479Z"
         }
       ],
       "fieldSources": {
@@ -32396,7 +32398,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -32442,7 +32444,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -32488,7 +32490,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-28T21:32:04.988Z"
+          "fetchedAt": "2026-11-29T02:48:33.288Z"
         }
       ],
       "fieldSources": {
@@ -32525,7 +32527,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-28T21:32:20.418Z"
+          "fetchedAt": "2026-11-29T02:48:50.479Z"
         }
       ],
       "fieldSources": {
