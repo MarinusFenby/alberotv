@@ -174,6 +174,47 @@ const SOURCE_CONFIDENCE = {
   "Al Toro México": 92
 };
 
+// Cartel oficial de EMSA para un único festejo, no horario de emisión.
+const LEON_LIGHTS_IDS = new Set(["mundotoro-6534c7b41aeff8", "altoromexico-df785e7cf08816"]);
+const LEON_LIGHTS_OFFICIAL = "EMSA";
+const LEON_LIGHTS_URL = "https://www.emsa.mx/event-details/2do-festejo-en-plaza-de-toros-la-luz-corrida-de-las-luces";
+
+export function applyVerifiedLeonLightsCartel(events) {
+  const date = "2026-12-11";
+  const location = "León (Guanajuato) México";
+  const oldRoster = ["Octavio García El Payo", "David de Miranda", "Olga Casado"];
+  const newRoster = ["Octavio García El Payo", "David de Miranda", "Héctor Gutiérrez", "Olga Casado"];
+  const matches = events.filter(event => LEON_LIGHTS_IDS.has(event.id) ||
+    (event.date === date && event.location === location && event.contentType === "festejo"));
+  if (matches.length !== 1) return false;
+  const row = matches[0];
+  if (!LEON_LIGHTS_IDS.has(row.id) || row.date !== date || row.location !== location ||
+      row.contentType !== "festejo" || row.status !== "confirmed" ||
+      row.sourceLocalDate !== date || row.sourceTimeZone !== "America/Mexico_City" ||
+      row.time != null || row.breeding !== "Arroyo Zarco, San Fernando" ||
+      !["21:00", "20:00"].includes(row.sourceLocalTime) ||
+      !["Corrida de toros", "Corrida mixta"].includes(row.type) ||
+      ![oldRoster, newRoster].some(roster => JSON.stringify(row.participants) === JSON.stringify(roster))) return false;
+  const provenance = row.fieldSources || {};
+  if (row.sourceLocalTime === "20:00" && row.type === "Corrida mixta" &&
+      row.participants.length === 4 && ["type", "localTime", "participants"].every(k => provenance[k] === LEON_LIGHTS_OFFICIAL)) return false;
+  if (["type", "localTime", "participants"].some(k =>
+      provenance[k] && !["Mundotoro", "Al Toro México", LEON_LIGHTS_OFFICIAL].includes(provenance[k]))) return false;
+  events[events.indexOf(row)] = {
+    ...row,
+    sourceLocalTime: "20:00",
+    type: "Corrida mixta",
+    participants: newRoster,
+    fieldSources: { ...provenance, type: LEON_LIGHTS_OFFICIAL, localTime: LEON_LIGHTS_OFFICIAL, participants: LEON_LIGHTS_OFFICIAL },
+    sources: [...new Set([...(row.sources || []), LEON_LIGHTS_OFFICIAL])],
+    sourceDetails: [
+      ...(row.sourceDetails || []).filter(source => source.name !== LEON_LIGHTS_OFFICIAL),
+      { name: LEON_LIGHTS_OFFICIAL, confidence: 100, sourceUrl: LEON_LIGHTS_URL, fetchedAt: null }
+    ]
+  };
+  return true;
+}
+
 // Carteles fechados de Mugron publicados por Aplausos el 28/11/2026.
 const MUGRON_CARTELS_URL =
   "https://www.aplausos.es/mugron-cierra-los-carteles-de-su-tradicional-lunes-de-pascua/";
@@ -2607,6 +2648,7 @@ async function main() {
   }
 
   applyEmilianoZapataCount(merged);
+  applyVerifiedLeonLightsCartel(merged);
 
   if (removeJalpaNewYearGuest(merged) === "needs_review") {
     console.warn("El cartel de Año Nuevo de Jalpa requiere revisión; se deja según la fuente.");
