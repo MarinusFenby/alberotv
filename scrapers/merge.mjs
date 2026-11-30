@@ -215,6 +215,166 @@ export function applyVerifiedLeonLightsCartel(events) {
   return true;
 }
 
+// Parrilla fechada de CyLTV: la columna (La 7 o La 8) manda, no la ruta de la página.
+// Solo fechas confirmadas; no se infieren repeticiones semanales.
+const VERIFIED_GRANA_Y_ORO = [
+  {
+    "id": "cyltv-la7-grana-y-oro-2026-12-04-1055",
+    "title": "Grana y Oro",
+    "date": "2026-12-04",
+    "time": "10:55",
+    "source": "CyLTV",
+    "type": "Programa taurino",
+    "contentType": "programa",
+    "location": "Televisión",
+    "channel": "La 7 CyL",
+    "sourceLocalDate": "2026-12-04",
+    "sourceLocalTime": "10:55",
+    "sourceTimeZone": "Europe/Madrid",
+    "sourceLocalEndDate": "2026-12-04",
+    "sourceLocalEndTime": "11:55",
+    "status": "confirmed",
+    "televised": true,
+    "breeding": "",
+    "participants": [],
+    "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/La8Leon",
+    "eventUrl": "https://www.cyltvplay.es/player/d3badef6-d229-4a27-9609-03df3d17ca3/la7/la7"
+  },
+  {
+    "id": "cyltv-la7-grana-y-oro-2026-12-05-1245",
+    "title": "Grana y Oro",
+    "date": "2026-12-05",
+    "time": "12:45",
+    "source": "CyLTV",
+    "type": "Programa taurino",
+    "contentType": "programa",
+    "location": "Televisión",
+    "channel": "La 7 CyL",
+    "sourceLocalDate": "2026-12-05",
+    "sourceLocalTime": "12:45",
+    "sourceTimeZone": "Europe/Madrid",
+    "sourceLocalEndDate": "2026-12-05",
+    "sourceLocalEndTime": "13:44",
+    "status": "confirmed",
+    "televised": true,
+    "breeding": "",
+    "participants": [],
+    "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/La8Leon",
+    "eventUrl": "https://www.cyltvplay.es/player/d3badef6-d229-4a27-9609-03df3d17ca3/la7/la7"
+  },
+  {
+    "id": "cyltv-la8-grana-y-oro-2026-12-05-1525",
+    "title": "Grana y Oro",
+    "date": "2026-12-05",
+    "time": "15:25",
+    "source": "CyLTV",
+    "type": "Programa taurino",
+    "contentType": "programa",
+    "location": "Televisión",
+    "channel": "La 8 CyL",
+    "sourceLocalDate": "2026-12-05",
+    "sourceLocalTime": "15:25",
+    "sourceTimeZone": "Europe/Madrid",
+    "sourceLocalEndDate": "2026-12-05",
+    "sourceLocalEndTime": "16:30",
+    "status": "confirmed",
+    "televised": true,
+    "breeding": "",
+    "participants": [],
+    "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/La8Leon",
+    "eventUrl": "https://www.cyltv.es/GuiaTV/La8/La8Leon"
+  },
+  {
+    "id": "cyltv-la8-grana-y-oro-2026-12-06-0005",
+    "title": "Grana y Oro",
+    "date": "2026-12-06",
+    "time": "00:05",
+    "source": "CyLTV",
+    "type": "Programa taurino",
+    "contentType": "programa",
+    "location": "Televisión",
+    "channel": "La 8 CyL",
+    "sourceLocalDate": "2026-12-06",
+    "sourceLocalTime": "00:05",
+    "sourceTimeZone": "Europe/Madrid",
+    "sourceLocalEndDate": "2026-12-06",
+    "sourceLocalEndTime": "01:10",
+    "status": "confirmed",
+    "televised": true,
+    "breeding": "",
+    "participants": [],
+    "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/La8Leon",
+    "eventUrl": "https://www.cyltv.es/GuiaTV/La8/La8Leon"
+  },
+  {
+    "id": "cyltv-la8-grana-y-oro-2026-12-06-2125",
+    "title": "Grana y Oro",
+    "date": "2026-12-06",
+    "time": "21:25",
+    "source": "CyLTV",
+    "type": "Programa taurino",
+    "contentType": "programa",
+    "location": "Televisión",
+    "channel": "La 8 CyL",
+    "sourceLocalDate": "2026-12-06",
+    "sourceLocalTime": "21:25",
+    "sourceTimeZone": "Europe/Madrid",
+    "sourceLocalEndDate": "2026-12-06",
+    "sourceLocalEndTime": "22:30",
+    "status": "confirmed",
+    "televised": true,
+    "breeding": "",
+    "participants": [],
+    "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/La8Leon",
+    "eventUrl": "https://www.cyltv.es/GuiaTV/La8/La8Leon"
+  }
+];
+
+export function projectVerifiedGranaYOro(events, todayKey) {
+  const channelKey = value => {
+    const key = normalizeText(value || "");
+    if (/^(?:la ?7(?: cyl)?|cyltv ?7)$/.test(key)) return "la7";
+    if (/^(?:la ?8(?: cyl)?|cyltv ?8)$/.test(key)) return "la8";
+    return key;
+  };
+  let added = 0;
+  for (const official of VERIFIED_GRANA_Y_ORO) {
+    if (official.date < todayKey) continue;
+    const samePass = row => row.contentType === "programa" &&
+      normalizeText(row.title || row.name) === "grana y oro" &&
+      row.date === official.date && row.time === official.time &&
+      channelKey(row.channel) === channelKey(official.channel);
+    const matches = events.filter(row => row.id === official.id || samePass(row));
+    if (matches.length > 1 || (matches.length === 1 && !samePass(matches[0]))) continue;
+    const timing = {
+      sourceLocalDate: official.date,
+      sourceLocalTime: official.time,
+      sourceTimeZone: official.sourceTimeZone,
+      sourceLocalEndDate: official.sourceLocalEndDate,
+      sourceLocalEndTime: official.sourceLocalEndTime
+    };
+    if (matches.length === 1) {
+      const current = matches[0];
+      if ((current.sourceLocalDate && current.sourceLocalDate !== official.date) ||
+          (current.sourceLocalTime && current.sourceLocalTime !== official.time) ||
+          (current.sourceTimeZone && current.sourceTimeZone !== official.sourceTimeZone) ||
+          (current.sourceLocalEndDate && current.sourceLocalEndDate !== official.sourceLocalEndDate) ||
+          (current.sourceLocalEndTime && current.sourceLocalEndTime !== official.sourceLocalEndTime) ||
+          !["confirmed", "probable"].includes(current.status)) continue;
+      events[events.indexOf(current)] = { ...current, ...timing, status: "confirmed" };
+      continue;
+    }
+    events.push({
+      ...normalizeProgramEvent(official),
+      ...timing,
+      status: "confirmed",
+      confidence: 94
+    });
+    added += 1;
+  }
+  return added;
+}
+
 // Carteles fechados de Mugron publicados por Aplausos el 28/11/2026.
 const MUGRON_CARTELS_URL =
   "https://www.aplausos.es/mugron-cierra-los-carteles-de-su-tradicional-lunes-de-pascua/";
@@ -2649,6 +2809,7 @@ async function main() {
 
   applyEmilianoZapataCount(merged);
   applyVerifiedLeonLightsCartel(merged);
+  mergeStats.added += projectVerifiedGranaYOro(merged, todayKey);
 
   if (removeJalpaNewYearGuest(merged) === "needs_review") {
     console.warn("El cartel de Año Nuevo de Jalpa requiere revisión; se deja según la fuente.");
