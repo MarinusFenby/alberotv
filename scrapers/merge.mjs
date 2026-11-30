@@ -375,6 +375,60 @@ export function projectVerifiedGranaYOro(events, todayKey) {
   return added;
 }
 
+// PlazaTicket publica una ficha por tarde; el mediodía de la entrevista
+// corresponde a la gallera y el elenco ganadero de la feria no se reparte por inferencia.
+const VERIFIED_LURIN_CARTELS = [
+  {
+    id: "plazaticket-la-esperanza-143",
+    date: "2026-12-08",
+    sourceUrl: "https://plazaticket.com/evento/primera-tarde",
+    participants: ["Sebastián Castella", "Alejandro Talavante", "Joaquín Galdós"]
+  },
+  {
+    id: "plazaticket-la-esperanza-144",
+    date: "2026-12-12",
+    sourceUrl: "https://plazaticket.com/evento/segunda-tarde",
+    participants: ["Morenito de Aranda", "David Galván", "Fernando Adrián"]
+  }
+];
+
+export function projectVerifiedLurinCartels(events, todayKey) {
+  let added = 0;
+  for (const official of VERIFIED_LURIN_CARTELS) {
+    if (official.date < todayKey) continue;
+    // Si otra fuente ya publicó la misma tarde, incluso con estado distinto
+    // o con el cartel incompleto, no crear una ficha paralela.
+    if (events.some(row => {
+      if (row.id === official.id) return true;
+      if (row.date !== official.date || row.contentType !== "festejo") return false;
+      const place = normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" "));
+      return /\blurin\b/.test(place) ||
+        (/\bla esperanza\b/.test(place) && (row.country === "Perú" || /\b(lima|peru)\b/.test(place))) ||
+        (row.country === "Perú" && official.participants.every(name => (row.participants || []).some(candidate =>
+          normalizeText(name) === normalizeText(candidate))));
+    })) continue;
+    events.push({
+      ...normalizeGenericEvent({
+        ...official,
+        location: "Lurín (Lima) Perú",
+        plaza: "Plaza de Toros La Esperanza",
+        type: "Corrida de toros",
+        country: "Perú",
+        channel: "Sin TV",
+        televised: false,
+        televisionUnconfirmed: true,
+        sourceLocalDate: official.date,
+        sourceLocalTime: "15:30",
+        sourceTimeZone: "America/Lima"
+      }, "PlazaTicket"),
+      status: "confirmed",
+      confidence: 94
+    });
+    added += 1;
+  }
+  return added;
+}
+
 // Carteles fechados de Mugron publicados por Aplausos el 28/11/2026.
 const MUGRON_CARTELS_URL =
   "https://www.aplausos.es/mugron-cierra-los-carteles-de-su-tradicional-lunes-de-pascua/";
@@ -2810,6 +2864,7 @@ async function main() {
   applyEmilianoZapataCount(merged);
   applyVerifiedLeonLightsCartel(merged);
   mergeStats.added += projectVerifiedGranaYOro(merged, todayKey);
+  mergeStats.added += projectVerifiedLurinCartels(merged, todayKey);
 
   if (removeJalpaNewYearGuest(merged) === "needs_review") {
     console.warn("El cartel de Año Nuevo de Jalpa requiere revisión; se deja según la fuente.");
