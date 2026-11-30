@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-29T19:31:35.830Z",
+  "generatedAt": "2026-11-30T01:48:35.469Z",
   "degraded": true,
-  "eventCount": 774,
+  "eventCount": 763,
   "bullfightingEventCount": 693,
-  "programCount": 81,
+  "programCount": 70,
   "mergeStats": {
-    "historicalCandidates": 1416,
-    "historicalPreserved": 708,
+    "historicalCandidates": 1428,
+    "historicalPreserved": 720,
     "historicalDuplicatesMerged": 708,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 75,
-    "merged": 43,
+    "added": 52,
+    "merged": 49,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
     "reschedulesApplied": 0,
@@ -19,7 +19,7 @@
   "sources": {
     "elMuletazo": 2,
     "oneToro": 1,
-    "programasTaurinos": 12,
+    "programasTaurinos": 0,
     "canalSur": 0,
     "cmm": 10,
     "canalExtremadura": 2,
@@ -27,13 +27,13 @@
     "lasVentas": 12,
     "vaDeToros": 21,
     "aplausos": 0,
-    "alToroMexico": 43
+    "alToroMexico": 38
   },
   "sourceHealth": {
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2026-11-29T19:30:51.136Z",
+      "fetchedAt": "2026-11-30T01:47:45.995Z",
       "status": "ok",
       "error": null
     },
@@ -43,19 +43,19 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2026-11-29T19:31:35.892Z"
+      "lastAttemptAt": "2026-11-30T01:48:35.551Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
-      "eventCount": 12,
-      "fetchedAt": "2026-11-29T19:31:34.539Z",
+      "eventCount": 0,
+      "fetchedAt": "2026-11-30T01:48:33.358Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2026-11-29T19:31:05.969Z",
+      "fetchedAt": "2026-11-30T01:48:02.713Z",
       "status": "ok",
       "error": null
     },
@@ -71,14 +71,14 @@
     "canalExtremadura": {
       "label": "Canal Extremadura",
       "eventCount": 2,
-      "fetchedAt": "2026-11-29T19:31:12.225Z",
+      "fetchedAt": "2026-11-30T01:48:09.332Z",
       "status": "ok",
       "error": null
     },
     "mundoToro": {
       "label": "Mundotoro",
       "eventCount": 15,
-      "fetchedAt": "2026-11-29T19:31:17.059Z",
+      "fetchedAt": "2026-11-30T01:48:14.371Z",
       "status": "ok",
       "error": null
     },
@@ -119,8 +119,8 @@
     },
     "alToroMexico": {
       "label": "Al Toro México",
-      "eventCount": 43,
-      "fetchedAt": "2026-11-29T19:31:19.516Z",
+      "eventCount": 38,
+      "fetchedAt": "2026-11-30T01:48:16.971Z",
       "status": "ok",
       "error": null
     }
@@ -30301,7 +30301,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%2023%20al%2029%20de%20noviembre%20de%202026.v2.pdf",
-          "fetchedAt": "2026-11-29T19:31:12.225Z"
+          "fetchedAt": "2026-11-30T01:48:09.332Z"
         }
       ],
       "fieldSources": {
@@ -30350,7 +30350,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -30394,7 +30394,7 @@
           "name": "El Muletazo",
           "confidence": 90,
           "sourceUrl": "https://elmuletazo.com/agenda-de-toros-en-television/",
-          "fetchedAt": "2026-11-29T19:30:51.136Z"
+          "fetchedAt": "2026-11-30T01:47:45.995Z"
         }
       ],
       "fieldSources": {
@@ -30402,41 +30402,6 @@
       },
       "country": "España",
       "confidence": 94,
-      "status": "confirmed"
-    },
-    {
-      "id": "toros-para-todos-2026-12-06-1305",
-      "date": "2026-12-06",
-      "time": "13:05",
-      "channel": "Canal Sur",
-      "deferred": false,
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "Toros para Todos",
-      "title": "Toros para Todos",
-      "image": null,
-      "eventUrl": "https://www.canalsur.es/television/directo-television/",
-      "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-      "sources": [
-        "Canal Sur"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Canal Sur",
-          "confidence": 98,
-          "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-29T19:31:34.539Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Canal Sur"
-      },
-      "confidence": 100,
       "status": "confirmed"
     },
     {
@@ -30470,13 +30435,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-29T19:31:17.059Z"
+          "fetchedAt": "2026-11-30T01:48:14.371Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -30530,7 +30495,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -30575,7 +30540,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -30617,13 +30582,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-29T19:31:17.059Z"
+          "fetchedAt": "2026-11-30T01:48:14.371Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -30668,13 +30633,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-29T19:31:17.059Z"
+          "fetchedAt": "2026-11-30T01:48:14.371Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -30726,7 +30691,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -30767,13 +30732,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-29T19:31:17.059Z"
+          "fetchedAt": "2026-11-30T01:48:14.371Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -30823,7 +30788,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -30871,7 +30836,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -30913,13 +30878,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-29T19:31:17.059Z"
+          "fetchedAt": "2026-11-30T01:48:14.371Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -30963,13 +30928,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-29T19:31:17.059Z"
+          "fetchedAt": "2026-11-30T01:48:14.371Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -30982,41 +30947,6 @@
       "sourceLocalDate": "2026-12-12",
       "sourceLocalTime": "16:30",
       "sourceTimeZone": "America/Mexico_City"
-    },
-    {
-      "id": "toros-para-todos-2026-12-13-1305",
-      "date": "2026-12-13",
-      "time": "13:05",
-      "channel": "Canal Sur",
-      "deferred": false,
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "Toros para Todos",
-      "title": "Toros para Todos",
-      "image": null,
-      "eventUrl": "https://www.canalsur.es/television/directo-television/",
-      "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-      "sources": [
-        "Canal Sur"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Canal Sur",
-          "confidence": 98,
-          "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-29T19:31:34.539Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Canal Sur"
-      },
-      "confidence": 100,
-      "status": "confirmed"
     },
     {
       "id": "altoromexico-d9df2b0ecb0533",
@@ -31053,7 +30983,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31095,13 +31025,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-29T19:31:17.059Z"
+          "fetchedAt": "2026-11-30T01:48:14.371Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31146,13 +31076,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-29T19:31:17.059Z"
+          "fetchedAt": "2026-11-30T01:48:14.371Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31201,7 +31131,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31242,7 +31172,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-11-29T19:31:17.059Z"
+          "fetchedAt": "2026-11-30T01:48:14.371Z"
         }
       ],
       "fieldSources": {
@@ -31288,7 +31218,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31297,41 +31227,6 @@
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
-    },
-    {
-      "id": "toros-para-todos-2026-12-20-1305",
-      "date": "2026-12-20",
-      "time": "13:05",
-      "channel": "Canal Sur",
-      "deferred": false,
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "Toros para Todos",
-      "title": "Toros para Todos",
-      "image": null,
-      "eventUrl": "https://www.canalsur.es/television/directo-television/",
-      "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-      "sources": [
-        "Canal Sur"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Canal Sur",
-          "confidence": 98,
-          "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-29T19:31:34.539Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Canal Sur"
-      },
-      "confidence": 100,
       "status": "confirmed"
     },
     {
@@ -31370,7 +31265,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31417,7 +31312,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31463,7 +31358,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31508,7 +31403,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31555,7 +31450,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31564,41 +31459,6 @@
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
-    },
-    {
-      "id": "toros-para-todos-2026-12-27-1305",
-      "date": "2026-12-27",
-      "time": "13:05",
-      "channel": "Canal Sur",
-      "deferred": false,
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "Toros para Todos",
-      "title": "Toros para Todos",
-      "image": null,
-      "eventUrl": "https://www.canalsur.es/television/directo-television/",
-      "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-      "sources": [
-        "Canal Sur"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Canal Sur",
-          "confidence": 98,
-          "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-29T19:31:34.539Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Canal Sur"
-      },
-      "confidence": 100,
       "status": "confirmed"
     },
     {
@@ -31637,7 +31497,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31683,7 +31543,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31731,7 +31591,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31740,41 +31600,6 @@
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
-    },
-    {
-      "id": "toros-para-todos-2027-01-03-1305",
-      "date": "2027-01-03",
-      "time": "13:05",
-      "channel": "Canal Sur",
-      "deferred": false,
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "Toros para Todos",
-      "title": "Toros para Todos",
-      "image": null,
-      "eventUrl": "https://www.canalsur.es/television/directo-television/",
-      "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-      "sources": [
-        "Canal Sur"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Canal Sur",
-          "confidence": 98,
-          "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-29T19:31:34.539Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Canal Sur"
-      },
-      "confidence": 100,
       "status": "confirmed"
     },
     {
@@ -31812,7 +31637,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31857,7 +31682,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31906,7 +31731,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31951,7 +31776,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -31996,7 +31821,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -32005,76 +31830,6 @@
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
-    },
-    {
-      "id": "toros-para-todos-2027-01-10-1305",
-      "date": "2027-01-10",
-      "time": "13:05",
-      "channel": "Canal Sur",
-      "deferred": false,
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "Toros para Todos",
-      "title": "Toros para Todos",
-      "image": null,
-      "eventUrl": "https://www.canalsur.es/television/directo-television/",
-      "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-      "sources": [
-        "Canal Sur"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Canal Sur",
-          "confidence": 98,
-          "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-29T19:31:34.539Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Canal Sur"
-      },
-      "confidence": 100,
-      "status": "confirmed"
-    },
-    {
-      "id": "toros-para-todos-2027-01-17-1305",
-      "date": "2027-01-17",
-      "time": "13:05",
-      "channel": "Canal Sur",
-      "deferred": false,
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "Toros para Todos",
-      "title": "Toros para Todos",
-      "image": null,
-      "eventUrl": "https://www.canalsur.es/television/directo-television/",
-      "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-      "sources": [
-        "Canal Sur"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Canal Sur",
-          "confidence": 98,
-          "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-29T19:31:34.539Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Canal Sur"
-      },
-      "confidence": 100,
       "status": "confirmed"
     },
     {
@@ -32108,7 +31863,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -32155,7 +31910,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -32201,7 +31956,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -32210,76 +31965,6 @@
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
-    },
-    {
-      "id": "toros-para-todos-2027-01-24-1305",
-      "date": "2027-01-24",
-      "time": "13:05",
-      "channel": "Canal Sur",
-      "deferred": false,
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "Toros para Todos",
-      "title": "Toros para Todos",
-      "image": null,
-      "eventUrl": "https://www.canalsur.es/television/directo-television/",
-      "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-      "sources": [
-        "Canal Sur"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Canal Sur",
-          "confidence": 98,
-          "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-29T19:31:34.539Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Canal Sur"
-      },
-      "confidence": 100,
-      "status": "confirmed"
-    },
-    {
-      "id": "toros-para-todos-2027-01-31-1305",
-      "date": "2027-01-31",
-      "time": "13:05",
-      "channel": "Canal Sur",
-      "deferred": false,
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "Toros para Todos",
-      "title": "Toros para Todos",
-      "image": null,
-      "eventUrl": "https://www.canalsur.es/television/directo-television/",
-      "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-      "sources": [
-        "Canal Sur"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Canal Sur",
-          "confidence": 98,
-          "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-29T19:31:34.539Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Canal Sur"
-      },
-      "confidence": 100,
       "status": "confirmed"
     },
     {
@@ -32317,7 +32002,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -32363,7 +32048,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -32372,41 +32057,6 @@
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
-    },
-    {
-      "id": "toros-para-todos-2027-02-07-1305",
-      "date": "2027-02-07",
-      "time": "13:05",
-      "channel": "Canal Sur",
-      "deferred": false,
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "Toros para Todos",
-      "title": "Toros para Todos",
-      "image": null,
-      "eventUrl": "https://www.canalsur.es/television/directo-television/",
-      "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-      "sources": [
-        "Canal Sur"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Canal Sur",
-          "confidence": 98,
-          "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-29T19:31:34.539Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Canal Sur"
-      },
-      "confidence": 100,
       "status": "confirmed"
     },
     {
@@ -32444,7 +32094,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -32490,7 +32140,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -32536,7 +32186,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-11-29T19:31:19.516Z"
+          "fetchedAt": "2026-11-30T01:48:16.971Z"
         }
       ],
       "fieldSources": {
@@ -32545,41 +32195,6 @@
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
-    },
-    {
-      "id": "toros-para-todos-2027-02-14-1305",
-      "date": "2027-02-14",
-      "time": "13:05",
-      "channel": "Canal Sur",
-      "deferred": false,
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "Toros para Todos",
-      "title": "Toros para Todos",
-      "image": null,
-      "eventUrl": "https://www.canalsur.es/television/directo-television/",
-      "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-      "sources": [
-        "Canal Sur"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Canal Sur",
-          "confidence": 98,
-          "sourceUrl": "https://www.canalsur.es/television/toros-para-todos/",
-          "fetchedAt": "2026-11-29T19:31:34.539Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Canal Sur"
-      },
-      "confidence": 100,
       "status": "confirmed"
     },
     {
