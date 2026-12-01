@@ -327,6 +327,28 @@ const VERIFIED_GRANA_Y_ORO = [
     "participants": [],
     "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/La8Leon",
     "eventUrl": "https://www.cyltv.es/GuiaTV/La8/La8Leon"
+  },
+  {
+    "id": "la7rioja-grana-y-oro-2026-12-06-2130",
+    "title": "Grana y Oro",
+    "date": "2026-12-06",
+    "time": "21:30",
+    "source": "La 7 Rioja",
+    "type": "Programa taurino",
+    "contentType": "programa",
+    "location": "Televisión",
+    "channel": "La 7 Rioja",
+    "sourceLocalDate": "2026-12-06",
+    "sourceLocalTime": "21:30",
+    "sourceTimeZone": "Europe/Madrid",
+    "sourceLocalEndDate": "2026-12-06",
+    "sourceLocalEndTime": "22:30",
+    "status": "confirmed",
+    "televised": true,
+    "breeding": "",
+    "participants": [],
+    "sourceUrl": "https://www.7rioja.tv/GuiaTV",
+    "eventUrl": "https://www.7rioja.tv/GuiaTV"
   }
 ];
 
@@ -335,16 +357,19 @@ export function projectVerifiedGranaYOro(events, todayKey) {
     const key = normalizeText(value || "");
     if (/^(?:la ?7(?: cyl)?|cyltv ?7)$/.test(key)) return "la7";
     if (/^(?:la ?8(?: cyl)?|cyltv ?8)$/.test(key)) return "la8";
+    if (/^(?:la ?7(?: de la)? rioja|7 ?rioja)$/.test(key)) return "la7rioja";
     return key;
   };
   let added = 0;
   for (const official of VERIFIED_GRANA_Y_ORO) {
     if (official.date < todayKey) continue;
-    const samePass = row => row.contentType === "programa" &&
+    const broadcaster = channelKey(official.channel);
+    const sameDayOnChannel = row => row.contentType === "programa" &&
       normalizeText(row.title || row.name) === "grana y oro" &&
-      row.date === official.date && row.time === official.time &&
-      channelKey(row.channel) === channelKey(official.channel);
-    const matches = events.filter(row => row.id === official.id || samePass(row));
+      row.date === official.date && channelKey(row.channel) === broadcaster;
+    const samePass = row => sameDayOnChannel(row) && row.time === official.time;
+    const matches = events.filter(row => row.id === official.id ||
+      (broadcaster === "la7rioja" ? sameDayOnChannel(row) : samePass(row)));
     if (matches.length > 1 || (matches.length === 1 && !samePass(matches[0]))) continue;
     const timing = {
       sourceLocalDate: official.date,

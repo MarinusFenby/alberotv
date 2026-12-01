@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-01T11:09:19.493Z",
+  "generatedAt": "2026-12-01T11:49:25.731Z",
   "degraded": true,
-  "eventCount": 780,
+  "eventCount": 781,
   "bullfightingEventCount": 696,
-  "programCount": 84,
+  "programCount": 85,
   "mergeStats": {
     "historicalCandidates": 1441,
     "historicalPreserved": 721,
     "historicalDuplicatesMerged": 720,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 68,
+    "added": 69,
     "merged": 35,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -30962,6 +30962,47 @@
       "fieldSources": {
         "localTime": "CyLTV",
         "type": "CyLTV"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "sourceLocalEndDate": "2026-12-06",
+      "sourceLocalEndTime": "22:30"
+    },
+    {
+      "id": "la7rioja-grana-y-oro-2026-12-06-2130",
+      "date": "2026-12-06",
+      "time": "21:30",
+      "channel": "La 7 Rioja",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Grana y Oro",
+      "title": "Grana y Oro",
+      "image": null,
+      "eventUrl": "https://www.7rioja.tv/GuiaTV",
+      "sourceUrl": "https://www.7rioja.tv/GuiaTV",
+      "sourceLocalDate": "2026-12-06",
+      "sourceLocalTime": "21:30",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "La 7 Rioja"
+      ],
+      "sourceDetails": [
+        {
+          "name": "La 7 Rioja",
+          "confidence": 80,
+          "sourceUrl": "https://www.7rioja.tv/GuiaTV",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "La 7 Rioja",
+        "type": "La 7 Rioja"
       },
       "confidence": 94,
       "status": "confirmed",
