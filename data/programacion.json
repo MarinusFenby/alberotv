@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-01T00:14:48.095Z",
+  "generatedAt": "2026-12-01T11:09:19.493Z",
   "degraded": true,
-  "eventCount": 779,
-  "bullfightingEventCount": 695,
+  "eventCount": 780,
+  "bullfightingEventCount": 696,
   "programCount": 84,
   "mergeStats": {
     "historicalCandidates": 1441,
     "historicalPreserved": 721,
     "historicalDuplicatesMerged": 720,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 67,
+    "added": 68,
     "merged": 35,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -30844,6 +30844,52 @@
         "type": "CMM"
       },
       "confidence": 100,
+      "status": "confirmed"
+    },
+    {
+      "id": "dolar-granada-2026-12-06-novillada",
+      "date": "2026-12-06",
+      "time": "12:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Dólar (Granada)",
+      "type": "Novillada sin picadores",
+      "contentType": "festejo",
+      "breeding": "Espartaco",
+      "participants": [
+        "Pablo Hernández",
+        "Adrián Gabella",
+        "Israel Guirao"
+      ],
+      "name": "Dólar (Granada)",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://elaccitano.com/novillada-sin-picadores-dolar-san-andres-2026/",
+      "sourceUrl": "https://elaccitano.com/novillada-sin-picadores-dolar-san-andres-2026/",
+      "sourceLocalDate": "2026-12-06",
+      "sourceLocalTime": "12:00",
+      "sourceTimeZone": "Europe/Madrid",
+      "cattleCount": 6,
+      "plaza": "Plaza de Toros de Dólar",
+      "sources": [
+        "El Accitano"
+      ],
+      "sourceDetails": [
+        {
+          "name": "El Accitano",
+          "confidence": 80,
+          "sourceUrl": "https://elaccitano.com/novillada-sin-picadores-dolar-san-andres-2026/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "El Accitano",
+        "type": "El Accitano"
+      },
+      "country": "España",
+      "confidence": 94,
       "status": "confirmed"
     },
     {
