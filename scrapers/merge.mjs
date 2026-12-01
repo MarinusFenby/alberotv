@@ -429,6 +429,41 @@ export function projectVerifiedLurinCartels(events, todayKey) {
   return added;
 }
 
+// Cartel de Taurina Porcel y del Ayuntamiento, reproducido por El Accitano.
+export function projectVerifiedDolarCartel(events, todayKey) {
+  const date = "2026-12-06";
+  const id = "dolar-granada-2026-12-06-novillada";
+  if (date < todayKey || events.some(event => {
+    if (event.id === id) return true;
+    if ((event.sourceLocalDate || event.date) !== date || event.contentType !== "festejo") return false;
+    const place = normalizeText([event.location, event.plaza, event.name].filter(Boolean).join(" "));
+    return /\bdolar\b/.test(place);
+  })) return 0;
+
+  events.push({
+    ...normalizeGenericEvent({
+      id, date, time: "12:00",
+      location: "Dólar (Granada)",
+      plaza: "Plaza de Toros de Dólar",
+      country: "España",
+      type: "Novillada sin picadores",
+      breeding: "Espartaco",
+      cattleCount: 6,
+      participants: ["Pablo Hernández", "Adrián Gabella", "Israel Guirao"],
+      channel: "Sin TV",
+      televised: false,
+      televisionUnconfirmed: true,
+      sourceLocalDate: date,
+      sourceLocalTime: "12:00",
+      sourceTimeZone: "Europe/Madrid",
+      sourceUrl: "https://elaccitano.com/novillada-sin-picadores-dolar-san-andres-2026/"
+    }, "El Accitano"),
+    status: "confirmed",
+    confidence: 94
+  });
+  return 1;
+}
+
 // Carteles fechados de Mugron publicados por Aplausos el 28/11/2026.
 const MUGRON_CARTELS_URL =
   "https://www.aplausos.es/mugron-cierra-los-carteles-de-su-tradicional-lunes-de-pascua/";
@@ -2865,6 +2900,7 @@ async function main() {
   applyVerifiedLeonLightsCartel(merged);
   mergeStats.added += projectVerifiedGranaYOro(merged, todayKey);
   mergeStats.added += projectVerifiedLurinCartels(merged, todayKey);
+  mergeStats.added += projectVerifiedDolarCartel(merged, todayKey);
 
   if (removeJalpaNewYearGuest(merged) === "needs_review") {
     console.warn("El cartel de Año Nuevo de Jalpa requiere revisión; se deja según la fuente.");
