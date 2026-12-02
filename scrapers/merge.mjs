@@ -455,6 +455,54 @@ export function projectVerifiedLurinCartels(events, todayKey) {
 }
 
 // Cartel de Taurina Porcel y del Ayuntamiento, reproducido por El Accitano.
+// Programación taurina puntual: la parrilla de RTVA fija el bloque y el día civil.
+const VERIFIED_CANAL_SUR_20261203 = [
+  [
+    "canalsur-el-legado-cristina-sanchez-2026-12-03-0010",
+    "El Legado de… Cristina Sánchez",
+    "00:10",
+    "01:45",
+    "https://www.canalsur.es/rtva/comunicacion/legado-repasa-vida-cristina-sanchez_1_1332531.html"
+  ],
+  [
+    "canalsur-6-toreros-yankees-2026-12-03-0145",
+    "6 Toreros Yankees 6",
+    "01:45",
+    "04:10",
+    "https://www.canalsur.es/rtva/canal-sur-en-el-mundo/6-toreros-yankees_1_1320860.html"
+  ]
+];
+const CANAL_SUR_VERIFIED_GUIDE = "https://www.canalsur.es/guia-programacion/canal-sur-television-79/";
+
+export function projectVerifiedCanalSurNight(events, todayKey) {
+  const date = "2026-12-03";
+  if (date < todayKey) return 0;
+  let added = 0;
+  for (const [id, title, time, end, eventUrl] of VERIFIED_CANAL_SUR_20261203) {
+    const alreadyPresent = events.some(row => row.id === id || (
+      row.contentType === "programa" &&
+      (row.sourceLocalDate || row.date) === date &&
+      (row.sourceLocalTime || row.time) === time &&
+      /^canal sur(?: |$)/.test(normalizeText(row.channel || ""))
+    ));
+    if (alreadyPresent) continue;
+    const schedule = {
+      sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: "Europe/Madrid",
+      sourceLocalEndDate: date, sourceLocalEndTime: end
+    };
+    events.push({
+      ...normalizeProgramEvent({
+        id, title, date, time, source: "Canal Sur", channel: "Canal Sur",
+        status: "confirmed", televised: true,
+        sourceUrl: CANAL_SUR_VERIFIED_GUIDE, eventUrl, ...schedule
+      }),
+      ...schedule, status: "confirmed", confidence: 94
+    });
+    added += 1;
+  }
+  return added;
+}
+
 export function projectVerifiedDolarCartel(events, todayKey) {
   const date = "2026-12-06";
   const id = "dolar-granada-2026-12-06-novillada";
@@ -2926,6 +2974,7 @@ async function main() {
   mergeStats.added += projectVerifiedGranaYOro(merged, todayKey);
   mergeStats.added += projectVerifiedLurinCartels(merged, todayKey);
   mergeStats.added += projectVerifiedDolarCartel(merged, todayKey);
+  mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
 
   if (removeJalpaNewYearGuest(merged) === "needs_review") {
     console.warn("El cartel de Año Nuevo de Jalpa requiere revisión; se deja según la fuente.");
