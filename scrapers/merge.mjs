@@ -587,6 +587,41 @@ export function projectVerifiedMalaguetaTribute(events, todayKey) {
   return 1;
 }
 
+const MOROLEON_CARTEL_SOURCE = "https://suertematadortoros.com/blog/2026/12/02/dan-a-conocer-3-carteles-de-talla-internacional-para-la-feria-de-moroleon-gto/";
+const VERIFIED_MOROLEON_CARTELS = [
+  ["2027-01-14", 6, "Enrique Fraga", ["Leo Valadez", "Jesús Enrique Colombo", "Francisco Martínez"]],
+  ["2027-01-15", 6, "Tequisquiapan", ["Emilio de Justo", "Jorge Sotelo", "Arturo Gilio"]],
+  ["2027-01-16", 8, "Fernando de la Mora", ["Antonio Ferrera", "Diego Silveti", "David de Miranda", "Diego San Román"]]
+];
+
+export function projectVerifiedMoroleonCartels(events, todayKey) {
+  let added = 0;
+  for (const [date, cattleCount, breeding, participants] of VERIFIED_MOROLEON_CARTELS) {
+    const id = `moroleon-${date}-corrida`;
+    if (date < todayKey || events.some(row => {
+      if (row.id === id) return true;
+      if ((row.sourceLocalDate || row.date) !== date || row.contentType === "programa") return false;
+      return /\bmoroleon\b|\balma barragan\b/.test(
+        normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" "))
+      );
+    })) continue;
+    // El cartel fechado no da hora. No heredar la del ciclo de 2026,
+    // ni equiparar los dos rótulos ganaderos publicados.
+    events.push({
+      ...normalizeGenericEvent({
+        id, date, location: "Moroleón (Guanajuato) México", country: "México",
+        title: "Feria del Señor de Esquipulitas", type: "Corrida de toros",
+        channel: "Sin TV", televised: false, televisionUnconfirmed: true,
+        breeding, participants, sourceUrl: MOROLEON_CARTEL_SOURCE
+      }, "Suertematador"),
+      plaza: "Plaza de Toros Alma Barragán",
+      cattleCount, status: "confirmed", confidence: 94
+    });
+    added += 1;
+  }
+  return added;
+}
+
 // Carteles fechados de Mugron publicados por Aplausos el 28/11/2026.
 const MUGRON_CARTELS_URL =
   "https://www.aplausos.es/mugron-cierra-los-carteles-de-su-tradicional-lunes-de-pascua/";
@@ -3025,6 +3060,7 @@ async function main() {
   mergeStats.added += projectVerifiedLurinCartels(merged, todayKey);
   mergeStats.added += projectVerifiedDolarCartel(merged, todayKey);
   mergeStats.added += projectVerifiedMalaguetaTribute(merged, todayKey);
+  mergeStats.added += projectVerifiedMoroleonCartels(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
 
   if (removeJalpaNewYearGuest(merged) === "needs_review") {
