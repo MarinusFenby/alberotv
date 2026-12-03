@@ -525,6 +525,41 @@ export function projectVerifiedCanalSurNight(events, todayKey) {
   return added;
 }
 
+export function projectVerifiedCanalSurMorante(events, todayKey) {
+  const date = "2026-12-05";
+  if (date < todayKey) return 0;
+  const title = "Morante, el genio de La Puebla";
+  const signals = [
+    ["canalsur-morante-2026-12-05-1930", "Canal Sur", "19:30", CANAL_SUR_VERIFIED_GUIDE],
+    ["canalsur-andalucia-morante-2026-12-05-1925", "Canal Sur Andalucía", "19:25",
+      "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/"]
+  ];
+  let added = 0;
+  for (const [id, channel, time, sourceUrl] of signals) {
+    if (events.some(row => {
+      if (row.id === id) return true;
+      if (row.contentType !== "programa" || (row.sourceLocalDate || row.date) !== date) return false;
+      const existingSignal = normalizeText(row.channel || "");
+      const sameSignal = channel === "Canal Sur"
+        ? /^(?:canal sur|canal sur tv|canal sur television)$/.test(existingSignal)
+        : existingSignal === "canal sur andalucia";
+      return sameSignal && normalizeText(row.title || row.name || "").includes("morante") &&
+        normalizeText(row.title || row.name || "").includes("genio de la puebla");
+    })) continue;
+    const schedule = {
+      sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: "Europe/Madrid",
+      sourceLocalEndDate: date, sourceLocalEndTime: "20:30"
+    };
+    events.push({
+      ...normalizeProgramEvent({id, title, date, time, source:channel, channel,
+        status:"confirmed", televised:true, sourceUrl, ...schedule}),
+      channel, ...schedule, status:"confirmed", confidence:94
+    });
+    added += 1;
+  }
+  return added;
+}
+
 export function projectVerifiedDolarCartel(events, todayKey) {
   const date = "2026-12-06";
   const id = "dolar-granada-2026-12-06-novillada";
@@ -3062,6 +3097,7 @@ async function main() {
   mergeStats.added += projectVerifiedMalaguetaTribute(merged, todayKey);
   mergeStats.added += projectVerifiedMoroleonCartels(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
+  mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
 
   if (removeJalpaNewYearGuest(merged) === "needs_review") {
     console.warn("El cartel de Año Nuevo de Jalpa requiere revisión; se deja según la fuente.");
