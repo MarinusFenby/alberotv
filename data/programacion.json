@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-02T14:01:27.196Z",
+  "generatedAt": "2026-12-03T16:45:57.342Z",
   "degraded": true,
-  "eventCount": 783,
-  "bullfightingEventCount": 698,
-  "programCount": 85,
+  "eventCount": 792,
+  "bullfightingEventCount": 702,
+  "programCount": 90,
   "mergeStats": {
     "historicalCandidates": 1442,
     "historicalPreserved": 721,
     "historicalDuplicatesMerged": 721,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 71,
+    "added": 80,
     "merged": 35,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -27,13 +27,13 @@
     "lasVentas": 12,
     "vaDeToros": 21,
     "aplausos": 0,
-    "alToroMexico": 40
+    "alToroMexico": 43
   },
   "sourceHealth": {
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2026-12-02T14:00:48.507Z",
+      "fetchedAt": "2026-12-03T16:45:17.026Z",
       "status": "ok",
       "error": null
     },
@@ -43,40 +43,40 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2026-12-02T14:01:27.280Z"
+      "lastAttemptAt": "2026-12-03T16:45:57.404Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
       "eventCount": 0,
-      "fetchedAt": "2026-12-02T14:01:24.862Z",
+      "fetchedAt": "2026-12-03T16:45:55.902Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2026-12-02T14:00:56.959Z",
+      "fetchedAt": "2026-12-03T16:45:25.491Z",
       "status": "ok",
       "error": null
     },
     "cmm": {
       "label": "CMM",
       "eventCount": 9,
-      "fetchedAt": "2026-12-02T14:00:57.009Z",
+      "fetchedAt": "2026-12-03T16:45:25.529Z",
       "status": "ok",
       "error": null
     },
     "canalExtremadura": {
       "label": "Canal Extremadura",
       "eventCount": 2,
-      "fetchedAt": "2026-12-02T14:01:02.460Z",
+      "fetchedAt": "2026-12-03T16:45:32.277Z",
       "status": "ok",
       "error": null
     },
     "mundoToro": {
       "label": "Mundotoro",
       "eventCount": 10,
-      "fetchedAt": "2026-12-02T14:01:07.384Z",
+      "fetchedAt": "2026-12-03T16:45:37.619Z",
       "status": "ok",
       "error": null
     },
@@ -117,8 +117,8 @@
     },
     "alToroMexico": {
       "label": "Al Toro México",
-      "eventCount": 40,
-      "fetchedAt": "2026-12-02T14:01:09.729Z",
+      "eventCount": 43,
+      "fetchedAt": "2026-12-03T16:45:39.988Z",
       "status": "ok",
       "error": null
     }
@@ -30309,6 +30309,88 @@
       "status": "confirmed"
     },
     {
+      "id": "canalsur-el-legado-cristina-sanchez-2026-12-03-0010",
+      "date": "2026-12-03",
+      "time": "00:10",
+      "channel": "Canal Sur",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "El Legado de… Cristina Sánchez",
+      "title": "El Legado de… Cristina Sánchez",
+      "image": null,
+      "eventUrl": "https://www.canalsur.es/rtva/comunicacion/legado-repasa-vida-cristina-sanchez_1_1332531.html",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+      "sourceLocalDate": "2026-12-03",
+      "sourceLocalTime": "00:10",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "Canal Sur"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Canal Sur",
+          "confidence": 98,
+          "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Canal Sur",
+        "type": "Canal Sur"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "sourceLocalEndDate": "2026-12-03",
+      "sourceLocalEndTime": "01:45"
+    },
+    {
+      "id": "canalsur-6-toreros-yankees-2026-12-03-0145",
+      "date": "2026-12-03",
+      "time": "01:45",
+      "channel": "Canal Sur",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "6 Toreros Yankees 6",
+      "title": "6 Toreros Yankees 6",
+      "image": null,
+      "eventUrl": "https://www.canalsur.es/rtva/canal-sur-en-el-mundo/6-toreros-yankees_1_1320860.html",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+      "sourceLocalDate": "2026-12-03",
+      "sourceLocalTime": "01:45",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "Canal Sur"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Canal Sur",
+          "confidence": 98,
+          "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Canal Sur",
+        "type": "Canal Sur"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "sourceLocalEndDate": "2026-12-03",
+      "sourceLocalEndTime": "04:10"
+    },
+    {
       "id": "cyltv-la7-grana-y-oro-2026-12-04-1055",
       "date": "2026-12-04",
       "time": "10:55",
@@ -30389,7 +30471,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -30690,7 +30772,7 @@
           "name": "El Muletazo",
           "confidence": 90,
           "sourceUrl": "https://elmuletazo.com/agenda-de-toros-en-television/",
-          "fetchedAt": "2026-12-02T14:00:48.507Z"
+          "fetchedAt": "2026-12-03T16:45:17.026Z"
         }
       ],
       "fieldSources": {
@@ -30734,6 +30816,88 @@
       },
       "confidence": 100,
       "status": "confirmed"
+    },
+    {
+      "id": "canalsur-andalucia-morante-2026-12-05-1925",
+      "date": "2026-12-05",
+      "time": "19:25",
+      "channel": "Canal Sur Andalucía",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Morante, el genio de La Puebla",
+      "title": "Morante, el genio de La Puebla",
+      "image": null,
+      "eventUrl": "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
+      "sourceLocalDate": "2026-12-05",
+      "sourceLocalTime": "19:25",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "Canal Sur Andalucía"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Canal Sur Andalucía",
+          "confidence": 80,
+          "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Canal Sur Andalucía",
+        "type": "Canal Sur Andalucía"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "sourceLocalEndDate": "2026-12-05",
+      "sourceLocalEndTime": "20:30"
+    },
+    {
+      "id": "canalsur-morante-2026-12-05-1930",
+      "date": "2026-12-05",
+      "time": "19:30",
+      "channel": "Canal Sur",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Morante, el genio de La Puebla",
+      "title": "Morante, el genio de La Puebla",
+      "image": null,
+      "eventUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+      "sourceLocalDate": "2026-12-05",
+      "sourceLocalTime": "19:30",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "Canal Sur"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Canal Sur",
+          "confidence": 98,
+          "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Canal Sur",
+        "type": "Canal Sur"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "sourceLocalEndDate": "2026-12-05",
+      "sourceLocalEndTime": "20:30"
     },
     {
       "id": "cyltv-la8-grana-y-oro-2026-12-06-0005",
@@ -31040,13 +31204,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-02T14:01:07.384Z"
+          "fetchedAt": "2026-12-03T16:45:37.619Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31100,7 +31264,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31145,7 +31309,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31155,6 +31319,47 @@
       "country": "México",
       "confidence": 95,
       "status": "confirmed"
+    },
+    {
+      "id": "cyltv-la8-grana-y-oro-2026-12-07-1030",
+      "date": "2026-12-07",
+      "time": "10:30",
+      "channel": "La 8 CyL",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Grana y Oro",
+      "title": "Grana y Oro",
+      "image": null,
+      "eventUrl": "https://www.cyltv.es/GuiaTV/La8/Valladolid",
+      "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/Valladolid",
+      "sourceLocalDate": "2026-12-07",
+      "sourceLocalTime": "10:30",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "CyLTV"
+      ],
+      "sourceDetails": [
+        {
+          "name": "CyLTV",
+          "confidence": 80,
+          "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/Valladolid",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "CyLTV",
+        "type": "CyLTV"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "sourceLocalEndDate": "2026-12-07",
+      "sourceLocalEndTime": "11:20"
     },
     {
       "id": "plazaticket-la-esperanza-143",
@@ -31232,13 +31437,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-02T14:01:07.384Z"
+          "fetchedAt": "2026-12-03T16:45:37.619Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31285,13 +31490,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-02T14:01:07.384Z"
+          "fetchedAt": "2026-12-03T16:45:37.619Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         },
         {
           "name": "EMSA",
@@ -31350,7 +31555,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31391,13 +31596,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-02T14:01:07.384Z"
+          "fetchedAt": "2026-12-03T16:45:37.619Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31447,7 +31652,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31495,7 +31700,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31582,13 +31787,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-02T14:01:07.384Z"
+          "fetchedAt": "2026-12-03T16:45:37.619Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31632,13 +31837,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-02T14:01:07.384Z"
+          "fetchedAt": "2026-12-03T16:45:37.619Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31687,7 +31892,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31729,13 +31934,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-02T14:01:07.384Z"
+          "fetchedAt": "2026-12-03T16:45:37.619Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31780,13 +31985,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-02T14:01:07.384Z"
+          "fetchedAt": "2026-12-03T16:45:37.619Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31835,7 +32040,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31876,7 +32081,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-02T14:01:07.384Z"
+          "fetchedAt": "2026-12-03T16:45:37.619Z"
         }
       ],
       "fieldSources": {
@@ -31922,7 +32127,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -31969,7 +32174,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32015,7 +32220,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32062,7 +32267,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32108,7 +32313,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32153,7 +32358,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32200,7 +32405,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32247,7 +32452,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32295,7 +32500,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32341,7 +32546,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32389,7 +32594,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32435,7 +32640,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32480,7 +32685,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32529,7 +32734,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32574,7 +32779,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32619,7 +32824,146 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Al Toro México",
+        "localTime": "Al Toro México"
+      },
+      "country": "México",
+      "confidence": 95,
+      "status": "confirmed"
+    },
+    {
+      "id": "altoromexico-d3c6a2f40d4914",
+      "date": "2027-01-14",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "Moroleón (Guanajuato) México",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Enrique Fraga",
+      "participants": [
+        "Leo Valadez",
+        "Jesús Enrique Colombo",
+        "Francisco Martínez"
+      ],
+      "name": "Moroleón (Guanajuato) México",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceLocalDate": "2027-01-14",
+      "sourceLocalTime": "16:30",
+      "sourceTimeZone": "America/Mexico_City",
+      "cattleCount": 6,
+      "sourceDescription": "Primera corrida de feria",
+      "sources": [
+        "Al Toro México"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Al Toro México",
+          "confidence": 92,
+          "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Al Toro México",
+        "localTime": "Al Toro México"
+      },
+      "country": "México",
+      "confidence": 95,
+      "status": "confirmed"
+    },
+    {
+      "id": "altoromexico-5a95aae4dc6ed5",
+      "date": "2027-01-15",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "Moroleón (Guanajuato) México",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Tequisquiapan",
+      "participants": [
+        "Emilio de Justo",
+        "Jorge Sotelo",
+        "Arturo Gilio"
+      ],
+      "name": "Moroleón (Guanajuato) México",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceLocalDate": "2027-01-15",
+      "sourceLocalTime": "16:30",
+      "sourceTimeZone": "America/Mexico_City",
+      "cattleCount": 6,
+      "sourceDescription": "Segunda corrida de feria",
+      "sources": [
+        "Al Toro México"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Al Toro México",
+          "confidence": 92,
+          "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Al Toro México",
+        "localTime": "Al Toro México"
+      },
+      "country": "México",
+      "confidence": 95,
+      "status": "confirmed"
+    },
+    {
+      "id": "altoromexico-ed884327f6ce31",
+      "date": "2027-01-16",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "Moroleón (Guanajuato) México",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Fernando de la Mora",
+      "participants": [
+        "Antonio Ferrera",
+        "Diego Silveti",
+        "David de Miranda",
+        "Diego San Román"
+      ],
+      "name": "Moroleón (Guanajuato) México",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceLocalDate": "2027-01-16",
+      "sourceLocalTime": "16:30",
+      "sourceTimeZone": "America/Mexico_City",
+      "cattleCount": 8,
+      "sourceDescription": "Tercera corrida de feria",
+      "sources": [
+        "Al Toro México"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Al Toro México",
+          "confidence": 92,
+          "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32661,7 +33005,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32708,7 +33052,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32754,7 +33098,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32800,7 +33144,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32846,7 +33190,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32892,7 +33236,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32938,7 +33282,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32984,7 +33328,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-02T14:01:09.729Z"
+          "fetchedAt": "2026-12-03T16:45:39.988Z"
         }
       ],
       "fieldSources": {
@@ -32993,6 +33337,52 @@
       },
       "country": "México",
       "confidence": 95,
+      "status": "confirmed"
+    },
+    {
+      "id": "malagueta-2027-02-27-festival-ricardo-ortiz",
+      "date": "2027-02-27",
+      "time": "17:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Málaga (La Malagueta)",
+      "type": "Festival",
+      "contentType": "festejo",
+      "breeding": "Santiago Domecq, Garcigrande, El Freixo, Talavante, Martín Lorca",
+      "participants": [
+        "Juan Mora",
+        "Enrique Ponce",
+        "Salvador Vega",
+        "Cayetano",
+        "Manuel Martínez"
+      ],
+      "name": "Festival benéfico en homenaje a Ricardo Ortiz",
+      "title": "Festival benéfico en homenaje a Ricardo Ortiz",
+      "image": null,
+      "eventUrl": "https://cadenaser.com/andalucia/2026/12/03/cartel-de-lujo-para-el-festival-en-memoria-de-ricardo-ortiz-el-27-de-febrero-en-la-malagueta-radio-sevilla/",
+      "sourceUrl": "https://cadenaser.com/andalucia/2026/12/03/cartel-de-lujo-para-el-festival-en-memoria-de-ricardo-ortiz-el-27-de-febrero-en-la-malagueta-radio-sevilla/",
+      "sourceLocalDate": "2027-02-27",
+      "sourceLocalTime": "17:00",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "Cadena SER"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Cadena SER",
+          "confidence": 80,
+          "sourceUrl": "https://cadenaser.com/andalucia/2026/12/03/cartel-de-lujo-para-el-festival-en-memoria-de-ricardo-ortiz-el-27-de-febrero-en-la-malagueta-radio-sevilla/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Cadena SER",
+        "type": "Cadena SER"
+      },
+      "country": "España",
+      "confidence": 94,
       "status": "confirmed"
     },
     {
