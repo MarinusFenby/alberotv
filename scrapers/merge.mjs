@@ -657,6 +657,32 @@ export function projectVerifiedMoroleonCartels(events, todayKey) {
   return added;
 }
 
+// Programa del comité de Cachachi 2026, página 9. Solo la lidia con
+// matadores a las 13:00, no el espectáculo cómico del mismo día.
+export function projectVerifiedCachachiCartel(events, todayKey) {
+  const id = "cachachi-2026-12-09-corrida";
+  const date = "2026-12-09";
+  if (date < todayKey || events.some(row => {
+    if (row.id === id) return true;
+    if ((row.sourceLocalDate || row.date) !== date || row.contentType === "programa") return false;
+    const place = normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" "));
+    return /\bcachachi\b/.test(place);
+  })) return 0;
+  events.push({
+    ...normalizeGenericEvent({
+      id, date, time: "19:00",
+      location: "Cachachi (Cajamarca) Perú", country: "Perú",
+      title: "Feria de la Inmaculada Concepción", type: "Corrida de toros",
+      participants: ["Javier Cardozo", "César Bazán «El Yeta»"], cattleCount: 3,
+      channel: "Sin TV", televised: false, televisionUnconfirmed: true,
+      sourceLocalDate: date, sourceLocalTime: "13:00", sourceTimeZone: "America/Lima",
+      sourceUrl: "https://fliphtml5.com/vbiek/PROGRAMA-OFICIAL-CACHACHI-2026-bF2o/"
+    }, "Comité de Feria de Cachachi"),
+    status: "confirmed", confidence: 94
+  });
+  return 1;
+}
+
 // Carteles fechados de Mugron publicados por Aplausos el 28/11/2026.
 const MUGRON_CARTELS_URL =
   "https://www.aplausos.es/mugron-cierra-los-carteles-de-su-tradicional-lunes-de-pascua/";
@@ -3096,6 +3122,7 @@ async function main() {
   mergeStats.added += projectVerifiedDolarCartel(merged, todayKey);
   mergeStats.added += projectVerifiedMalaguetaTribute(merged, todayKey);
   mergeStats.added += projectVerifiedMoroleonCartels(merged, todayKey);
+  mergeStats.added += projectVerifiedCachachiCartel(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
 
