@@ -559,6 +559,34 @@ export function projectVerifiedDolarCartel(events, todayKey) {
   return 1;
 }
 
+// Cartel presentado por Tauroemoción el 03/12/2026 en la Diputación de Málaga.
+export function projectVerifiedMalaguetaTribute(events, todayKey) {
+  const date = "2027-02-27";
+  const id = "malagueta-2027-02-27-festival-ricardo-ortiz";
+  if (date < todayKey || events.some(row => {
+    if (row.id === id) return true;
+    if ((row.sourceLocalDate || row.date) !== date || row.contentType === "programa") return false;
+    const place = normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" "));
+    return /\bmalagueta\b/.test(place) ||
+      (/\bmalaga\b/.test(place) && /\bricardo ortiz\b/.test(place)) ||
+      (normalizeText(row.location) === "malaga" && /\bfestival\b/.test(normalizeText(row.type)));
+  })) return 0;
+  const sourceUrl = "https://cadenaser.com/andalucia/2026/12/03/cartel-de-lujo-para-el-festival-en-memoria-de-ricardo-ortiz-el-27-de-febrero-en-la-malagueta-radio-sevilla/";
+  events.push({
+    ...normalizeGenericEvent({
+      id, date, time: "17:00", location: "Málaga (La Malagueta)",
+      title: "Festival benéfico en homenaje a Ricardo Ortiz", country: "España", type: "Festival",
+      participants: ["Juan Mora", "Enrique Ponce", "Salvador Vega", "Cayetano", "Manuel Martínez"],
+      breeding: "Santiago Domecq, Garcigrande, El Freixo, Talavante, Martín Lorca",
+      channel: "Sin TV", televised: false, televisionUnconfirmed: true,
+      sourceLocalDate: date, sourceLocalTime: "17:00", sourceTimeZone: "Europe/Madrid",
+      sourceUrl
+    }, "Cadena SER"),
+    status: "confirmed", confidence: 94
+  });
+  return 1;
+}
+
 // Carteles fechados de Mugron publicados por Aplausos el 28/11/2026.
 const MUGRON_CARTELS_URL =
   "https://www.aplausos.es/mugron-cierra-los-carteles-de-su-tradicional-lunes-de-pascua/";
@@ -2996,6 +3024,7 @@ async function main() {
   mergeStats.added += projectVerifiedGranaYOro(merged, todayKey);
   mergeStats.added += projectVerifiedLurinCartels(merged, todayKey);
   mergeStats.added += projectVerifiedDolarCartel(merged, todayKey);
+  mergeStats.added += projectVerifiedMalaguetaTribute(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
 
   if (removeJalpaNewYearGuest(merged) === "needs_review") {
