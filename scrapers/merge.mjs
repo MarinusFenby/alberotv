@@ -589,6 +589,32 @@ export function projectVerifiedApuntAchoReplay(events, todayKey) {
   return 1;
 }
 
+// RTVE, previsión fechada del 5 de diciembre: 13:25 hasta Jara y sedal a 14:15.
+export function projectVerifiedTendidoCeroLa2(events, todayKey) {
+  const date = "2026-12-05";
+  const time = "13:25";
+  const id = "rtve-la2-tendido-cero-2026-12-05-1325";
+  if (date < todayKey || events.some(row => row.id === id || (
+    (row.sourceLocalDate || row.date) === date &&
+    /^(?:rtve )?la ?2(?: (?:tve|rtve))?$/.test(normalizeText(row.channel || "")) &&
+    normalizeText(row.title || row.name || "").includes("tendido cero")
+  ))) return 0;
+  const schedule = {
+    sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: "Europe/Madrid",
+    sourceLocalEndDate: date, sourceLocalEndTime: "14:15"
+  };
+  events.push({
+    ...normalizeProgramEvent({
+      id, title: "Tendido Cero", date, time, source: "RTVE", channel: "La 2",
+      status: "confirmed", televised: true, ...schedule,
+      sourceUrl: "https://www.rtve.es/play/guia-tve/la2/ma%C3%B1ana",
+      eventUrl: "https://www.rtve.es/play/videos/tendido-cero/"
+    }),
+    channel: "La 2", ...schedule, status: "confirmed", confidence: 94
+  });
+  return 1;
+}
+
 export function projectVerifiedDolarCartel(events, todayKey) {
   const date = "2026-12-06";
   const id = "dolar-granada-2026-12-06-novillada";
@@ -3155,6 +3181,7 @@ async function main() {
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
   mergeStats.added += projectVerifiedApuntAchoReplay(merged, todayKey);
+  mergeStats.added += projectVerifiedTendidoCeroLa2(merged, todayKey);
 
   if (removeJalpaNewYearGuest(merged) === "needs_review") {
     console.warn("El cartel de Año Nuevo de Jalpa requiere revisión; se deja según la fuente.");
