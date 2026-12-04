@@ -560,6 +560,35 @@ export function projectVerifiedCanalSurMorante(events, todayKey) {
   return added;
 }
 
+// À Punt: emisión del 6 de diciembre en su señal terrestre, no en internet.
+// La corrida original de Acho es del 25 de octubre: esta ficha solo es TV.
+export function projectVerifiedApuntAchoReplay(events, todayKey) {
+  const date = "2026-12-06";
+  const time = "18:10";
+  const id = "apunt-acho-victorino-2026-12-06-1810";
+  if (date < todayKey || events.some(row => {
+    if (row.id === id) return true;
+    if ((row.sourceLocalDate || row.date) !== date ||
+        !/^a punt(?: |$)/.test(normalizeText(row.channel || ""))) return false;
+    const label = normalizeText(row.title || row.name || "");
+    return label.includes("acho") || (row.sourceLocalTime || row.time) === time;
+  })) return 0;
+  const schedule = {
+    sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: "Europe/Madrid",
+    sourceLocalEndDate: date, sourceLocalEndTime: "21:00"
+  };
+  const sourceUrl = "https://www.apuntmedia.es/programacio/tv/despus-dema-no-l-altre";
+  events.push({
+    ...normalizeProgramEvent({
+      id, title: "Feria de Acho (25/10): diferido, solo TV terrestre",
+      date, time, source: "À Punt", channel: "À Punt",
+      status: "confirmed", televised: true, deferred: true, sourceUrl, ...schedule
+    }),
+    ...schedule, status: "confirmed", confidence: 94
+  });
+  return 1;
+}
+
 export function projectVerifiedDolarCartel(events, todayKey) {
   const date = "2026-12-06";
   const id = "dolar-granada-2026-12-06-novillada";
@@ -3125,6 +3154,7 @@ async function main() {
   mergeStats.added += projectVerifiedCachachiCartel(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
+  mergeStats.added += projectVerifiedApuntAchoReplay(merged, todayKey);
 
   if (removeJalpaNewYearGuest(merged) === "needs_review") {
     console.warn("El cartel de Año Nuevo de Jalpa requiere revisión; se deja según la fuente.");
