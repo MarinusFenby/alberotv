@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-04T18:15:18.962Z",
-  "throughDate": "2026-12-04",
-  "eventCount": 723,
+  "generatedAt": "2026-12-05T01:12:40.471Z",
+  "throughDate": "2026-12-05",
+  "eventCount": 725,
   "events": [
     {
       "id": "cmm-2026-07-25-1245-1",
@@ -30268,6 +30268,98 @@
       "status": "confirmed",
       "sourceLocalEndDate": "2026-12-03",
       "sourceLocalEndTime": "04:10"
+    },
+    {
+      "id": "cyltv-la7-grana-y-oro-2026-12-04-1055",
+      "date": "2026-12-04",
+      "time": "10:55",
+      "channel": "La 7 CyL",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Grana y Oro",
+      "title": "Grana y Oro",
+      "image": null,
+      "eventUrl": "https://www.cyltvplay.es/player/d3badef6-d229-4a27-9609-03df3d17ca3/la7/la7",
+      "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/La8Leon",
+      "sourceLocalDate": "2026-12-04",
+      "sourceLocalTime": "10:55",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "CyLTV"
+      ],
+      "sourceDetails": [
+        {
+          "name": "CyLTV",
+          "confidence": 80,
+          "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/La8Leon",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "CyLTV",
+        "type": "CyLTV"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "sourceLocalEndDate": "2026-12-04",
+      "sourceLocalEndTime": "11:55"
+    },
+    {
+      "id": "altoromexico-57b14c910c0c14",
+      "date": "2026-12-04",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "Monterrey (Nuevo León) México",
+      "type": "Festival",
+      "contentType": "festejo",
+      "breeding": "",
+      "participants": [
+        "Pablo Hermoso de Mendoza",
+        "César Rincón",
+        "Hernán Ondarza",
+        "Enrique Ponce",
+        "Alfredo Gutiérrez",
+        "Juan Antonio Adame",
+        "Olga Casado",
+        "Ignacio Garibay hijo"
+      ],
+      "name": "Monterrey (Nuevo León) México",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceLocalDate": "2026-12-04",
+      "sourceLocalTime": "20:30",
+      "sourceTimeZone": "America/Monterrey",
+      "cattleCount": 8,
+      "sourceDescription": "Festival taurino",
+      "sources": [
+        "Al Toro México"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Al Toro México",
+          "confidence": 92,
+          "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+          "fetchedAt": "2026-12-04T18:15:01.645Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Al Toro México",
+        "localTime": "Al Toro México"
+      },
+      "country": "México",
+      "confidence": 94,
+      "status": "confirmed"
     }
   ]
 }
