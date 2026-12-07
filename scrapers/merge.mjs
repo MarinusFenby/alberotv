@@ -738,6 +738,34 @@ export function projectVerifiedCachachiCartel(events, todayKey) {
   return 1;
 }
 
+// Cartel fechado por Perú Taurino (5/12). Los cinco ejemplares
+// anunciados incluyen cuatro de muerte y uno de capa y muleta.
+export function projectVerifiedChotaRejones(events, todayKey) {
+  const id = "chota-2026-12-08-arte-del-rejoneo";
+  const date = "2026-12-08";
+  if (date < todayKey || events.some(row => {
+    if (row.id === id) return true;
+    if ((row.sourceLocalDate || row.date) !== date || row.contentType === "programa") return false;
+    const place = normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" "));
+    return /\b(?:chota|el vizcaino)\b/.test(place);
+  })) return 0;
+  events.push({
+    ...normalizeGenericEvent({
+      id, date, time: "21:00",
+      location: "Chota (Cajamarca) Perú", country: "Perú",
+      plaza: "Monumental El Vizcaíno",
+      title: "Corrida del Arte del Rejoneo", type: "Rejones",
+      participants: ["Ferrer Martín", "José Antonio Mancebo", "Ferrer Martín Junior", "Jorge Andreé"],
+      cattleCount: 5, breeding: "El Pilar de Achacota",
+      channel: "Sin TV", televised: false, televisionUnconfirmed: true,
+      sourceLocalDate: date, sourceLocalTime: "15:00", sourceTimeZone: "America/Lima",
+      sourceUrl: "https://perutaurino.blogspot.com/2026/12/corrida-del-arte-del-rejoneo-benefica.html"
+    }, "Perú Taurino"),
+    status: "confirmed", confidence: 94
+  });
+  return 1;
+}
+
 // Carteles fechados de Mugron publicados por Aplausos el 28/11/2026.
 const MUGRON_CARTELS_URL =
   "https://www.aplausos.es/mugron-cierra-los-carteles-de-su-tradicional-lunes-de-pascua/";
@@ -3178,6 +3206,7 @@ async function main() {
   mergeStats.added += projectVerifiedMalaguetaTribute(merged, todayKey);
   mergeStats.added += projectVerifiedMoroleonCartels(merged, todayKey);
   mergeStats.added += projectVerifiedCachachiCartel(merged, todayKey);
+  mergeStats.added += projectVerifiedChotaRejones(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
   mergeStats.added += projectVerifiedApuntAchoReplay(merged, todayKey);
