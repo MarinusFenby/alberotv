@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-07T20:05:56.831Z",
-  "throughDate": "2026-12-07",
-  "eventCount": 748,
+  "generatedAt": "2026-12-08T06:50:43.511Z",
+  "throughDate": "2026-12-08",
+  "eventCount": 749,
   "events": [
     {
       "id": "cmm-2026-07-25-1245-1",
@@ -31287,6 +31287,47 @@
       "country": "México",
       "confidence": 95,
       "status": "confirmed"
+    },
+    {
+      "id": "cyltv-la8-grana-y-oro-2026-12-07-1030",
+      "date": "2026-12-07",
+      "time": "10:30",
+      "channel": "La 8 CyL",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Grana y Oro",
+      "title": "Grana y Oro",
+      "image": null,
+      "eventUrl": "https://www.cyltv.es/GuiaTV/La8/Valladolid",
+      "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/Valladolid",
+      "sourceLocalDate": "2026-12-07",
+      "sourceLocalTime": "10:30",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "CyLTV"
+      ],
+      "sourceDetails": [
+        {
+          "name": "CyLTV",
+          "confidence": 80,
+          "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/Valladolid",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "CyLTV",
+        "type": "CyLTV"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "sourceLocalEndDate": "2026-12-07",
+      "sourceLocalEndTime": "11:20"
     }
   ]
 }
