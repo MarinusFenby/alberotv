@@ -15,7 +15,8 @@ test("tarde con matadores: tres reses, hora local y ningún dato supuesto de pla
   assert.deepEqual(e.participants, ["Javier Cardozo","César Bazán «El Yeta»"]);
   assert.equal(e.cattleCount,3);
   assert.equal(e.plaza,undefined);
-  assert.equal(e.breeding,"");
+  assert.equal(e.breeding,"Santa Victoria");
+  assert.match(e.fieldSources.breeding, /perutaurino.blogspot.com/);
   assert.equal(e.televised,false);
   assert.equal(e.televisionUnconfirmed,true);
   assert.equal(e.status,"confirmed");
@@ -37,4 +38,23 @@ test("no altera otros días, poblaciones ni programas y no reproyecta el pasado"
   assert.equal(projectVerifiedCachachiCartel(rows,"2026-12-09"),1);
   assert.deepEqual(rows.slice(0,3),preceding);
   assert.equal(projectVerifiedCachachiCartel([],"2026-12-10"),0);
+});
+
+test("completa solo la ganadería anunciada de la ficha exacta ya publicada", () => {
+  const rows = [];
+  projectVerifiedCachachiCartel(rows, "2026-12-09");
+  const [verified] = rows;
+  rows[0] = { ...verified, breeding: "", fieldSources: { localTime: "Comité" } };
+  const [base] = rows;
+  const others = [{ id: "otra" }, { ...base, id: "otra-cachachi", date: "2026-12-08" }];
+  rows.push(...others);
+  assert.equal(projectVerifiedCachachiCartel(rows, "2026-12-10"), 0);
+  assert.deepEqual(rows, [{ ...base, breeding: "Santa Victoria",
+    fieldSources: { ...base.fieldSources, breeding: verified.fieldSources.breeding } }, ...others]);
+  for (const group of [[{ ...base, status: "postponed" }], [base, base],
+    [{ ...base, breeding: "Otra ganadería" }], [{ ...base, sourceLocalTime: "14:00" }]]) {
+    const before = structuredClone(group);
+    assert.equal(projectVerifiedCachachiCartel(group, "2026-12-10"), 0);
+    assert.deepEqual(group, before);
+  }
 });
