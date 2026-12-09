@@ -1,0 +1,60 @@
+const merida = {
+  id: "altoromexico-6280f0be567990",
+  date: "2027-01-01",
+  location: "Mérida (Yucatán) México",
+  zone: "America/Merida",
+  type: "Rejones",
+  participants: ["Emiliano Gamero", "Cuauhtémoc Ayala", "Guillermo Hermoso de Mendoza"],
+  groups: ["Forcados del Aposento de Chamusca", "Forcados Amadores de México"],
+  source: "https://www.altoromexico.com/?acc=noticiad&id=53274"
+};
+const arandas = {
+  id: "altoromexico-2ae0d7d28fdb26",
+  date: "2027-01-09",
+  location: "Arandas (Jalisco) México",
+  zone: "America/Mexico_City",
+  type: "Corrida de toros",
+  participants: ["Pablo Hermoso de Mendoza", "Alfredo Ríos El Conde", "Xavier Ocampo",
+    "Óscar Rodríguez El Sevillano", "Antonio García El Chihuahua", "Manuel Quijas"],
+  source: "https://suertematadortoros.com/blog/2026/12/08/corrida-charro-taurina-en-arandas-el-9-de-enero-de-2027/"
+};
+const same = (a, b) => Array.isArray(a) && a.length === b.length &&
+  b.every((x, i) => x === a[i]);
+const matches = (r, fact) => r.date === fact.date && r.sourceLocalDate === fact.date &&
+  r.sourceLocalTime === "16:30" && r.sourceTimeZone === fact.zone &&
+  r.location === fact.location && r.country === "México" &&
+  r.contentType === "festejo" && r.type === fact.type && r.cattleCount === 6 &&
+  r.status === "confirmed";
+function apply(events, facts, patch) {
+  const hits = events.flatMap((row, i) => row?.id === facts.id ? [i] : []);
+  if (!hits.length) return "absent";
+  if (hits.length !== 1) return "needs_review";
+  const [i] = hits;
+  const row = events[i];
+  if (!matches(row, facts)) return "needs_review";
+  const change = patch(row);
+  if (typeof change === "string") return change;
+  events[i] = { ...row, ...change };
+  return "applied";
+}
+
+export function applyVerifiedJanuaryCartels(events) {
+  return {
+    merida: apply(events, merida, r => {
+      if (r.breeding !== "José Barba" || r.collectiveParticipants != null) return "needs_review";
+      if (same(r.participants, merida.participants)) return "unchanged";
+      if (!same(r.participants, [...merida.participants, ...merida.groups])) return "needs_review";
+      return { participants: [...merida.participants],
+        fieldSources: { ...r.fieldSources, participants: merida.source } };
+    }),
+    arandas: apply(events, arandas, r => {
+      if (!same(r.participants, arandas.participants)) return "needs_review";
+      if (r.breeding === "Marrón, Cerro Viejo") return "unchanged";
+      if ((r.breeding ?? "") !== "") return "needs_review";
+      // 2 Marrón (rejones) + 4 Cerro Viejo. No se identifica ganadería ni
+      // número adicionales para el abridor: se conserva el recuento publicado.
+      return { breeding: "Marrón, Cerro Viejo",
+        fieldSources: { ...r.fieldSources, breeding: arandas.source } };
+    })
+  };
+}
