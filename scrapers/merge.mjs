@@ -828,6 +828,23 @@ export function projectVerifiedMoroleonCartels(events, todayKey) {
 export function projectVerifiedCachachiCartel(events, todayKey) {
   const id = "cachachi-2026-12-09-corrida";
   const date = "2026-12-09";
+  const breedingSource = "https://perutaurino.blogspot.com/2026/12/corrida-mano-a-mano-en-cachachi.html?m=0";
+  const matchingRows = events.filter(row => row.id === id);
+  if (matchingRows.length === 1) {
+    const [row] = matchingRows;
+    if (row.date === date && row.sourceLocalDate === date && row.sourceLocalTime === "13:00" &&
+        row.sourceTimeZone === "America/Lima" && row.location === "Cachachi (Cajamarca) Perú" &&
+        row.status === "confirmed" && row.type === "Corrida de toros" &&
+        row.cattleCount === 3 && !String(row.breeding || "").trim() &&
+        row.participants?.length === 2 && row.participants[0] === "Javier Cardozo" &&
+        row.participants[1] === "César Bazán «El Yeta»") {
+      events[events.indexOf(row)] = {
+        ...row, breeding: "Santa Victoria",
+        fieldSources: { ...row.fieldSources, breeding: breedingSource }
+      };
+    }
+    return 0;
+  }
   if (date < todayKey || events.some(row => {
     if (row.id === id) return true;
     if ((row.sourceLocalDate || row.date) !== date || row.contentType === "programa") return false;
@@ -840,11 +857,12 @@ export function projectVerifiedCachachiCartel(events, todayKey) {
       location: "Cachachi (Cajamarca) Perú", country: "Perú",
       title: "Feria de la Inmaculada Concepción", type: "Corrida de toros",
       participants: ["Javier Cardozo", "César Bazán «El Yeta»"], cattleCount: 3,
+      breeding: "Santa Victoria",
       channel: "Sin TV", televised: false, televisionUnconfirmed: true,
       sourceLocalDate: date, sourceLocalTime: "13:00", sourceTimeZone: "America/Lima",
       sourceUrl: "https://fliphtml5.com/vbiek/PROGRAMA-OFICIAL-CACHACHI-2026-bF2o/"
     }, "Comité de Feria de Cachachi"),
-    status: "confirmed", confidence: 94
+    status: "confirmed", confidence: 94, fieldSources: { breeding: breedingSource }
   });
   return 1;
 }
