@@ -877,6 +877,31 @@ export function projectVerifiedChotaRejones(events, todayKey) {
   return 1;
 }
 
+// Presentación de Sol y Sombra, recogida por Al Toro y Tu Peña TV.
+export function projectVerifiedSanPabloTecalco(events, todayKey) {
+  const id = "san-pablo-tecalco-2026-12-13-novillada";
+  const date = "2026-12-13";
+  if (date < todayKey || events.some(row => {
+    if (row.id === id) return true;
+    if ((row.sourceLocalDate || row.date) !== date || row.contentType === "programa") return false;
+    const place = normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" "));
+    return /\b(?:tecalco|eduardo liceaga)\b/.test(place);
+  })) return 0;
+  events.push({
+    ...normalizeGenericEvent({
+      id, date, time: "23:00",
+      location: "San Pablo Tecalco (Estado de México) México", country: "México",
+      plaza: "Plaza de Toros Eduardo Liceaga", title: "Novillada mixta", type: "Novillada",
+      participants: ["Antonio Peláez", "Alejandro Reyes", "Jesús Meléndez", "Daniel Nava «El Pintas»"],
+      cattleCount: 4, channel: "Sin TV", televised: false, televisionUnconfirmed: true,
+      sourceLocalDate: date, sourceLocalTime: "16:00", sourceTimeZone: "America/Mexico_City",
+      sourceUrl: "https://www.altoromexico.com/?acc=noticiad&id=53217"
+    }, "Al Toro México"),
+    status: "confirmed", confidence: 94
+  });
+  return 1;
+}
+
 // Carteles fechados de Mugron publicados por Aplausos el 28/11/2026.
 const MUGRON_CARTELS_URL =
   "https://www.aplausos.es/mugron-cierra-los-carteles-de-su-tradicional-lunes-de-pascua/";
@@ -3321,6 +3346,7 @@ async function main() {
   mergeStats.added += projectVerifiedMoroleonCartels(merged, todayKey);
   mergeStats.added += projectVerifiedCachachiCartel(merged, todayKey);
   mergeStats.added += projectVerifiedChotaRejones(merged, todayKey);
+  mergeStats.added += projectVerifiedSanPabloTecalco(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
   mergeStats.added += projectVerifiedApuntAchoReplay(merged, todayKey);
