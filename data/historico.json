@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-08T19:18:44.393Z",
-  "throughDate": "2026-12-08",
-  "eventCount": 749,
+  "generatedAt": "2026-12-09T04:14:28.457Z",
+  "throughDate": "2026-12-09",
+  "eventCount": 751,
   "events": [
     {
       "id": "cmm-2026-07-25-1245-1",
@@ -31328,6 +31328,98 @@
       "status": "probable",
       "sourceLocalEndDate": "2026-12-07",
       "sourceLocalEndTime": "11:20"
+    },
+    {
+      "id": "chota-2026-12-08-arte-del-rejoneo",
+      "date": "2026-12-08",
+      "time": "21:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Chota (Cajamarca) Perú",
+      "type": "Rejones",
+      "contentType": "festejo",
+      "breeding": "El Pilar de Achacota",
+      "participants": [
+        "Ferrer Martín",
+        "José Antonio Mancebo",
+        "Ferrer Martín Junior",
+        "Jorge Andreé"
+      ],
+      "name": "Corrida del Arte del Rejoneo",
+      "title": "Corrida del Arte del Rejoneo",
+      "image": null,
+      "eventUrl": "https://perutaurino.blogspot.com/2026/12/corrida-del-arte-del-rejoneo-benefica.html",
+      "sourceUrl": "https://perutaurino.blogspot.com/2026/12/corrida-del-arte-del-rejoneo-benefica.html",
+      "sourceLocalDate": "2026-12-08",
+      "sourceLocalTime": "15:00",
+      "sourceTimeZone": "America/Lima",
+      "cattleCount": 5,
+      "plaza": "Monumental El Vizcaíno",
+      "sources": [
+        "Perú Taurino"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Perú Taurino",
+          "confidence": 80,
+          "sourceUrl": "https://perutaurino.blogspot.com/2026/12/corrida-del-arte-del-rejoneo-benefica.html",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Perú Taurino",
+        "type": "Perú Taurino"
+      },
+      "country": "Perú",
+      "confidence": 94,
+      "status": "confirmed"
+    },
+    {
+      "id": "plazaticket-la-esperanza-143",
+      "date": "2026-12-08",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Lurín (Lima) Perú",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "",
+      "participants": [
+        "Sebastián Castella",
+        "Alejandro Talavante",
+        "Joaquín Galdós"
+      ],
+      "name": "Lurín (Lima) Perú",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://plazaticket.com/evento/primera-tarde",
+      "sourceUrl": "https://plazaticket.com/evento/primera-tarde",
+      "sourceLocalDate": "2026-12-08",
+      "sourceLocalTime": "15:30",
+      "sourceTimeZone": "America/Lima",
+      "plaza": "Plaza de Toros La Esperanza",
+      "sources": [
+        "PlazaTicket"
+      ],
+      "sourceDetails": [
+        {
+          "name": "PlazaTicket",
+          "confidence": 80,
+          "sourceUrl": "https://plazaticket.com/evento/primera-tarde",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "PlazaTicket",
+        "type": "PlazaTicket"
+      },
+      "country": "Perú",
+      "confidence": 94,
+      "status": "confirmed"
     }
   ]
 }
