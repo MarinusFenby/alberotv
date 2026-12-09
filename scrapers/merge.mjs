@@ -8,6 +8,7 @@ import { sourceHealth as describeSourceHealth } from "./source-health.mjs";
 import { projectFabricaMariaCorrection } from "./fabrica-maria-override.mjs";
 import { applyEmilianoZapataCount } from "./emiliano-zapata-count-override.mjs";
 import { applyVerifiedValparaisoCartel } from "./valparaiso-20261212-override.mjs";
+import { applyVerifiedJanuaryCartels } from "./enero-carteles-2027.mjs";
 
 
 /* Horas de inicio verificadas del festejo, no horas de emisión.
@@ -3356,6 +3357,9 @@ async function main() {
   applyVerifiedLeonLightsCartel(merged);
   if (applyVerifiedValparaisoCartel(merged) === "needs_review") {
     console.warn("El cartel de Valparaíso del 12 de diciembre requiere revisión; se deja según la fuente.");
+  }
+  if (Object.values(applyVerifiedJanuaryCartels(merged)).includes("needs_review")) {
+    console.warn("Algún cartel verificado de enero requiere revisión; se conserva el dato de la fuente.");
   }
   mergeStats.added += projectVerifiedGranaYOro(merged, todayKey);
   mergeStats.added += projectVerifiedLurinCartels(merged, todayKey);
