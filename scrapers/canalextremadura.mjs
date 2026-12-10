@@ -209,6 +209,17 @@ function decodeHtmlEntities(value = "") {
     .replace(/&gt;/g, ">");
 }
 
+export function assertCurrentGrid(dates, observedAt = new Date()) {
+  const local = new Intl.DateTimeFormat("en-CA", {
+    timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(observedAt);
+  const fields = Object.fromEntries(local.map(({ type, value }) => [type, value]));
+  const today = toISODate(fields.year, fields.month, fields.day);
+  if (!dates.includes(today)) {
+    throw new Error(`La parrilla no cubre ${today} (Madrid): ${dates[0]} a ${dates.at(-1)}.`);
+  }
+}
+
 async function findWeeklyPdf(page) {
   // Primer intento: leer directamente el HTML. Evita que GitHub Actions
   // se quede esperando a que terminen analíticas, anuncios u otras conexiones.
@@ -450,6 +461,7 @@ try {
   const pdfUrl = pdfOverride || await findWeeklyPdf(page);
   const { items, pageText, edges } = await readPdf(pdfUrl);
   const dates = parseWeekDates(pdfUrl, pageText);
+  assertCurrentGrid(dates);
   const events = extractEvents(items, dates, pdfUrl, edges);
 
   const payload = {
