@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T10:54:20.466Z",
+  "generatedAt": "2026-12-10T11:50:34.253Z",
   "degraded": true,
-  "eventCount": 832,
-  "bullfightingEventCount": 722,
+  "eventCount": 831,
+  "bullfightingEventCount": 721,
   "programCount": 110,
   "mergeStats": {
     "historicalCandidates": 1504,
@@ -14,7 +14,8 @@
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
     "reschedulesApplied": 0,
-    "verifiedAlmendralejoDuplicateRemoved": 0
+    "verifiedAlmendralejoDuplicateRemoved": 0,
+    "verifiedMeridaGuadalupanaDuplicateRemoved": 1
   },
   "sources": {
     "elMuletazo": 2,
@@ -32594,46 +32595,6 @@
       "country": "Perú",
       "confidence": 94,
       "status": "confirmed"
-    },
-    {
-      "id": "mundotoro-055651bbefd673",
-      "date": "2026-12-12",
-      "time": null,
-      "channel": "Sin TV",
-      "deferred": false,
-      "televised": false,
-      "televisionUnconfirmed": false,
-      "location": "Mérida (Yucatán) México",
-      "type": "Corrida de toros",
-      "contentType": "festejo",
-      "breeding": "La Estancia",
-      "participants": [
-        "David de Miranda",
-        "Isaac Fonseca",
-        "Luis David Adame"
-      ],
-      "name": "Mérida (Yucatán) México",
-      "title": null,
-      "image": null,
-      "eventUrl": "https://www.mundotoro.com/carteles-taurinos",
-      "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-      "sources": [
-        "Mundotoro"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Mundotoro",
-          "confidence": 86,
-          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-10T07:48:50.710Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Mundotoro"
-      },
-      "country": "México",
-      "confidence": 89,
-      "status": "probable"
     },
     {
       "id": "mundotoro-bef7bb5dc3e472",
