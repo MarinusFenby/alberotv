@@ -1,0 +1,71 @@
+const illescas = {
+  key: "illescas", city: "Illescas", location: "Illescas (Toledo)", venue: "Plaza de Toros Cubierta de Illescas",
+  country: "España", zone: "Europe/Madrid", source: "MaxiToro",
+  url: "https://www.maxitoro.com/actualidad/maxitoro-presenta-una-feria-del-milagro-2027-lujo-557",
+  countSource: "https://elestoconazo.es/wp-content/uploads/2026/12/HZLRffVW0AA13rf.jpeg",
+  title: "Feria del Milagro"
+};
+const villaseca = {
+  key: "villaseca-de-la-sagra", city: "Villaseca de la Sagra", location: "Villaseca de la Sagra (Toledo)", venue: "Plaza de Toros La Sagra",
+  country: "España", zone: "Europe/Madrid", source: "Ayuntamiento de Villaseca de la Sagra",
+  url: "https://www.villasecadelasagra.es/es/noticias/villaseca-de-la-sagra-presenta-la-v-corrida-de-toros-benefica",
+  title: "V Corrida de Toros Benéfica"
+};
+const vic = {
+  key: "vic-fezensac", city: "Vic-Fezensac", location: "Vic-Fezensac (Gers) Francia", venue: "Arènes Joseph Fourniol",
+  country: "Francia", zone: "Europe/Paris", source: "Club Taurin Vicois",
+  url: "https://toros-en-vic.fr/2026/12/07/les-ganaderias-pour-la-feria-2026-2/",
+  title: "Feria del Toro de Vic-Fezensac"
+};
+const corrida = "Corrida de toros";
+const schedule = [
+  [illescas, "2027-03-13", "17:30", "corrida", corrida, "Domingo Hernández", 6,
+    ["Alejandro Talavante", "Juan Ortega", "Roca Rey"]],
+  [illescas, "2027-03-14", "17:30", "rejones", "Rejones", "Pablo Hermoso de Mendoza", 6,
+    ["Sergio Galán", "Lea Vicens", "Guillermo Hermoso de Mendoza"]],
+  [villaseca, "2027-03-20", "17:00", "corrida-benefica", corrida,
+    "Adolfo Martín, Baltasar Ibán, Cebada Gago, Herederos de Celestino Cuadri, Fuente Ymbro, Peñajara", 6, ["Morenito de Aranda"]],
+  [vic, "2027-05-15", "11:00", "novillada", "Novillada con picadores", "Saltillo", 6, []],
+  [vic, "2027-05-15", "18:00", "corrida", corrida, "Dolores Aguirre", 6, []],
+  [vic, "2027-05-16", "11:00", "concurso", corrida,
+    "Saltillo, Fraile, Barcial, Samuel Flores, Araúz de Robles, Valdellán", null, []],
+  [vic, "2027-05-16", "18:00", "corrida", corrida, "Pallarés", 6, []],
+  [vic, "2027-05-17", "11:00", "sin-picadores", "Novillada sin picadores", "", null, []],
+  [vic, "2027-05-17", "17:00", "corrida", corrida, "Miura", 6, []],
+];
+const key = (v = "") => String(v ?? "").normalize("NFD").replace(/\p{M}/gu, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const samePlace = (row, group) => [row.location, row.venue, row.venueName, row.name]
+  .map(key).some(x => [key(group.city), key(group.venue)].some(needle => ` ${x} `.includes(` ${needle} `)));
+
+// A fixture already imported for this same venue, date and session wins. Unknown
+// time is only a collision for the same family; do not merge morning and evening.
+export function projectVerifiedSpring2027(events, todayKey) {
+  if (!todayKey) return 0;
+  let added = 0;
+  for (const [group, date, time, suffix, type, breeding, count, participants] of schedule) {
+    if (date < todayKey) continue;
+    const id = `${group.key}-${date}-${suffix}`;
+    const family = value => key(value).startsWith("novillada") ? "novillada" :
+      key(value).includes("rejon") ? "rejones" : key(value).includes("corrida") ? "corrida" : key(value);
+    if (events.some(row => row.id === id || (row.sourceLocalDate || row.date) === date &&
+        row.contentType !== "programa" && samePlace(row, group) &&
+        ((row.sourceLocalTime || row.time) === time ||
+        (!(row.sourceLocalTime || row.time) && (!row.type || family(row.type) === family(type)))))) continue;
+    const title = suffix === "concurso" ? "Corrida concurso de ganaderías · Feria del Toro de Vic-Fezensac" : `${type} · ${group.title}`;
+    events.push({
+      id, date, time, channel: "Sin TV", deferred: false, televised: false, televisionUnconfirmed: true,
+      location: group.location, venue: group.venue, type, contentType: "festejo", breeding, participants: [...participants],
+      name: title, title, image: null, eventUrl: group.url, sourceUrl: group.url,
+      sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: group.zone,
+      ...(count == null ? {} : { cattleCount: count }),
+      sources: [group.source], sourceDetails: [{ name: group.source, confidence: 96, sourceUrl: group.url, fetchedAt: null }],
+      fieldSources: { date: group.url, localTime: group.url, type: group.url,
+        ...(breeding ? { breeding: group.url } : {}),
+        ...(count == null ? {} : { cattleCount: group.countSource || group.url }) },
+      country: group.country, confidence: 96, status: "confirmed"
+    });
+    added++;
+  }
+  return added;
+}
