@@ -1,3 +1,4 @@
+import { removeVerifiedMeridaGuadalupanaDuplicate } from "./merida-guadalupana-verified.mjs";
 import { projectVerifiedSanJuanNavidad } from "./san-juan-navidad-verified.mjs";
 import { projectVerifiedAtltzayancaCount } from "./atltzayanca-verified-count.mjs";
 import { isTorosParaTodosTitle, torosParaTodosSignal } from "./canalsur-toros-epg.mjs";
@@ -3538,6 +3539,7 @@ async function main() {
   }
 
   mergeStats.verifiedAlmendralejoDuplicateRemoved = removeVerifiedAlmendralejoDuplicate(merged);
+  if (removeVerifiedMeridaGuadalupanaDuplicate(merged, todayKey)) mergeStats.verifiedMeridaGuadalupanaDuplicateRemoved = 1;
   // Mantén el aviso verificado si Cartelería aún remite a la fecha anterior.
   const guadalajara = projectGuadalajara(merged);
   if (guadalajara.status === "applied") {
