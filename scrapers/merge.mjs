@@ -1,3 +1,4 @@
+import { projectVerifiedSpring2027 } from "./primavera-carteles-2027.mjs";
 import { removeVerifiedCincoVillasDuplicate, restoreVerifiedHuamantlaCount } from "./cinco-villas-huamantla-verified.mjs";
 import { removeVerifiedMeridaGuadalupanaDuplicate } from "./merida-guadalupana-verified.mjs";
 import { projectVerifiedSanJuanNavidad } from "./san-juan-navidad-verified.mjs";
@@ -3551,6 +3552,7 @@ async function main() {
   } else if (guadalajara.status === "needs_review") {
     console.warn("Guadalajara del 20 de diciembre: datos de reprogramación en conflicto.");
   }
+  mergeStats.added += projectVerifiedSpring2027(merged, todayKey);
   sortEvents(merged);
 
   const programCount =
