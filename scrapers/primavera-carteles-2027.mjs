@@ -27,7 +27,7 @@ const schedule = [
     "Adolfo Martín, Baltasar Ibán, Cebada Gago, Herederos de Celestino Cuadri, Fuente Ymbro, Peñajara", 6, ["Morenito de Aranda"]],
   [vic, "2027-05-15", "11:00", "novillada", "Novillada con picadores", "Saltillo", 6, []],
   [vic, "2027-05-15", "18:00", "corrida", corrida, "Dolores Aguirre", 6, []],
-  [vic, "2027-05-16", "11:00", "concurso", corrida,
+  [vic, "2027-05-16", "11:00", "concurso", "Corrida de toros (concurso de ganaderías)",
     "Saltillo, Fraile, Barcial, Samuel Flores, Araúz de Robles, Valdellán", null, []],
   [vic, "2027-05-16", "18:00", "corrida", corrida, "Pallarés", 6, []],
   [vic, "2027-05-17", "11:00", "sin-picadores", "Novillada sin picadores", "", null, []],
@@ -55,7 +55,9 @@ export function projectVerifiedSpring2027(events, todayKey) {
     const title = suffix === "concurso" ? "Corrida concurso de ganaderías · Feria del Toro de Vic-Fezensac" : `${type} · ${group.title}`;
     events.push({
       id, date, time, channel: "Sin TV", deferred: false, televised: false, televisionUnconfirmed: true,
-      location: group.location, venue: group.venue, type, contentType: "festejo", breeding, participants: [...participants],
+      location: group.location, venue: group.venue, type,
+      ...(suffix === "concurso" ? { category: corrida } : {}),
+      contentType: "festejo", breeding, participants: [...participants],
       name: title, title, image: null, eventUrl: group.url, sourceUrl: group.url,
       sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: group.zone,
       ...(count == null ? {} : { cattleCount: count }),

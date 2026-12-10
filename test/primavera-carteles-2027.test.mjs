@@ -32,3 +32,14 @@ test("no sobrescribe correcciones ni completa detalles que aún no ha anunciado 
   assert.deepEqual(morning.participants,[]);
   assert.equal(add([],"2027-05-18"),0);
 });
+test("Vic del 16: concurso y corrida conservan tipos distintos y categoría de plaza", () => {
+  const events = cards().filter(e => e.id.startsWith("vic-") && e.date === "2027-05-16");
+  const [competition, evening] = events;
+  assert.equal(competition.type, "Corrida de toros (concurso de ganaderías)");
+  assert.equal(competition.category, evening.type);
+  assert.notEqual(competition.type, evening.type);
+  assert.equal(competition.sourceLocalTime, "11:00");
+  assert.equal(evening.sourceLocalTime, "18:00");
+  assert.equal(evening.breeding, "Pallarés");
+  assert.equal(evening.cattleCount, 6);
+});
