@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-09T18:15:44.099Z",
-  "throughDate": "2026-12-09",
-  "eventCount": 751,
+  "generatedAt": "2026-12-10T07:49:12.410Z",
+  "throughDate": "2026-12-10",
+  "eventCount": 753,
   "events": [
     {
       "id": "cmm-2026-07-25-1245-1",
@@ -31344,7 +31344,6 @@
       "participants": [
         "Ferrer Martín Junior",
         "José Antonio Mancebo",
-        "Ferrer Martín Junior",
         "Jorge Andreé"
       ],
       "name": "Corrida del Arte del Rejoneo",
@@ -31420,6 +31419,102 @@
       "country": "Perú",
       "confidence": 82,
       "status": "probable"
+    },
+    {
+      "id": "cachachi-2026-12-09-corrida",
+      "date": "2026-12-09",
+      "time": "19:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Cachachi (Cajamarca) Perú",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Santa Victoria",
+      "participants": [
+        "Javier Cardozo",
+        "César Bazán «El Yeta»"
+      ],
+      "name": "Feria de la Inmaculada Concepción",
+      "title": "Feria de la Inmaculada Concepción",
+      "image": null,
+      "eventUrl": "https://fliphtml5.com/vbiek/PROGRAMA-OFICIAL-CACHACHI-2026-bF2o/",
+      "sourceUrl": "https://fliphtml5.com/vbiek/PROGRAMA-OFICIAL-CACHACHI-2026-bF2o/",
+      "sourceLocalDate": "2026-12-09",
+      "sourceLocalTime": "13:00",
+      "sourceTimeZone": "America/Lima",
+      "cattleCount": 3,
+      "sources": [
+        "Comité de Feria de Cachachi"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Comité de Feria de Cachachi",
+          "confidence": 80,
+          "sourceUrl": "https://fliphtml5.com/vbiek/PROGRAMA-OFICIAL-CACHACHI-2026-bF2o/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Comité de Feria de Cachachi",
+        "type": "Comité de Feria de Cachachi",
+        "breeding": "https://perutaurino.blogspot.com/2026/12/corrida-mano-a-mano-en-cachachi.html?m=0"
+      },
+      "country": "Perú",
+      "confidence": 94,
+      "status": "confirmed"
+    },
+    {
+      "id": "mundotoro-27db80841469b3",
+      "date": "2026-12-09",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "San Pedro Arriba (Estado de México) México",
+      "type": "Festejo mixto",
+      "contentType": "festejo",
+      "breeding": "La Muralla, Carranco",
+      "participants": [
+        "Andrés Rozo",
+        "Miriam Cabas",
+        "Luz Elena Martínez"
+      ],
+      "name": "San Pedro Arriba (Estado de México) México",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sources": [
+        "Mundotoro",
+        "Al Toro México"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-09T18:15:22.400Z"
+        },
+        {
+          "name": "Al Toro México",
+          "confidence": 92,
+          "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+          "fetchedAt": "2026-12-09T18:15:25.540Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Al Toro México",
+        "localTime": "Al Toro México"
+      },
+      "country": "México",
+      "confidence": 97,
+      "status": "confirmed",
+      "sourceLocalDate": "2026-12-09",
+      "sourceLocalTime": "14:00",
+      "sourceTimeZone": "America/Mexico_City"
     }
   ]
 }
