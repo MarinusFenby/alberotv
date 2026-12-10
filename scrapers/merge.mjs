@@ -965,6 +965,34 @@ export function mergeVerifiedMugronCartels(events) {
   ));
 }
 
+// La Unica presentó ambos carteles juntos; los dos festejos son independientes.
+export function mergeVerifiedLaCrauCartels(events) {
+  const date = "2027-04-10";
+  const source = "Vuelta a los Toros";
+  const sourceUrl = "https://www.vueltaalostoros.fr/saint-martin-de-crau-des-cartels-fideles-aux-attentes-pour-la-feria-de-la-crau-2027/";
+  const corroboration = "https://feria.tv/news/3894/saint-martin-de-crau-presenta-los-carteles-de-la-feria-de-la-crau/";
+  const cards = [
+    ["novillada", "11:00", "Novillada con picadores", "Turquay", 4, ["Clément Hargous", "Hugo Tarbelli"]],
+    ["corrida", "16:30", "Corrida de toros", "Prieto de la Cal", 6, ["Octavio Chacón", "Damián Castaño", "Francisco Montero"]]
+  ];
+  return cards.map(([suffix, time, type, breeding, cattleCount, participants]) => {
+    const event = normalizeGenericEvent({
+      id: `saint-martin-de-crau-${date}-${suffix}`,
+      date, time, type, title: `${type} · Feria de la Crau`,
+      location: "Saint-Martin-de-Crau (Arènes Louis Thiers) Francia", country: "Francia",
+      breeding, participants, channel: "Sin TV", televised: false, televisionUnconfirmed: true,
+      sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: "Europe/Paris", sourceUrl,
+      fieldSources: { date: sourceUrl, localTime: sourceUrl, breeding: sourceUrl, cattleCount: sourceUrl }
+    }, source);
+    event.cattleCount = cattleCount;
+    event.sources.push("Feria TV");
+    event.sourceDetails.push(createSourceDetail("Feria TV", corroboration, null));
+    event.confidence = Math.max(event.confidence, 96);
+    event.status = "confirmed";
+    return addOrMergeEvent(events, event);
+  });
+}
+
 /*
  * Emisiones especiales confirmadas públicamente que OneToro anuncia
  * fuera de su contenedor habitual de próximos festejos. Se mantienen
@@ -3289,6 +3317,10 @@ async function main() {
   }
 
   for (const result of mergeVerifiedMugronCartels(merged)) {
+    mergeStats[result.merged ? "merged" : "added"] += 1;
+  }
+
+  for (const result of mergeVerifiedLaCrauCartels(merged)) {
     mergeStats[result.merged ? "merged" : "added"] += 1;
   }
 
