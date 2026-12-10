@@ -3443,8 +3443,8 @@ async function main() {
   // Mantén el aviso verificado si Cartelería aún remite a la fecha anterior.
   const guadalajara = projectGuadalajara(merged);
   if (guadalajara.status === "applied") {
-    const idx = guadalajara.events.findIndex((event, i) => event !== merged[i]);
-    merged[idx] = guadalajara.events[idx];
+    merged.length = 0;
+    for (const event of guadalajara.events) merged.push(event);
   } else if (guadalajara.status === "needs_review") {
     console.warn("Guadalajara del 20 de diciembre: datos de reprogramación en conflicto.");
   }

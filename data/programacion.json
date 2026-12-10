@@ -1,8 +1,8 @@
 {
   "generatedAt": "2026-12-10T07:49:12.407Z",
   "degraded": true,
-  "eventCount": 827,
-  "bullfightingEventCount": 721,
+  "eventCount": 826,
+  "bullfightingEventCount": 720,
   "programCount": 106,
   "mergeStats": {
     "historicalCandidates": 1504,
@@ -32794,46 +32794,6 @@
       "status": "confirmed"
     },
     {
-      "id": "mundotoro-5df1726716cb63",
-      "date": "2026-12-13",
-      "time": null,
-      "channel": "Sin TV",
-      "deferred": false,
-      "televised": false,
-      "televisionUnconfirmed": false,
-      "location": "Guadalajara (Jalisco) México",
-      "type": "Corrida de toros",
-      "contentType": "festejo",
-      "breeding": "Fernando de la Mora",
-      "participants": [
-        "Daniel Luque",
-        "Diego San Román",
-        "Diego Silveti"
-      ],
-      "name": "Guadalajara (Jalisco) México",
-      "title": null,
-      "image": null,
-      "eventUrl": "https://www.mundotoro.com/carteles-taurinos",
-      "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-      "sources": [
-        "Mundotoro"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Mundotoro",
-          "confidence": 86,
-          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-10T07:48:50.710Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Mundotoro"
-      },
-      "country": "México",
-      "confidence": 89,
-      "status": "probable"
-    },
-    {
       "id": "mundotoro-4151a4207d5a78",
       "date": "2026-12-13",
       "time": null,
@@ -33065,7 +33025,7 @@
       "status": "confirmed"
     },
     {
-      "id": "altoromexico-c247a97c02f315",
+      "id": "mundotoro-5df1726716cb63",
       "date": "2026-12-20",
       "time": null,
       "channel": "Sin TV",
@@ -33075,7 +33035,7 @@
       "location": "Guadalajara (Jalisco) México",
       "type": "Corrida de toros",
       "contentType": "festejo",
-      "breeding": "Tequisquiapan, Fernando de la Mora",
+      "breeding": "Tequisquiapan de Fernando de la Mora",
       "participants": [
         "Daniel Luque",
         "Diego Silveti",
@@ -33084,8 +33044,8 @@
       "name": "Guadalajara (Jalisco) México",
       "title": null,
       "image": null,
-      "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-      "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "eventUrl": "https://www.altoromexico.com/?acc=noticiad&id=53283",
+      "sourceUrl": "https://www.altoromexico.com/?acc=noticiad&id=53283",
       "sourceLocalDate": "2026-12-20",
       "sourceLocalTime": "16:30",
       "sourceTimeZone": "America/Mexico_City",
@@ -33104,11 +33064,15 @@
       ],
       "fieldSources": {
         "type": "Al Toro México",
-        "localTime": "Al Toro México"
+        "localTime": "https://www.altoromexico.com/?acc=noticiad&id=53283",
+        "date": "https://www.altoromexico.com/?acc=noticiad&id=53283",
+        "breeding": "https://www.altoromexico.com/?acc=noticiad&id=53283",
+        "cattleCount": "https://www.altoromexico.com/?acc=noticiad&id=53283"
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
+      "status": "confirmed",
+      "rescheduledFrom": "2026-12-13"
     },
     {
       "id": "altoromexico-499b4e20424f77",
