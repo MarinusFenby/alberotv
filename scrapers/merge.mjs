@@ -897,6 +897,33 @@ export function projectVerifiedChotaRejones(events, todayKey) {
   return 1;
 }
 
+// La tercera tarde de Macusani tiene cartel propio. No completar otras fechas con estos datos.
+export function projectVerifiedMacusaniThirdCard(events, todayKey) {
+  const id = "macusani-2026-12-12-corrida";
+  const date = "2026-12-12";
+  if (date < todayKey || events.some(row => {
+    if (row.id === id) return true;
+    if ((row.sourceLocalDate || row.date) !== date || row.contentType === "programa") return false;
+    return /\b(?:macusani|allincc?apac)\b/.test(normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" ")));
+  })) return 0;
+  const poster = "https://img.lavozdeltoro.es/1794736969908-uifhfw0.webp";
+  const report = "https://www.xn--tupeatv-7za.com/2026/12/tercia-mexicana-protagonizara-la-iii.html";
+  const event = normalizeGenericEvent({
+    id, date, time: "19:00", location: "Macusani (Puno) Perú", country: "Perú",
+    title: "Feria de la Inmaculada Concepción · Plaza Monumental Allinccapac",
+    type: "Corrida de toros",
+    participants: ["Manolo Juárez «El Poeta»", "Angelino de Arriaga", "Román Martínez"],
+    breeding: "Perlas de Santa Rosa, La Inmaculada Macusani, Flor de Chapiña y Peña Hermosa",
+    channel: "Sin TV", televised: false, televisionUnconfirmed: true,
+    sourceLocalDate: date, sourceLocalTime: "13:00", sourceTimeZone: "America/Lima",
+    sourceUrl: report, fieldSources: { date: poster, localTime: poster, breeding: poster, cattleCount: poster, participants: report }
+  }, "Tu Peña TV");
+  events.push({ ...event, cattleCount: 6, status: "confirmed", confidence: 96,
+    sources: [...event.sources, "La Voz del Toro"],
+    sourceDetails: [...event.sourceDetails, createSourceDetail("La Voz del Toro", poster, null)] });
+  return 1;
+}
+
 // Presentación de Sol y Sombra, recogida por Al Toro y Tu Peña TV.
 export function projectVerifiedSanPabloTecalco(events, todayKey) {
   const id = "san-pablo-tecalco-2026-12-13-novillada";
@@ -3402,6 +3429,7 @@ async function main() {
   mergeStats.added += projectVerifiedCachachiCartel(merged, todayKey);
   mergeStats.added += projectVerifiedChotaRejones(merged, todayKey);
   mergeStats.added += projectVerifiedSanPabloTecalco(merged, todayKey);
+  mergeStats.added += projectVerifiedMacusaniThirdCard(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
   mergeStats.added += projectVerifiedApuntAchoReplay(merged, todayKey);
