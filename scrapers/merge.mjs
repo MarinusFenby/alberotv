@@ -639,6 +639,38 @@ export function projectVerifiedCanalSurNight(events, todayKey) {
   return added;
 }
 
+// La parrilla del jueves incluye la madrugada del viernes: fecha civil de data-start/data-end.
+export function projectVerifiedCanalSurAndaluciaNight(events, todayKey) {
+  const date = "2026-12-11";
+  const signal = "Canal Sur Andalucía";
+  const guide = "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/";
+  if (todayKey < "2026-12-10" || date < todayKey) return 0;
+  let added = 0;
+  for (const [slug, title, time, end] of [
+    ["al-sur-del-tiempo", "Al sur del Tiempo", "00:10", "01:05"],
+    ["toreros-historia-y-arte", "Toreros, historia y arte", "01:05", "01:35"],
+    ["ruedos-con-historia", "Ruedos con historia", "01:35", "02:05"]
+  ]) {
+    const id = `canalsur-andalucia-${slug}-${date}-${time.replace(":", "")}`;
+    if (events.some(row => row.id === id || (row.contentType === "programa" &&
+      (row.sourceLocalDate || row.date) === date && (row.sourceLocalTime || row.time) === time &&
+      [row.channel, ...(row.channels || [])].some(item => torosParaTodosSignal(item) === signal)))) continue;
+    const schedule = {
+      sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: "Europe/Madrid",
+      sourceLocalEndDate: date, sourceLocalEndTime: end
+    };
+    events.push({
+      ...normalizeProgramEvent({
+        id, title, date, time, source: signal, channel: signal,
+        status: "confirmed", televised: true, sourceUrl: guide, eventUrl: guide, ...schedule
+      }, signal, "2026-12-10T09:52:33.000Z"),
+      ...schedule, channel: signal, status: "confirmed", confidence: 94
+    });
+    added += 1;
+  }
+  return added;
+}
+
 export function projectVerifiedCanalSurMorante(events, todayKey) {
   const date = "2026-12-05";
   if (date < todayKey) return 0;
@@ -3492,6 +3524,7 @@ async function main() {
   mergeStats.added += projectVerifiedMacusaniOpeningCards(merged, todayKey);
   mergeStats.added += projectVerifiedMacusaniThirdCard(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
+  mergeStats.added += projectVerifiedCanalSurAndaluciaNight(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
   mergeStats.added += projectVerifiedApuntAchoReplay(merged, todayKey);
   mergeStats.added += projectVerifiedTendidoCeroLa2(merged, todayKey);
