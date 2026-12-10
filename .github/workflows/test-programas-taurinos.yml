@@ -21,16 +21,8 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Comprobar versión del scraper
-        run: |
-          echo "Rama actual:"
-          git branch --show-current
-
-          echo "Último commit:"
-          git log -1 --oneline
-
-          echo "Versión encontrada en el scraper:"
-          grep "2026-07-25-v5-corto" scrapers/programas-taurinos.mjs
+      - name: Probar horarios de Toros para Todos
+        run: node --test test/canalsur-toros-epg.test.mjs
 
       - name: Ejecutar comprobador
         run: node scrapers/programas-taurinos.mjs

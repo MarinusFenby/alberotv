@@ -1,3 +1,4 @@
+import { isTorosParaTodosTitle, torosParaTodosSignal } from "./canalsur-toros-epg.mjs";
 
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -1771,7 +1772,10 @@ export function eventMatchScore(first, second) {
     const titleA = normalizeText(first.title || first.name);
     const titleB = normalizeText(second.title || second.name);
     if (!titleA || titleA !== titleB) return 0;
-    if (normalizeChannel(first.channel) !== normalizeChannel(second.channel)) return 0;
+    const signal = event => isTorosParaTodosTitle(event.title || event.name)
+      ? torosParaTodosSignal(event.channel) || normalizeChannel(event.channel)
+      : normalizeChannel(event.channel);
+    if (signal(first) !== signal(second)) return 0;
     if (first.time && second.time && first.time !== second.time) return 0;
     return 100;
   }
@@ -2174,7 +2178,7 @@ function normalizeProgramEvent(
 ) {
   const sourceName = event.source || event.channel || fallbackSource;
 
-  return normalizeGenericEvent(
+  const normalized = normalizeGenericEvent(
     {
       ...event,
       channel: event.channel || sourceName,
@@ -2189,6 +2193,17 @@ function normalizeProgramEvent(
     sourceName,
     fetchedAt
   );
+  const signal = isTorosParaTodosTitle(event.title || event.name) && torosParaTodosSignal(event.channel);
+  return signal ? { ...normalized, channel: signal,
+    ...(Array.isArray(event.channels) ? { channels: [...new Set(event.channels.map(torosParaTodosSignal).filter(Boolean))] } : {}),
+    ...(Array.isArray(event.scheduleSourceUrls) ? { scheduleSourceUrls: event.scheduleSourceUrls } : {}),
+    ...(/^\d{4}-\d{2}-\d{2}$/.test(event.sourceLocalEndDate || "") &&
+       /^([01]\d|2[0-3]):[0-5]\d$/.test(event.sourceLocalEndTime || "") &&
+       (event.sourceLocalEndDate + event.sourceLocalEndTime) > (event.sourceLocalDate + event.sourceLocalTime)
+       ? { sourceLocalEndDate: event.sourceLocalEndDate, sourceLocalEndTime: event.sourceLocalEndTime } : {}),
+    ...(/^toros-para-todos-\d{4}-\d{2}-\d{2}-/.test(event.id || "") && event.status === "confirmed" &&
+      localSchedule(event) ? { status: "confirmed", confidence: Math.max(normalized.confidence, 94) } : {})
+  } : normalized;
 }
 
 function chooseValue(firstValue, secondValue, preferSecond = false) {
