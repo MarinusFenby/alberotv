@@ -37,3 +37,23 @@ test('no corrige entradas con hora, recuento, estado o sello de inicio en confli
     assert.equal(result.events[0],row);
   }
 });
+
+test('13 de Mundotoro y 20 de Al Toro en la misma actualización: conserva una sola ficha y su ID anterior',()=>{
+  const old={...stale,sourceLocalDate:undefined,sourceLocalTime:undefined,sourceTimeZone:undefined,
+    status:'probable', breeding:'Fernando de la Mora', participants:[stale.participants[0],stale.participants[2],stale.participants[1]],
+    sourceUrl:'https://www.mundotoro.com/carteles-taurinos',eventUrl:'https://www.mundotoro.com/carteles-taurinos',sources:['Mundotoro']};
+  const next={...stale,id:'altoromexico-c247a97c02f315',date:'2026-12-20',sourceLocalDate:'2026-12-20',cattleCount:6,
+    sourceUrl:'https://www.altoromexico.com/index.php?acc=carteleria',eventUrl:'https://www.altoromexico.com/index.php?acc=carteleria',sources:['Al Toro México']};
+  const unrelated={...stale,date:'2026-12-13',location:'Otra plaza',id:'unrelated'};
+  const {status,events}=projectGuadalajara([old,unrelated,next]);
+  assert.equal(status,'applied');
+  assert.equal(events.length,2);
+  assert.equal(events[0],unrelated);
+  assert.deepEqual([events[1].id,events[1].date,events[1].sourceLocalTime,events[1].rescheduledFrom,events[1].breeding,events[1].cattleCount],
+    [old.id,'2026-12-20','16:30','2026-12-13','Tequisquiapan de Fernando de la Mora',6]);
+  assert.deepEqual(projectGuadalajara([next]).events,[events[1]]);
+  assert.equal(projectGuadalajara(events).status,'unchanged');
+  assert.deepEqual(projectGuadalajara([old,...events]).events,events);
+  for(const rows of [[old],[old,{...next,cattleCount:5}],[{...old,sourceLocalTime:'16:30'},next],[{...old,sources:['Mundotoro','Toros en el Mundo']},next],[old,next,{...next,id:'ambigua'}]])
+    assert.equal(projectGuadalajara(rows).status,'needs_review');
+});
