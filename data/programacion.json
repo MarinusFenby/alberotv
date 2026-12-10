@@ -1,9 +1,9 @@
 {
   "generatedAt": "2026-12-10T07:49:12.407Z",
   "degraded": true,
-  "eventCount": 828,
+  "eventCount": 829,
   "bullfightingEventCount": 722,
-  "programCount": 106,
+  "programCount": 107,
   "mergeStats": {
     "historicalCandidates": 1504,
     "historicalPreserved": 753,
@@ -19,7 +19,7 @@
   "sources": {
     "elMuletazo": 2,
     "oneToro": 1,
-    "programasTaurinos": 0,
+    "programasTaurinos": 1,
     "canalSur": 0,
     "cmm": 9,
     "canalExtremadura": 2,
@@ -47,8 +47,8 @@
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
-      "eventCount": 0,
-      "fetchedAt": "2026-12-10T07:49:10.008Z",
+      "eventCount": 1,
+      "fetchedAt": "2026-12-10T08:58:27.905Z",
       "status": "ok",
       "error": null
     },
@@ -32719,6 +32719,55 @@
       },
       "confidence": 100,
       "status": "confirmed"
+    },
+    {
+      "id": "toros-para-todos-2026-12-13-1310",
+      "date": "2026-12-13",
+      "time": "13:10",
+      "channel": "Canal Sur",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Toros para Todos",
+      "title": "Toros para Todos",
+      "image": null,
+      "eventUrl": "https://www.canalsur.es/television/directo-television/",
+      "sourceUrl": "https://www.movistarplus.es/programacion-tv/cansur/2026-12-13",
+      "sourceLocalDate": "2026-12-13",
+      "sourceLocalTime": "13:10",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "Movistar Plus+"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Movistar Plus+",
+          "confidence": 80,
+          "sourceUrl": "https://www.movistarplus.es/programacion-tv/cansur/2026-12-13",
+          "fetchedAt": "2026-12-10T08:58:27.905Z"
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Movistar Plus+",
+        "type": "Movistar Plus+"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "channels": [
+        "Canal Sur",
+        "Canal Sur Andalucía"
+      ],
+      "scheduleSourceUrls": [
+        "https://www.movistarplus.es/programacion-tv/cansur/2026-12-13",
+        "https://www.movistarplus.es/programacion-tv/antv/2026-12-13"
+      ],
+      "sourceLocalEndDate": "2026-12-13",
+      "sourceLocalEndTime": "14:00"
     },
     {
       "id": "cmm-2026-12-13-1715-9",

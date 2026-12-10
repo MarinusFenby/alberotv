@@ -1,25 +1,81 @@
 {
-  "scraperVersion": "2026-07-25-v6-domingos",
+  "scraperVersion": "2026-12-10-v7-canal-sur-epg",
   "source": "Programas taurinos",
-  "updatedAt": "2026-12-10T07:49:10.008Z",
+  "updatedAt": "2026-12-10T08:58:27.905Z",
   "timeZone": "Europe/Madrid",
-  "date": "2026-12-10",
-  "checked": 1,
-  "programsPresent": 0,
-  "programsWithTime": 0,
-  "emissionsFound": 0,
+  "checked": 4,
+  "programsPresent": 1,
+  "programsWithTime": 1,
+  "emissionsFound": 1,
   "diagnostics": [
     {
-      "program": "Toros para Todos",
-      "source": "Canal Sur",
-      "guideUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
-      "present": false,
-      "detectedTime": null,
-      "finalTime": null,
-      "recurringDay": "domingo",
-      "dates": [],
-      "eventsCreated": 0
+      "channel": "Canal Sur",
+      "url": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+      "coverageDays": [],
+      "conflictedIds": [],
+      "status": "unavailable",
+      "error": "The operation was aborted due to timeout",
+      "emissionsFound": 0
+    },
+    {
+      "channel": "Canal Sur Andalucía",
+      "url": "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
+      "coverageDays": [],
+      "conflictedIds": [],
+      "status": "unavailable",
+      "error": "The operation was aborted due to timeout",
+      "emissionsFound": 0
+    },
+    {
+      "channel": "Andalucía Televisión",
+      "url": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "coverageDays": [],
+      "conflictedIds": [],
+      "status": "unavailable",
+      "error": "The operation was aborted due to timeout",
+      "emissionsFound": 0
+    },
+    {
+      "channel": "Canal Sur 2 Accesible",
+      "url": "https://www.canalsur.es/guia-programacion/canal-sur-2-accesible-81/",
+      "coverageDays": [],
+      "conflictedIds": [],
+      "status": "unavailable",
+      "error": "The operation was aborted due to timeout",
+      "emissionsFound": 0
     }
   ],
-  "events": []
+  "events": [
+    {
+      "id": "toros-para-todos-2026-12-13-1310",
+      "title": "Toros para Todos",
+      "name": "Toros para Todos",
+      "date": "2026-12-13",
+      "time": "13:10",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "location": "Televisión",
+      "sourceLocalDate": "2026-12-13",
+      "sourceLocalTime": "13:10",
+      "sourceLocalEndDate": "2026-12-13",
+      "sourceLocalEndTime": "14:00",
+      "sourceTimeZone": "Europe/Madrid",
+      "source": "Movistar Plus+",
+      "sourceUrl": "https://www.movistarplus.es/programacion-tv/cansur/2026-12-13",
+      "eventUrl": "https://www.canalsur.es/television/directo-television/",
+      "scheduleSourceUrls": [
+        "https://www.movistarplus.es/programacion-tv/cansur/2026-12-13",
+        "https://www.movistarplus.es/programacion-tv/antv/2026-12-13"
+      ],
+      "channel": "Canal Sur",
+      "channels": [
+        "Canal Sur",
+        "Canal Sur Andalucía"
+      ],
+      "participants": [],
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "status": "confirmed"
+    }
+  ]
 }
