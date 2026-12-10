@@ -1,3 +1,4 @@
+import { removeVerifiedCincoVillasDuplicate, restoreVerifiedHuamantlaCount } from "./cinco-villas-huamantla-verified.mjs";
 import { removeVerifiedMeridaGuadalupanaDuplicate } from "./merida-guadalupana-verified.mjs";
 import { projectVerifiedSanJuanNavidad } from "./san-juan-navidad-verified.mjs";
 import { projectVerifiedAtltzayancaCount } from "./atltzayanca-verified-count.mjs";
@@ -3538,6 +3539,8 @@ async function main() {
     console.warn("El cartel de Año Nuevo de Jalpa requiere revisión; se deja según la fuente.");
   }
 
+  if (removeVerifiedCincoVillasDuplicate(merged, todayKey)) mergeStats.verifiedCincoVillasDuplicateRemoved = 1;
+  if (restoreVerifiedHuamantlaCount(merged, todayKey)) mergeStats.verifiedHuamantlaCountRestored = 1;
   mergeStats.verifiedAlmendralejoDuplicateRemoved = removeVerifiedAlmendralejoDuplicate(merged);
   if (removeVerifiedMeridaGuadalupanaDuplicate(merged, todayKey)) mergeStats.verifiedMeridaGuadalupanaDuplicateRemoved = 1;
   // Mantén el aviso verificado si Cartelería aún remite a la fecha anterior.

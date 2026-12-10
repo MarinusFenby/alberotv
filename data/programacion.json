@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T11:50:34.253Z",
+  "generatedAt": "2026-12-10T12:55:00.324Z",
   "degraded": true,
-  "eventCount": 831,
-  "bullfightingEventCount": 721,
+  "eventCount": 830,
+  "bullfightingEventCount": 720,
   "programCount": 110,
   "mergeStats": {
     "historicalCandidates": 1504,
@@ -15,7 +15,9 @@
     "verifiedStartTimesApplied": 0,
     "reschedulesApplied": 0,
     "verifiedAlmendralejoDuplicateRemoved": 0,
-    "verifiedMeridaGuadalupanaDuplicateRemoved": 1
+    "verifiedMeridaGuadalupanaDuplicateRemoved": 1,
+    "verifiedCincoVillasDuplicateRemoved": 1,
+    "verifiedHuamantlaCountRestored": 1
   },
   "sources": {
     "elMuletazo": 2,
@@ -33066,14 +33068,16 @@
       ],
       "fieldSources": {
         "type": "Al Toro México",
-        "localTime": "Al Toro México"
+        "localTime": "Al Toro México",
+        "cattleCount": "https://www.graphoscctlx.info/post/graphoscc-tlx-noticias-toros-feria-toro-organiza-corrida-guadalupana-en-huamantla"
       },
       "country": "México",
       "confidence": 97,
       "status": "confirmed",
       "sourceLocalDate": "2026-12-13",
       "sourceLocalTime": "16:00",
-      "sourceTimeZone": "America/Mexico_City"
+      "sourceTimeZone": "America/Mexico_City",
+      "cattleCount": 6
     },
     {
       "id": "altoromexico-c743c80ba1b4dc",
@@ -33167,46 +33171,6 @@
       "country": "México",
       "confidence": 95,
       "status": "confirmed"
-    },
-    {
-      "id": "mundotoro-4e99819991eeeb",
-      "date": "2026-12-13",
-      "time": null,
-      "channel": "Sin TV",
-      "deferred": false,
-      "televised": false,
-      "televisionUnconfirmed": false,
-      "location": "Santiago Cuautlapán (Cinco Villas) (Estado de México) México",
-      "type": "Corrida de toros",
-      "contentType": "festejo",
-      "breeding": "Zacatepec",
-      "participants": [
-        "Emiliano Gamero",
-        "Guillermo Hermoso de Mendoza",
-        "Javier Funtanet"
-      ],
-      "name": "Santiago Cuautlapán (Cinco Villas) (Estado de México) México",
-      "title": null,
-      "image": null,
-      "eventUrl": "https://www.mundotoro.com/carteles-taurinos",
-      "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-      "sources": [
-        "Mundotoro"
-      ],
-      "sourceDetails": [
-        {
-          "name": "Mundotoro",
-          "confidence": 86,
-          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-10T07:48:50.710Z"
-        }
-      ],
-      "fieldSources": {
-        "type": "Mundotoro"
-      },
-      "country": "México",
-      "confidence": 89,
-      "status": "probable"
     },
     {
       "id": "altoromexico-654f5c3d0be022",
