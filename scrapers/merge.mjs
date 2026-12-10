@@ -1,3 +1,4 @@
+import { projectVerifiedWeekendTV } from "./tv-taurina-20261213.mjs";
 import { projectVerifiedSpring2027 } from "./primavera-carteles-2027.mjs";
 import { removeVerifiedCincoVillasDuplicate, restoreVerifiedHuamantlaCount } from "./cinco-villas-huamantla-verified.mjs";
 import { removeVerifiedMeridaGuadalupanaDuplicate } from "./merida-guadalupana-verified.mjs";
@@ -3531,6 +3532,7 @@ async function main() {
   mergeStats.added += projectVerifiedMacusaniOpeningCards(merged, todayKey);
   mergeStats.added += projectVerifiedMacusaniThirdCard(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
+  mergeStats.added += projectVerifiedWeekendTV(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurAndaluciaNight(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
   mergeStats.added += projectVerifiedApuntAchoReplay(merged, todayKey);
