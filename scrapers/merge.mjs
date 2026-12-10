@@ -1,3 +1,4 @@
+import { projectVerifiedAtltzayancaCount } from "./atltzayanca-verified-count.mjs";
 import { isTorosParaTodosTitle, torosParaTodosSignal } from "./canalsur-toros-epg.mjs";
 
 import fs from "node:fs/promises";
@@ -3519,6 +3520,7 @@ async function main() {
   mergeStats.added += projectVerifiedMalaguetaTribute(merged, todayKey);
   mergeStats.added += projectVerifiedMoroleonCartels(merged, todayKey);
   mergeStats.added += projectVerifiedCachachiCartel(merged, todayKey);
+  projectVerifiedAtltzayancaCount(merged, todayKey);
   mergeStats.added += projectVerifiedChotaRejones(merged, todayKey);
   mergeStats.added += projectVerifiedSanPabloTecalco(merged, todayKey);
   mergeStats.added += projectVerifiedMacusaniOpeningCards(merged, todayKey);
