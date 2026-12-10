@@ -1,8 +1,8 @@
 {
   "generatedAt": "2026-12-10T07:49:12.407Z",
   "degraded": true,
-  "eventCount": 826,
-  "bullfightingEventCount": 720,
+  "eventCount": 828,
+  "bullfightingEventCount": 722,
   "programCount": 106,
   "mergeStats": {
     "historicalCandidates": 1504,
@@ -31638,6 +31638,54 @@
       "sourceTimeZone": "America/Mexico_City"
     },
     {
+      "id": "macusani-2026-12-10-corrida",
+      "date": "2026-12-10",
+      "time": "19:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Macusani (Puno) Perú",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Campo Bravo, Apu Saywa, La Inmaculada Macusani y Huayllani Grande",
+      "participants": [
+        "David Galván",
+        "Juan Leal"
+      ],
+      "name": "Feria de la Inmaculada Concepción · Plaza Monumental Allinccapac",
+      "title": "Feria de la Inmaculada Concepción · Plaza Monumental Allinccapac",
+      "image": null,
+      "eventUrl": "https://lavozdeltoro.es/noticias/david-galvan-emprende-su-viaje-a-america-para-afrontar-sus-dos-proximos-compromisos",
+      "sourceUrl": "https://lavozdeltoro.es/noticias/david-galvan-emprende-su-viaje-a-america-para-afrontar-sus-dos-proximos-compromisos",
+      "sourceLocalDate": "2026-12-10",
+      "sourceLocalTime": "13:00",
+      "sourceTimeZone": "America/Lima",
+      "sources": [
+        "La Voz del Toro"
+      ],
+      "sourceDetails": [
+        {
+          "name": "La Voz del Toro",
+          "confidence": 80,
+          "sourceUrl": "https://lavozdeltoro.es/noticias/david-galvan-emprende-su-viaje-a-america-para-afrontar-sus-dos-proximos-compromisos",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://img.lavozdeltoro.es/1794736969563-qon884q.webp",
+        "breeding": "https://www.aplausos.es/cartel/jueves-10-de-diciembre-de-2026/",
+        "cattleCount": "https://img.lavozdeltoro.es/1794736969563-qon884q.webp",
+        "participants": "https://lavozdeltoro.es/noticias/david-galvan-emprende-su-viaje-a-america-para-afrontar-sus-dos-proximos-compromisos",
+        "localTime": "https://img.lavozdeltoro.es/1794736969563-qon884q.webp",
+        "type": "La Voz del Toro"
+      },
+      "country": "Perú",
+      "confidence": 96,
+      "status": "confirmed",
+      "cattleCount": 6
+    },
+    {
       "id": "altoromexico-1f295b0e12c47c",
       "date": "2026-12-10",
       "time": null,
@@ -31786,6 +31834,54 @@
       "sourceLocalDate": "2026-12-11",
       "sourceLocalTime": "20:00",
       "sourceTimeZone": "America/Mexico_City"
+    },
+    {
+      "id": "macusani-2026-12-11-corrida",
+      "date": "2026-12-11",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Macusani (Puno) Perú",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Sancho Dávila y Apu Saywa",
+      "participants": [
+        "Luis López",
+        "Jesús Enrique Colombo",
+        "Cristiano Torres"
+      ],
+      "name": "Feria de la Inmaculada Concepción · Plaza Monumental Allinccapac",
+      "title": "Feria de la Inmaculada Concepción · Plaza Monumental Allinccapac",
+      "image": null,
+      "eventUrl": "https://aitaragon.com/cristiano-torres-afronta-dos-compromisos-en-peru-los-dias-8-y-11-de-diciembre/",
+      "sourceUrl": "https://aitaragon.com/cristiano-torres-afronta-dos-compromisos-en-peru-los-dias-8-y-11-de-diciembre/",
+      "sources": [
+        "AITA Aragón"
+      ],
+      "sourceDetails": [
+        {
+          "name": "AITA Aragón",
+          "confidence": 80,
+          "sourceUrl": "https://aitaragon.com/cristiano-torres-afronta-dos-compromisos-en-peru-los-dias-8-y-11-de-diciembre/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://img.lavozdeltoro.es/1794736970319-g8gtodw.webp",
+        "breeding": "https://img.lavozdeltoro.es/1794736970319-g8gtodw.webp",
+        "cattleCount": "https://img.lavozdeltoro.es/1794736970319-g8gtodw.webp",
+        "participants": "https://aitaragon.com/cristiano-torres-afronta-dos-compromisos-en-peru-los-dias-8-y-11-de-diciembre/",
+        "type": "AITA Aragón"
+      },
+      "country": "Perú",
+      "confidence": 96,
+      "status": "confirmed",
+      "cattleCount": 6,
+      "sourceLocalDate": "2026-12-11",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "America/Lima"
     },
     {
       "id": "cmm-2026-12-12-0730-1",

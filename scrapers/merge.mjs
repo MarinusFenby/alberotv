@@ -897,6 +897,51 @@ export function projectVerifiedChotaRejones(events, todayKey) {
   return 1;
 }
 
+// Cada cartel conserva su fecha, fuentes y nivel de precisión.
+export function projectVerifiedMacusaniOpeningCards(events, todayKey) {
+  const corridas = [
+    {
+      date: "2026-12-10", hour: "13:00", legacyTime: "19:00",
+      poster: "https://img.lavozdeltoro.es/1794736969563-qon884q.webp",
+      sourceUrl: "https://lavozdeltoro.es/noticias/david-galvan-emprende-su-viaje-a-america-para-afrontar-sus-dos-proximos-compromisos",
+      source: "La Voz del Toro",
+      participants: ["David Galván", "Juan Leal"],
+      breeding: "Campo Bravo, Apu Saywa, La Inmaculada Macusani y Huayllani Grande",
+      breedingUrl: "https://www.aplausos.es/cartel/jueves-10-de-diciembre-de-2026/"
+    },
+    {
+      date: "2026-12-11", hour: null, legacyTime: null,
+      poster: "https://img.lavozdeltoro.es/1794736970319-g8gtodw.webp",
+      sourceUrl: "https://aitaragon.com/cristiano-torres-afronta-dos-compromisos-en-peru-los-dias-8-y-11-de-diciembre/",
+      source: "AITA Aragón",
+      participants: ["Luis López", "Jesús Enrique Colombo", "Cristiano Torres"],
+      breeding: "Sancho Dávila y Apu Saywa"
+    }
+  ];
+  let count = 0;
+  for (const card of corridas) {
+    const { date, hour, legacyTime, poster, sourceUrl, source, participants, breeding, breedingUrl } = card;
+    const id = `macusani-${date}-corrida`;
+    if (date < todayKey || events.some(row => row.id === id || (
+      (row.sourceLocalDate || row.date) === date && row.contentType !== "programa" &&
+      /\b(?:macusani|allincc?apac)\b/.test(normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" ")))
+    ))) continue;
+    const fields = { date: poster, breeding: breedingUrl || poster, cattleCount: poster, participants: sourceUrl };
+    if (hour) fields.localTime = poster;
+    const event = normalizeGenericEvent({
+      id, date, time: legacyTime, location: "Macusani (Puno) Perú", country: "Perú",
+      title: "Feria de la Inmaculada Concepción · Plaza Monumental Allinccapac", type: "Corrida de toros",
+      participants, breeding, channel: "Sin TV", televised: false, televisionUnconfirmed: true,
+      sourceLocalDate: date, sourceLocalTime: hour, sourceTimeZone: "America/Lima",
+      sourceUrl, fieldSources: fields
+    }, source);
+    events.push({ ...event, cattleCount: 6, status: "confirmed", confidence: 96,
+      sourceLocalDate: date, sourceLocalTime: hour, sourceTimeZone: "America/Lima" });
+    count += 1;
+  }
+  return count;
+}
+
 // La tercera tarde de Macusani tiene cartel propio. No completar otras fechas con estos datos.
 export function projectVerifiedMacusaniThirdCard(events, todayKey) {
   const id = "macusani-2026-12-12-corrida";
@@ -3429,6 +3474,7 @@ async function main() {
   mergeStats.added += projectVerifiedCachachiCartel(merged, todayKey);
   mergeStats.added += projectVerifiedChotaRejones(merged, todayKey);
   mergeStats.added += projectVerifiedSanPabloTecalco(merged, todayKey);
+  mergeStats.added += projectVerifiedMacusaniOpeningCards(merged, todayKey);
   mergeStats.added += projectVerifiedMacusaniThirdCard(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
