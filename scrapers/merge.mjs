@@ -9,6 +9,7 @@ import { projectFabricaMariaCorrection } from "./fabrica-maria-override.mjs";
 import { applyEmilianoZapataCount } from "./emiliano-zapata-count-override.mjs";
 import { applyVerifiedValparaisoCartel } from "./valparaiso-20261212-override.mjs";
 import { applyVerifiedJanuaryCartels } from "./enero-carteles-2027.mjs";
+import { projectGuadalajara } from "./guadalajara-20261220-override.mjs";
 
 
 /* Horas de inicio verificadas del festejo, no horas de emisión.
@@ -3379,6 +3380,14 @@ async function main() {
   }
 
   mergeStats.verifiedAlmendralejoDuplicateRemoved = removeVerifiedAlmendralejoDuplicate(merged);
+  // Mantén el aviso verificado si Cartelería aún remite a la fecha anterior.
+  const guadalajara = projectGuadalajara(merged);
+  if (guadalajara.status === "applied") {
+    const idx = guadalajara.events.findIndex((event, i) => event !== merged[i]);
+    merged[idx] = guadalajara.events[idx];
+  } else if (guadalajara.status === "needs_review") {
+    console.warn("Guadalajara del 20 de diciembre: datos de reprogramación en conflicto.");
+  }
   sortEvents(merged);
 
   const programCount =
