@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-11T03:57:11.714Z",
+  "generatedAt": "2026-12-11T12:58:53.430Z",
   "degraded": true,
-  "eventCount": 853,
-  "bullfightingEventCount": 737,
+  "eventCount": 862,
+  "bullfightingEventCount": 746,
   "programCount": 116,
   "mergeStats": {
     "historicalCandidates": 1508,
     "historicalPreserved": 755,
     "historicalDuplicatesMerged": 753,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 109,
+    "added": 118,
     "merged": 32,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -34724,6 +34724,56 @@
       "status": "confirmed"
     },
     {
+      "id": "tepeapulco-2027-01-09-corrida-mixta",
+      "date": "2027-01-09",
+      "time": "23:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Tepeapulco (Hidalgo) México",
+      "type": "Festejo mixto",
+      "contentType": "festejo",
+      "breeding": "Rancho Seco y Enrique Fraga",
+      "participants": [
+        "Guillermo Hermoso de Mendoza",
+        "Uriel Moreno «El Zapata»",
+        "Luis Gallardo"
+      ],
+      "name": "Corrida mixta",
+      "title": "Corrida mixta",
+      "image": null,
+      "eventUrl": "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/",
+      "sourceUrl": "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/",
+      "sourceLocalDate": "2027-01-09",
+      "sourceLocalTime": "16:00",
+      "sourceTimeZone": "America/Mexico_City",
+      "sources": [
+        "TicketPoint"
+      ],
+      "sourceDetails": [
+        {
+          "name": "TicketPoint",
+          "confidence": 80,
+          "sourceUrl": "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/",
+        "type": "https://www.xn--tupeatv-7za.com/2026/12/presentan-cartel-taurino-en-tepeapulco.html?m=0",
+        "breeding": "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/",
+        "localTime": "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/",
+        "cattleCount": "https://www.xn--tupeatv-7za.com/2026/12/presentan-cartel-taurino-en-tepeapulco.html?m=0",
+        "participants": "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/"
+      },
+      "country": "México",
+      "confidence": 94,
+      "status": "confirmed",
+      "venue": "Monumental Arena San Marcos",
+      "cattleCount": 6
+    },
+    {
       "id": "altoromexico-2ae0d7d28fdb26",
       "date": "2027-01-09",
       "time": null,
@@ -35186,6 +35236,56 @@
       "status": "confirmed"
     },
     {
+      "id": "jalostotitlan-2027-02-07-carnaval",
+      "date": "2027-02-07",
+      "time": "23:30",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Jalostotitlán (Jalisco) México",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "La Concepción",
+      "participants": [
+        "Emilio de Justo",
+        "Octavio García «El Payo»",
+        "Héctor Gutiérrez"
+      ],
+      "name": "Carnaval de Jalostotitlán",
+      "title": "Carnaval de Jalostotitlán",
+      "image": null,
+      "eventUrl": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+      "sourceUrl": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+      "sourceLocalDate": "2027-02-07",
+      "sourceLocalTime": "16:30",
+      "sourceTimeZone": "America/Mexico_City",
+      "plaza": "Plaza de Toros Fermín Espinosa «Armillita»",
+      "sources": [
+        "Tu Peña TV"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Tu Peña TV",
+          "confidence": 80,
+          "sourceUrl": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "localTime": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "breeding": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "cattleCount": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "participants": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "type": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html"
+      },
+      "country": "México",
+      "confidence": 94,
+      "status": "confirmed",
+      "cattleCount": 6
+    },
+    {
       "id": "altoromexico-1bc40fdd771bf1",
       "date": "2027-02-07",
       "time": null,
@@ -35232,6 +35332,56 @@
       "status": "confirmed"
     },
     {
+      "id": "jalostotitlan-2027-02-08-carnaval",
+      "date": "2027-02-08",
+      "time": "23:30",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Jalostotitlán (Jalisco) México",
+      "type": "Festejo mixto",
+      "contentType": "festejo",
+      "breeding": "Pepe Garfias",
+      "participants": [
+        "Luis David Adame",
+        "Bruno Aloi",
+        "Olga Casado"
+      ],
+      "name": "Carnaval de Jalostotitlán",
+      "title": "Carnaval de Jalostotitlán",
+      "image": null,
+      "eventUrl": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+      "sourceUrl": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+      "sourceLocalDate": "2027-02-08",
+      "sourceLocalTime": "16:30",
+      "sourceTimeZone": "America/Mexico_City",
+      "plaza": "Plaza de Toros Fermín Espinosa «Armillita»",
+      "sources": [
+        "Tu Peña TV"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Tu Peña TV",
+          "confidence": 80,
+          "sourceUrl": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "localTime": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "breeding": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "cattleCount": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "participants": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "type": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html"
+      },
+      "country": "México",
+      "confidence": 94,
+      "status": "confirmed",
+      "cattleCount": 6
+    },
+    {
       "id": "altoromexico-796d5dba9b662b",
       "date": "2027-02-08",
       "time": null,
@@ -35276,6 +35426,56 @@
       "country": "México",
       "confidence": 95,
       "status": "confirmed"
+    },
+    {
+      "id": "jalostotitlan-2027-02-09-carnaval",
+      "date": "2027-02-09",
+      "time": "23:30",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Jalostotitlán (Jalisco) México",
+      "type": "Festejo mixto",
+      "contentType": "festejo",
+      "breeding": "San Pablo",
+      "participants": [
+        "Emiliano Gamero",
+        "David de Miranda",
+        "Diego San Román"
+      ],
+      "name": "Carnaval de Jalostotitlán",
+      "title": "Carnaval de Jalostotitlán",
+      "image": null,
+      "eventUrl": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+      "sourceUrl": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+      "sourceLocalDate": "2027-02-09",
+      "sourceLocalTime": "16:30",
+      "sourceTimeZone": "America/Mexico_City",
+      "plaza": "Plaza de Toros Fermín Espinosa «Armillita»",
+      "sources": [
+        "Tu Peña TV"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Tu Peña TV",
+          "confidence": 80,
+          "sourceUrl": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "localTime": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "breeding": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "cattleCount": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "participants": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html",
+        "type": "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html"
+      },
+      "country": "México",
+      "confidence": 94,
+      "status": "confirmed",
+      "cattleCount": 6
     },
     {
       "id": "altoromexico-19ad1168516d83",
@@ -35512,6 +35712,48 @@
       },
       "country": "España",
       "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "bellegarde-2027-03-21-novillada-sin-picadores",
+      "date": "2027-03-21",
+      "time": "11:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Bellegarde (Gard) Francia",
+      "type": "Novillada sin picadores",
+      "contentType": "festejo",
+      "breeding": "Roland y Rafi Durand",
+      "participants": [],
+      "name": "Novillada sin picadores",
+      "title": "Novillada sin picadores",
+      "image": null,
+      "eventUrl": "https://www.novilladassin.com/elenco-ganadero-para-la-feria-de-bellegarde-2027-trofeo-sebastian-castella/",
+      "sourceUrl": "https://www.novilladassin.com/elenco-ganadero-para-la-feria-de-bellegarde-2027-trofeo-sebastian-castella/",
+      "sourceLocalDate": "2027-03-21",
+      "sourceLocalTime": "11:00",
+      "sourceTimeZone": "Europe/Paris",
+      "sources": [
+        "NovilladasSin"
+      ],
+      "sourceDetails": [
+        {
+          "name": "NovilladasSin",
+          "confidence": 80,
+          "sourceUrl": "https://www.novilladassin.com/elenco-ganadero-para-la-feria-de-bellegarde-2027-trofeo-sebastian-castella/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://www.novilladassin.com/elenco-ganadero-para-la-feria-de-bellegarde-2027-trofeo-sebastian-castella/",
+        "type": "https://www.novilladassin.com/elenco-ganadero-para-la-feria-de-bellegarde-2027-trofeo-sebastian-castella/",
+        "breeding": "https://www.novilladassin.com/elenco-ganadero-para-la-feria-de-bellegarde-2027-trofeo-sebastian-castella/",
+        "localTime": "https://www.novilladassin.com/elenco-ganadero-para-la-feria-de-bellegarde-2027-trofeo-sebastian-castella/"
+      },
+      "country": "Francia",
+      "confidence": 94,
       "status": "confirmed"
     },
     {
@@ -36138,6 +36380,174 @@
       "country": "Francia",
       "confidence": 96,
       "status": "confirmed"
+    },
+    {
+      "id": "orthez-2027-07-25-novillada-con-picadores",
+      "date": "2027-07-25",
+      "time": "11:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Orthez (Pirineos Atlánticos) Francia",
+      "type": "Novillada con picadores",
+      "contentType": "festejo",
+      "breeding": "María Cascón",
+      "participants": [],
+      "name": "Novillada con picadores",
+      "title": "Novillada con picadores",
+      "image": null,
+      "eventUrl": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez",
+      "sourceUrl": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez",
+      "sourceLocalDate": "2027-07-25",
+      "sourceLocalTime": "11:00",
+      "sourceTimeZone": "Europe/Paris",
+      "sources": [
+        "Chicuelinas y Tafalleras"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Chicuelinas y Tafalleras",
+          "confidence": 80,
+          "sourceUrl": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez",
+        "type": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez",
+        "breeding": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez",
+        "localTime": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez"
+      },
+      "country": "Francia",
+      "confidence": 94,
+      "status": "confirmed",
+      "venue": "Arènes du Pesqué"
+    },
+    {
+      "id": "orthez-2027-07-25-corrida-de-toros",
+      "date": "2027-07-25",
+      "time": "18:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Orthez (Pirineos Atlánticos) Francia",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Couto de Fornilhos y Dolores Aguirre",
+      "participants": [],
+      "name": "Corrida de toros · Desafío ganadero",
+      "title": "Corrida de toros · Desafío ganadero",
+      "image": null,
+      "eventUrl": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez",
+      "sourceUrl": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez",
+      "sourceLocalDate": "2027-07-25",
+      "sourceLocalTime": "18:00",
+      "sourceTimeZone": "Europe/Paris",
+      "sources": [
+        "Chicuelinas y Tafalleras"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Chicuelinas y Tafalleras",
+          "confidence": 80,
+          "sourceUrl": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez",
+        "type": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez",
+        "breeding": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez",
+        "localTime": "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez"
+      },
+      "country": "Francia",
+      "confidence": 94,
+      "status": "confirmed",
+      "venue": "Arènes du Pesqué"
+    },
+    {
+      "id": "hagetmau-2027-07-31-novillada-sin-picadores",
+      "date": "2027-07-31",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Hagetmau (Landas) Francia",
+      "type": "Novillada sin picadores",
+      "contentType": "festejo",
+      "breeding": "Alma Serena",
+      "participants": [],
+      "name": "Novillada sin picadores",
+      "title": "Novillada sin picadores",
+      "image": null,
+      "eventUrl": "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/",
+      "sourceUrl": "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/",
+      "sources": [
+        "Feria TV"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Feria TV",
+          "confidence": 80,
+          "sourceUrl": "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/",
+        "type": "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/",
+        "breeding": "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/"
+      },
+      "country": "Francia",
+      "confidence": 94,
+      "status": "confirmed",
+      "sourceLocalDate": "2027-07-31",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris"
+    },
+    {
+      "id": "hagetmau-2027-08-01-novillada-con-picadores",
+      "date": "2027-08-01",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Hagetmau (Landas) Francia",
+      "type": "Novillada con picadores",
+      "contentType": "festejo",
+      "breeding": "Pedraza de Yeltes",
+      "participants": [],
+      "name": "Novillada con picadores",
+      "title": "Novillada con picadores",
+      "image": null,
+      "eventUrl": "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/",
+      "sourceUrl": "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/",
+      "sources": [
+        "Feria TV"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Feria TV",
+          "confidence": 80,
+          "sourceUrl": "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/",
+        "type": "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/",
+        "breeding": "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/"
+      },
+      "country": "Francia",
+      "confidence": 94,
+      "status": "confirmed",
+      "sourceLocalDate": "2027-08-01",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris"
     }
   ]
 }
