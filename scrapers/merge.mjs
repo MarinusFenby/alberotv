@@ -1,3 +1,4 @@
+import { projectFrenchSpringDates2027 } from "./francia-primavera-fechas-2027.mjs";
 import { projectVerifiedTimucuy } from "./timucuy-20270103.mjs";
 import { projectVerifiedWeekendTV } from "./tv-taurina-20261213.mjs";
 import { projectVerifiedSpring2027 } from "./primavera-carteles-2027.mjs";
@@ -3556,6 +3557,7 @@ async function main() {
     console.warn("Guadalajara del 20 de diciembre: datos de reprogramación en conflicto.");
   }
   mergeStats.added += projectVerifiedSpring2027(merged, todayKey);
+  mergeStats.added += projectFrenchSpringDates2027(merged, todayKey);
   mergeStats.added += projectVerifiedTimucuy(merged, todayKey);
   sortEvents(merged);
 

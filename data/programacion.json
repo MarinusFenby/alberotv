@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-11T01:05:10.008Z",
+  "generatedAt": "2026-12-11T03:57:11.714Z",
   "degraded": true,
-  "eventCount": 848,
-  "bullfightingEventCount": 733,
+  "eventCount": 852,
+  "bullfightingEventCount": 737,
   "programCount": 115,
   "mergeStats": {
     "historicalCandidates": 1508,
     "historicalPreserved": 755,
     "historicalDuplicatesMerged": 753,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 105,
+    "added": 109,
     "merged": 32,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -35473,6 +35473,86 @@
       "status": "confirmed"
     },
     {
+      "id": "aignan-2027-03-28-corrida",
+      "date": "2027-03-28",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Aignan (Gers) Francia",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "",
+      "participants": [],
+      "name": "Corrida de toros · Pascua en Aignan",
+      "title": "Pascua en Aignan",
+      "image": null,
+      "eventUrl": "https://torofiesta.com/48582-48582/",
+      "sourceUrl": "https://torofiesta.com/48582-48582/",
+      "sourceLocalDate": "2027-03-28",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris",
+      "sources": [
+        "Aignan y Toros"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Aignan y Toros",
+          "confidence": 96,
+          "sourceUrl": "https://torofiesta.com/48582-48582/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://torofiesta.com/48582-48582/",
+        "type": "https://torofiesta.com/48582-48582/"
+      },
+      "country": "Francia",
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "aignan-2027-03-28-novillada-sin-picadores",
+      "date": "2027-03-28",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Aignan (Gers) Francia",
+      "type": "Novillada sin picadores",
+      "contentType": "festejo",
+      "breeding": "",
+      "participants": [],
+      "name": "Novillada sin picadores · Pascua en Aignan",
+      "title": "Pascua en Aignan",
+      "image": null,
+      "eventUrl": "https://torofiesta.com/48582-48582/",
+      "sourceUrl": "https://torofiesta.com/48582-48582/",
+      "sourceLocalDate": "2027-03-28",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris",
+      "sources": [
+        "Aignan y Toros"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Aignan y Toros",
+          "confidence": 96,
+          "sourceUrl": "https://torofiesta.com/48582-48582/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://torofiesta.com/48582-48582/",
+        "type": "https://torofiesta.com/48582-48582/"
+      },
+      "country": "Francia",
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
       "id": "mugron-2027-03-29-sin-picadores",
       "date": "2027-03-29",
       "time": "11:00",
@@ -35557,6 +35637,47 @@
       },
       "country": "Francia",
       "confidence": 100,
+      "status": "confirmed"
+    },
+    {
+      "id": "garlin-2027-04-04-novillada",
+      "date": "2027-04-04",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Garlin (Pyrénées-Atlantiques) Francia",
+      "type": "Novillada con picadores",
+      "contentType": "festejo",
+      "breeding": "El Palmeral",
+      "participants": [],
+      "name": "Novillada con picadores · Novillada de Primavera de Garlin",
+      "title": "Novillada de Primavera de Garlin",
+      "image": null,
+      "eventUrl": "https://www.vueltaalostoros.fr/garlin-la-pena-taurine-garlinoise-a-deja-choisi-la-ganaderia-pour-2027/",
+      "sourceUrl": "https://www.vueltaalostoros.fr/garlin-la-pena-taurine-garlinoise-a-deja-choisi-la-ganaderia-pour-2027/",
+      "sourceLocalDate": "2027-04-04",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris",
+      "sources": [
+        "Peña Taurine Garlinoise"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Peña Taurine Garlinoise",
+          "confidence": 96,
+          "sourceUrl": "https://www.vueltaalostoros.fr/garlin-la-pena-taurine-garlinoise-a-deja-choisi-la-ganaderia-pour-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://www.vueltaalostoros.fr/garlin-la-pena-taurine-garlinoise-a-deja-choisi-la-ganaderia-pour-2027/",
+        "type": "https://www.vueltaalostoros.fr/garlin-la-pena-taurine-garlinoise-a-deja-choisi-la-ganaderia-pour-2027/",
+        "breeding": "https://www.vueltaalostoros.fr/garlin-la-pena-taurine-garlinoise-a-deja-choisi-la-ganaderia-pour-2027/"
+      },
+      "country": "Francia",
+      "confidence": 96,
       "status": "confirmed"
     },
     {
@@ -35667,6 +35788,48 @@
       "confidence": 96,
       "status": "confirmed",
       "cattleCount": 6
+    },
+    {
+      "id": "gamarde-les-bains-2027-04-11-corrida",
+      "date": "2027-04-11",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Gamarde-les-Bains (Landes) Francia",
+      "venue": "Arènes de Gamarde-les-Bains",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Victoriano del Río",
+      "participants": [],
+      "name": "Corrida de toros · Corrida de Gamarde-les-Bains",
+      "title": "Corrida de Gamarde-les-Bains",
+      "image": null,
+      "eventUrl": "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/",
+      "sourceUrl": "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/",
+      "sourceLocalDate": "2027-04-11",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris",
+      "sources": [
+        "Peña Gamardaise"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Peña Gamardaise",
+          "confidence": 96,
+          "sourceUrl": "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/",
+        "type": "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/",
+        "breeding": "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/"
+      },
+      "country": "Francia",
+      "confidence": 96,
+      "status": "confirmed"
     },
     {
       "id": "vic-fezensac-2027-05-15-novillada",

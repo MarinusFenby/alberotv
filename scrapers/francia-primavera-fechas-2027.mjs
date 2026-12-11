@@ -1,0 +1,61 @@
+const aignan = {
+  slug: "aignan", place: "Aignan", location: "Aignan (Gers) Francia",
+  source: "Aignan y Toros", url: "https://torofiesta.com/48582-48582/"
+};
+const garlin = {
+  slug: "garlin", place: "Garlin", location: "Garlin (Pyrénées-Atlantiques) Francia",
+  source: "Peña Taurine Garlinoise",
+  url: "https://www.vueltaalostoros.fr/garlin-la-pena-taurine-garlinoise-a-deja-choisi-la-ganaderia-pour-2027/"
+};
+const gamarde = {
+  slug: "gamarde-les-bains", place: "Gamarde-les-Bains", location: "Gamarde-les-Bains (Landes) Francia",
+  venue: "Arènes de Gamarde-les-Bains", source: "Peña Gamardaise",
+  url: "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/"
+};
+const entries = [
+  [aignan, "2027-03-28", "novillada-sin-picadores", "Novillada sin picadores", "Pascua en Aignan", ""],
+  [aignan, "2027-03-28", "corrida", "Corrida de toros", "Pascua en Aignan", ""],
+  [garlin, "2027-04-04", "novillada", "Novillada con picadores", "Novillada de Primavera de Garlin", "El Palmeral"],
+  [gamarde, "2027-04-11", "corrida", "Corrida de toros", "Corrida de Gamarde-les-Bains", "Victoriano del Río"]
+];
+const key = (v) => String(v ?? "").normalize("NFD").replace(/\p{M}/gu, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const family = (v) => {
+  const x = key(v);
+  if (!x || x === "festejo" || x === "festejo taurino") return "";
+  if (x.includes("campera") || x.includes("festival")) return "excluded";
+  if (x.includes("novillada")) return "novillada";
+  if (x.includes("corrida")) return "corrida";
+  return x;
+};
+
+// These are organizer-announced dates, without confirmed start times.
+// Once a dated card from a source appears, keep it instead of the placeholder.
+export function projectFrenchSpringDates2027(events, todayKey) {
+  if (!todayKey) return 0;
+  let added = 0;
+  for (const [site, date, session, type, title, breeding] of entries) {
+    if (date < todayKey) continue;
+    const id = `${site.slug}-${date}-${session}`;
+    const exists = events.some(row => row.id === id || (
+      (row.sourceLocalDate || row.date) === date &&
+      row.contentType !== "programa" &&
+      (!row.country || ["francia", "france", "fr"].includes(key(row.country))) &&
+      [row.location, row.name, row.venue, row.venueName].some(where => ` ${key(where)} `.includes(` ${key(site.place)} `)) &&
+      (!family(row.type) || family(row.type) === family(type))
+    ));
+    if (exists) continue;
+    events.push({
+      id, date, time: null, channel: "Sin TV", deferred: false, televised: false, televisionUnconfirmed: true,
+      location: site.location, ...(site.venue ? { venue: site.venue } : {}),
+      type, contentType: "festejo", breeding, participants: [],
+      name: `${type} · ${title}`, title, image: null, eventUrl: site.url, sourceUrl: site.url,
+      sourceLocalDate: date, sourceLocalTime: null, sourceTimeZone: "Europe/Paris",
+      sources: [site.source], sourceDetails: [{name: site.source, confidence: 96, sourceUrl: site.url, fetchedAt: null}],
+      fieldSources: {date: site.url, type: site.url, ...(breeding ? {breeding: site.url} : {})},
+      country: "Francia", confidence: 96, status: "confirmed"
+    });
+    added++;
+  }
+  return added;
+}
