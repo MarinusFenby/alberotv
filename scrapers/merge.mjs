@@ -679,6 +679,29 @@ export function projectVerifiedCanalSurAndaluciaNight(events, todayKey) {
   return added;
 }
 
+// Franja fechada de Andalucía Televisión, distinta de Canal Sur Andalucía.
+export function projectVerifiedAndaluciaTvDec14(events, todayKey) {
+  const date = "2026-12-14", time = "13:15", end = "14:00";
+  const id = "andalucia-tv-toros-para-todos-2026-12-14-1315";
+  const title = "Toros para Todos", channel = "Andalucía Televisión";
+  const guide = "https://www.movistarplus.es/programacion-tv/andatv/2026-12-14";
+  if (date < todayKey || events.some(row => row.id === id ||
+    (row.contentType === "programa" && isTorosParaTodosTitle(row.title || row.name) &&
+     (row.sourceLocalDate || row.date) === date && (row.sourceLocalTime || row.time) === time &&
+     [row.channel, ...(row.channels || [])].some(s => torosParaTodosSignal(s) === channel)))) return 0;
+  const schedule = {sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: "Europe/Madrid",
+    sourceLocalEndDate: date, sourceLocalEndTime: end};
+  events.push({
+    ...normalizeProgramEvent({
+      id, title, date, time, channel, source: "Movistar Plus+", sourceUrl: guide,
+      fieldSources: { localTime: guide }, televised: true, televisionUnconfirmed: false, ...schedule
+    }),
+    // El enlace es de procedencia, no de reproducción.
+    eventUrl: null, status: "confirmed", confidence: 90
+  });
+  return 1;
+}
+
 export function projectVerifiedCanalSurMorante(events, todayKey) {
   const date = "2026-12-05";
   if (date < todayKey) return 0;
@@ -3619,6 +3642,7 @@ async function main() {
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedWeekendTV(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurAndaluciaNight(merged, todayKey);
+  mergeStats.added += projectVerifiedAndaluciaTvDec14(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
   mergeStats.added += projectVerifiedApuntAchoReplay(merged, todayKey);
   mergeStats.added += projectVerifiedTendidoCeroLa2(merged, todayKey);
