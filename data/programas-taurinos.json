@@ -1,7 +1,7 @@
 {
   "scraperVersion": "2026-12-10-v7-canal-sur-epg",
   "source": "Programas taurinos",
-  "updatedAt": "2026-12-11T01:05:07.511Z",
+  "updatedAt": "2026-12-11T17:02:26.321Z",
   "timeZone": "Europe/Madrid",
   "checked": 4,
   "programsPresent": 1,
@@ -13,33 +13,36 @@
       "url": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
       "coverageDays": [
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
-      "observedDistributorSlot": false,
+      "observedDistributorSlot": true,
       "conflictedIds": [],
       "status": "observed",
-      "emissionsFound": 0
+      "emissionsFound": 1
     },
     {
       "channel": "Canal Sur Andalucía",
       "url": "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
       "coverageDays": [
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
-      "observedDistributorSlot": false,
+      "observedDistributorSlot": true,
       "conflictedIds": [],
       "status": "observed",
-      "emissionsFound": 0
+      "emissionsFound": 1
     },
     {
       "channel": "Andalucía Televisión",
       "url": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
       "coverageDays": [
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
-      "observedDistributorSlot": false,
+      "observedDistributorSlot": true,
       "conflictedIds": [],
       "status": "observed",
       "emissionsFound": 0
@@ -49,45 +52,48 @@
       "url": "https://www.canalsur.es/guia-programacion/canal-sur-2-accesible-81/",
       "coverageDays": [
         "2026-12-11",
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-13"
       ],
-      "observedDistributorSlot": false,
+      "observedDistributorSlot": true,
       "conflictedIds": [],
       "status": "observed",
-      "emissionsFound": 0
+      "emissionsFound": 1
     }
   ],
   "events": [
     {
-      "id": "toros-para-todos-2026-12-13-1310",
+      "id": "toros-para-todos-2026-12-13-1300",
       "title": "Toros para Todos",
       "name": "Toros para Todos",
       "date": "2026-12-13",
-      "time": "13:10",
-      "type": "Programa taurino",
-      "contentType": "programa",
+      "time": "13:00",
+      "channel": "Canal Sur",
       "location": "Televisión",
+      "participants": [],
+      "contentType": "programa",
+      "type": "Programa taurino",
       "sourceLocalDate": "2026-12-13",
-      "sourceLocalTime": "13:10",
+      "sourceLocalTime": "13:00",
       "sourceLocalEndDate": "2026-12-13",
       "sourceLocalEndTime": "14:00",
       "sourceTimeZone": "Europe/Madrid",
-      "source": "Movistar Plus+",
-      "sourceUrl": "https://www.movistarplus.es/programacion-tv/cansur/2026-12-13",
-      "eventUrl": "https://www.canalsur.es/television/directo-television/",
-      "scheduleSourceUrls": [
-        "https://www.movistarplus.es/programacion-tv/cansur/2026-12-13",
-        "https://www.movistarplus.es/programacion-tv/antv/2026-12-13"
-      ],
-      "channel": "Canal Sur",
-      "channels": [
-        "Canal Sur",
-        "Canal Sur Andalucía"
-      ],
-      "participants": [],
       "televised": true,
       "televisionUnconfirmed": false,
-      "status": "confirmed"
+      "status": "confirmed",
+      "source": "Canal Sur",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+      "eventUrl": "https://www.canalsur.es/television/directo-television/",
+      "channels": [
+        "Canal Sur",
+        "Canal Sur Andalucía",
+        "Canal Sur 2 Accesible"
+      ],
+      "scheduleSourceUrls": [
+        "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+        "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
+        "https://www.canalsur.es/guia-programacion/canal-sur-2-accesible-81/"
+      ]
     }
   ]
 }
