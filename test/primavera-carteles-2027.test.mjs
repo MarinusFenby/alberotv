@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { projectVerifiedSpring2027 as add } from "../scrapers/primavera-carteles-2027.mjs";
 const today = "2026-12-10";
 const cards = () => { const data = []; add(data, today); return data; };
-test("nueve sesiones distintas; dos horarios de Vic por día, no una sola ficha por fecha", () => {
+test("doce sesiones distintas; dos horarios de Vic por día, no una sola ficha por fecha", () => {
   const events = cards();
-  assert.equal(events.length, 9);
-  assert.equal(new Set(events.map(e => e.id)).size, 9);
+  assert.equal(events.length, 12);
+  assert.equal(new Set(events.map(e => e.id)).size, 12);
   assert.equal(add(events, today), 0);
   assert.deepEqual(events.filter(e => e.country === "Francia").map(e => e.sourceLocalTime),
     ["11:00", "18:00", "11:00", "18:00", "11:00", "17:00"]);
@@ -24,7 +24,7 @@ test("el cartel oficial sitúa a Pablo solo como ganadero y anuncia seis ambos d
 test("no sobrescribe correcciones ni completa detalles que aún no ha anunciado el club", () => {
   const other = {id:"independent", date:"2027-05-15", location:"Arènes Joseph Fourniol", time:"18:00", type:"Corrida de toros", participants:["Publicado"]};
   const rows = [other];
-  assert.equal(add(rows,today),8);
+  assert.equal(add(rows,today),11);
   assert.equal(rows[0],other);
   const morning = rows.find(e => e.id === "vic-fezensac-2027-05-17-sin-picadores");
   assert.equal(morning.breeding,"");

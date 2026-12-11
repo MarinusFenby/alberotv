@@ -17,6 +17,14 @@ const vic = {
   url: "https://toros-en-vic.fr/2026/12/07/les-ganaderias-pour-la-feria-2026-2/",
   title: "Feria del Toro de Vic-Fezensac"
 };
+const tresPuyazos = {
+  key: "san-agustin-del-guadalix", city: "San Agustín del Guadalix",
+  location: "San Agustín del Guadalix (Madrid)", venue: "Plaza de Toros de San Agustín del Guadalix",
+  country: "España", zone: "Europe/Madrid", source: "Club Taurino 3 Puyazos",
+  url: "https://suertematadortoros.com/blog/2026/11/20/el-club-taurino-3-puyazos-ha-dado-a-conocer-las-ganaderias-de-su-sexta-edicion/",
+  timeSource: "https://tendidodigital.es/noticias/la-feria-del-aficionado-de-3-puyazos-ya-tiene-fecha-san-agustin-del-guadalix-acogera-tres-festejos-el-24-y-25-de-abril-de-2027",
+  title: "Feria del Aficionado"
+};
 const corrida = "Corrida de toros";
 const schedule = [
   [illescas, "2027-03-13", "17:30", "corrida", corrida, "Domingo Hernández", 6,
@@ -25,6 +33,12 @@ const schedule = [
     ["Sergio Galán", "Lea Vicens", "Guillermo Hermoso de Mendoza"]],
   [villaseca, "2027-03-20", "17:00", "corrida-benefica", corrida,
     "Adolfo Martín, Baltasar Ibán, Cebada Gago, Herederos de Celestino Cuadri, Fuente Ymbro, Peñajara", 6, ["Morenito de Aranda"]],
+  [tresPuyazos, "2027-04-24", "12:00", "novillada-desafio", "Novillada con picadores",
+    "La Jotera, Juan Vicente Mora", null, []],
+  [tresPuyazos, "2027-04-24", "18:30", "corrida-desafio", corrida,
+    "Prieto de la Cal, Reta de Casta Navarra", null, []],
+  [tresPuyazos, "2027-04-25", "12:00", "concurso", "Corrida de toros (concurso de ganaderías)",
+    "Juan Luis Fraile, Barcial, Baltasar Ibán, Dolores Aguirre, Valdellán, Fernando Pereira Palha", null, []],
   [vic, "2027-05-15", "11:00", "novillada", "Novillada con picadores", "Saltillo", 6, []],
   [vic, "2027-05-15", "18:00", "corrida", corrida, "Dolores Aguirre", 6, []],
   [vic, "2027-05-16", "11:00", "concurso", "Corrida de toros (concurso de ganaderías)",
@@ -52,7 +66,8 @@ export function projectVerifiedSpring2027(events, todayKey) {
         row.contentType !== "programa" && samePlace(row, group) &&
         ((row.sourceLocalTime || row.time) === time ||
         (!(row.sourceLocalTime || row.time) && (!row.type || family(row.type) === family(type)))))) continue;
-    const title = suffix === "concurso" ? "Corrida concurso de ganaderías · Feria del Toro de Vic-Fezensac" : `${type} · ${group.title}`;
+    const title = suffix === "concurso" ? `Corrida concurso de ganaderías · ${group.title}` :
+      suffix.endsWith("-desafio") ? `${type} (desafío ganadero) · ${group.title}` : `${type} · ${group.title}`;
     events.push({
       id, date, time, channel: "Sin TV", deferred: false, televised: false, televisionUnconfirmed: true,
       location: group.location, venue: group.venue, type,
@@ -62,7 +77,7 @@ export function projectVerifiedSpring2027(events, todayKey) {
       sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: group.zone,
       ...(count == null ? {} : { cattleCount: count }),
       sources: [group.source], sourceDetails: [{ name: group.source, confidence: 96, sourceUrl: group.url, fetchedAt: null }],
-      fieldSources: { date: group.url, localTime: group.url, type: group.url,
+      fieldSources: { date: group.url, localTime: group.timeSource || group.url, type: group.url,
         ...(breeding ? { breeding: group.url } : {}),
         ...(count == null ? {} : { cattleCount: group.countSource || group.url }) },
       country: group.country, confidence: 96, status: "confirmed"
