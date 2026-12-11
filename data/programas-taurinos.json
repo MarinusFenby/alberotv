@@ -1,7 +1,7 @@
 {
   "scraperVersion": "2026-12-10-v7-canal-sur-epg",
   "source": "Programas taurinos",
-  "updatedAt": "2026-12-10T08:58:27.905Z",
+  "updatedAt": "2026-12-11T01:05:07.511Z",
   "timeZone": "Europe/Madrid",
   "checked": 4,
   "programsPresent": 1,
@@ -11,37 +11,49 @@
     {
       "channel": "Canal Sur",
       "url": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
-      "coverageDays": [],
+      "coverageDays": [
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "observedDistributorSlot": false,
       "conflictedIds": [],
-      "status": "unavailable",
-      "error": "The operation was aborted due to timeout",
+      "status": "observed",
       "emissionsFound": 0
     },
     {
       "channel": "Canal Sur Andalucía",
       "url": "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
-      "coverageDays": [],
+      "coverageDays": [
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "observedDistributorSlot": false,
       "conflictedIds": [],
-      "status": "unavailable",
-      "error": "The operation was aborted due to timeout",
+      "status": "observed",
       "emissionsFound": 0
     },
     {
       "channel": "Andalucía Televisión",
       "url": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
-      "coverageDays": [],
+      "coverageDays": [
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "observedDistributorSlot": false,
       "conflictedIds": [],
-      "status": "unavailable",
-      "error": "The operation was aborted due to timeout",
+      "status": "observed",
       "emissionsFound": 0
     },
     {
       "channel": "Canal Sur 2 Accesible",
       "url": "https://www.canalsur.es/guia-programacion/canal-sur-2-accesible-81/",
-      "coverageDays": [],
+      "coverageDays": [
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "observedDistributorSlot": false,
       "conflictedIds": [],
-      "status": "unavailable",
-      "error": "The operation was aborted due to timeout",
+      "status": "observed",
       "emissionsFound": 0
     }
   ],

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T07:49:12.410Z",
-  "throughDate": "2026-12-10",
-  "eventCount": 753,
+  "generatedAt": "2026-12-11T01:05:10.010Z",
+  "throughDate": "2026-12-11",
+  "eventCount": 755,
   "events": [
     {
       "id": "cmm-2026-07-25-1245-1",
@@ -31437,7 +31437,7 @@
         "César Bazán «El Yeta»"
       ],
       "name": "Feria de la Inmaculada Concepción",
-      "title": "Feria de la Inmaculada Concepción",
+      "title": null,
       "image": null,
       "eventUrl": "https://fliphtml5.com/vbiek/PROGRAMA-OFICIAL-CACHACHI-2026-bF2o/",
       "sourceUrl": "https://fliphtml5.com/vbiek/PROGRAMA-OFICIAL-CACHACHI-2026-bF2o/",
@@ -31462,8 +31462,8 @@
         "breeding": "https://perutaurino.blogspot.com/2026/12/corrida-mano-a-mano-en-cachachi.html?m=0"
       },
       "country": "Perú",
-      "confidence": 94,
-      "status": "confirmed"
+      "confidence": 84,
+      "status": "probable"
     },
     {
       "id": "mundotoro-27db80841469b3",
@@ -31515,6 +31515,103 @@
       "sourceLocalDate": "2026-12-09",
       "sourceLocalTime": "14:00",
       "sourceTimeZone": "America/Mexico_City"
+    },
+    {
+      "id": "macusani-2026-12-10-corrida",
+      "date": "2026-12-10",
+      "time": "19:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Macusani (Puno) Perú",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Campo Bravo, Apu Saywa, La Inmaculada Macusani y Huayllani Grande",
+      "participants": [
+        "David Galván",
+        "Juan Leal"
+      ],
+      "name": "Feria de la Inmaculada Concepción · Plaza Monumental Allinccapac",
+      "title": "Feria de la Inmaculada Concepción · Plaza Monumental Allinccapac",
+      "image": null,
+      "eventUrl": "https://lavozdeltoro.es/noticias/david-galvan-emprende-su-viaje-a-america-para-afrontar-sus-dos-proximos-compromisos",
+      "sourceUrl": "https://lavozdeltoro.es/noticias/david-galvan-emprende-su-viaje-a-america-para-afrontar-sus-dos-proximos-compromisos",
+      "sourceLocalDate": "2026-12-10",
+      "sourceLocalTime": "13:00",
+      "sourceTimeZone": "America/Lima",
+      "sources": [
+        "La Voz del Toro"
+      ],
+      "sourceDetails": [
+        {
+          "name": "La Voz del Toro",
+          "confidence": 80,
+          "sourceUrl": "https://lavozdeltoro.es/noticias/david-galvan-emprende-su-viaje-a-america-para-afrontar-sus-dos-proximos-compromisos",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://img.lavozdeltoro.es/1794736969563-qon884q.webp",
+        "breeding": "https://www.aplausos.es/cartel/jueves-10-de-diciembre-de-2026/",
+        "cattleCount": "https://img.lavozdeltoro.es/1794736969563-qon884q.webp",
+        "participants": "https://lavozdeltoro.es/noticias/david-galvan-emprende-su-viaje-a-america-para-afrontar-sus-dos-proximos-compromisos",
+        "localTime": "https://img.lavozdeltoro.es/1794736969563-qon884q.webp",
+        "type": "La Voz del Toro"
+      },
+      "country": "Perú",
+      "confidence": 96,
+      "status": "confirmed",
+      "cattleCount": 6
+    },
+    {
+      "id": "altoromexico-1f295b0e12c47c",
+      "date": "2026-12-10",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "Juandhó (Hidalgo) México",
+      "type": "Novillada",
+      "contentType": "festejo",
+      "breeding": "",
+      "participants": [
+        "Cristopher Morales",
+        "César Ruiz",
+        "Ricardo López El Bicharraco",
+        "Alejandro Moctezuma",
+        "Luis Castillo",
+        "Alejandro Reyes"
+      ],
+      "name": "Juandhó (Hidalgo) México",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceLocalDate": "2026-12-10",
+      "sourceLocalTime": "15:00",
+      "sourceTimeZone": "America/Mexico_City",
+      "cattleCount": 6,
+      "sourceDescription": "Novillada de selección",
+      "sources": [
+        "Al Toro México"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Al Toro México",
+          "confidence": 92,
+          "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+          "fetchedAt": "2026-12-10T07:48:53.536Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Al Toro México",
+        "localTime": "Al Toro México"
+      },
+      "country": "México",
+      "confidence": 94,
+      "status": "confirmed"
     }
   ]
 }
