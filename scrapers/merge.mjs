@@ -945,6 +945,78 @@ export function projectVerifiedChotaRejones(events, todayKey) {
   return 1;
 }
 
+// Carteles fechados de Tepeapulco y Francia. Sin inferir las horas de Hagetmau.
+export function projectVerifiedWinterSummer2027(events, todayKey) {
+  const mx = "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/";
+  const mxCartel = "https://www.xn--tupeatv-7za.com/2026/12/presentan-cartel-taurino-en-tepeapulco.html?m=0";
+  const orthez = "https://chicuelinasytafalleras.com/actualidad/elegidas-las-ganaderias-para-la-jornada-taurina-de-orthez";
+  const belle = "https://www.novilladassin.com/elenco-ganadero-para-la-feria-de-bellegarde-2027-trofeo-sebastian-castella/";
+  const hage = "https://feria.tv/news/3893/hagetmau-a-ses-ganaderias-pour-sa-feria-du-novillo-2027/";
+  const cards = [
+    ["tepeapulco","Tepeapulco (Hidalgo) México","2027-01-09","16:00","23:00","Corrida mixta","Rancho Seco y Enrique Fraga",mx,"TicketPoint","Monumental Arena San Marcos"],
+    ["bellegarde","Bellegarde (Gard) Francia","2027-03-21","11:00","11:00","Novillada sin picadores","Roland y Rafi Durand",belle,"NovilladasSin"],
+    ["orthez","Orthez (Pirineos Atlánticos) Francia","2027-07-25","11:00","11:00","Novillada con picadores","María Cascón",orthez,"Chicuelinas y Tafalleras","Arènes du Pesqué"],
+    ["orthez","Orthez (Pirineos Atlánticos) Francia","2027-07-25","18:00","18:00","Corrida de toros","Couto de Fornilhos y Dolores Aguirre",orthez,"Chicuelinas y Tafalleras","Arènes du Pesqué"],
+    ["hagetmau","Hagetmau (Landas) Francia","2027-07-31",null,null,"Novillada sin picadores","Alma Serena",hage,"Feria TV"],
+    ["hagetmau","Hagetmau (Landas) Francia","2027-08-01",null,null,"Novillada con picadores","Pedraza de Yeltes",hage,"Feria TV"]
+  ];
+  let added = 0;
+  for (const [slug, location, date, hour, legacy, type, breeding, sourceUrl, label, venue] of cards) {
+    const isMx = slug === "tepeapulco";
+    const sourceTimeZone = isMx ? "America/Mexico_City" : "Europe/Paris";
+    const id = [slug,date,normalizeText(type).replace(/\s+/g,"-")].join("-");
+    const family = type.startsWith("Novillada") ? "novillada" : "corrida";
+    if (date < todayKey || events.some(row => row.id === id || (
+      (row.sourceLocalDate || row.date) === date && row.contentType !== "programa" &&
+      normalizeText([row.location, row.plaza].filter(Boolean).join(" ")).split(/\s+/).includes(slug) &&
+      (normalizeText(row.type).includes(family) || !normalizeText(row.type))
+    ))) continue;
+    const fields = { date: sourceUrl, type: isMx ? mxCartel : sourceUrl, breeding: sourceUrl };
+    if (hour) fields.localTime = sourceUrl;
+    if (isMx) Object.assign(fields,{cattleCount:mxCartel, participants:mx});
+    const normalized = normalizeGenericEvent({
+      id, location, date, time: legacy, sourceLocalDate:date, sourceLocalTime:hour, sourceTimeZone,
+      type, breeding, sourceUrl, fieldSources: fields,
+      title: slug === "orthez" && family === "corrida" ? "Corrida de toros · Desafío ganadero" : type,
+      participants: isMx ? ["Guillermo Hermoso de Mendoza","Uriel Moreno «El Zapata»","Luis Gallardo"] : [],
+      country:isMx ? "México" : "Francia", channel:"Sin TV", televised:false, televisionUnconfirmed:true
+    },label);
+    events.push({...normalized, sourceLocalDate:date, sourceLocalTime:hour, sourceTimeZone,
+      ...(venue ? {venue} : {}), ...(isMx ? {cattleCount:6} : {}), status:"confirmed", confidence:94});
+    added++;
+  }
+  return added;
+}
+
+// Carnaval de Jalos: tres jornadas distintas anunciadas por el Ayuntamiento.
+export function projectVerifiedJalostotitlanCarnaval2027(events, todayKey) {
+  const sourceUrl = "https://www.xn--tupeatv-7za.com/2026/12/jalostotitlan-presenta-los-carteles.html";
+  const schedule = [
+    ["2027-02-07", "Corrida de toros", "La Concepción", ["Emilio de Justo", "Octavio García «El Payo»", "Héctor Gutiérrez"]],
+    ["2027-02-08", "Festejo mixto", "Pepe Garfias", ["Luis David Adame", "Bruno Aloi", "Olga Casado"]],
+    ["2027-02-09", "Corrida mixta", "San Pablo", ["Emiliano Gamero", "David de Miranda", "Diego San Román"]]
+  ];
+  let added = 0;
+  for (const [date, type, breeding, participants] of schedule) {
+    const id = `jalostotitlan-${date}-carnaval`;
+    if (date < todayKey || events.some(row => row.id === id || (
+      (row.sourceLocalDate || row.date) === date && row.contentType !== "programa" &&
+      /\bjalostotitlan\b/.test(normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" ")))
+    ))) continue;
+    const fields = { date: sourceUrl, localTime: sourceUrl, breeding: sourceUrl, cattleCount: sourceUrl, participants: sourceUrl, type: sourceUrl };
+    const local = { sourceLocalDate: date, sourceLocalTime: "16:30", sourceTimeZone: "America/Mexico_City" };
+    const row = normalizeGenericEvent({
+      id, date, time: "23:30", ...local,
+      location: "Jalostotitlán (Jalisco) México", plaza: "Plaza de Toros Fermín Espinosa «Armillita»",
+      title: "Carnaval de Jalostotitlán", country: "México", type, breeding, participants,
+      channel: "Sin TV", televised: false, televisionUnconfirmed: true, sourceUrl, fieldSources: fields
+    }, "Tu Peña TV");
+    events.push({ ...row, ...local, cattleCount: 6, status: "confirmed", confidence: 94 });
+    added++;
+  }
+  return added;
+}
+
 // Cada cartel conserva su fecha, fuentes y nivel de precisión.
 export function projectVerifiedMacusaniOpeningCards(events, todayKey) {
   const corridas = [
@@ -3541,6 +3613,8 @@ async function main() {
   mergeStats.added += projectVerifiedChotaRejones(merged, todayKey);
   mergeStats.added += projectVerifiedSanPabloTecalco(merged, todayKey);
   mergeStats.added += projectVerifiedMacusaniOpeningCards(merged, todayKey);
+  mergeStats.added += projectVerifiedJalostotitlanCarnaval2027(merged, todayKey);
+  mergeStats.added += projectVerifiedWinterSummer2027(merged, todayKey);
   mergeStats.added += projectVerifiedMacusaniThirdCard(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedWeekendTV(merged, todayKey);
