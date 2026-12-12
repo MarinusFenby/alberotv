@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-11T17:02:28.615Z",
+  "generatedAt": "2026-12-12T08:35:52.886Z",
   "degraded": true,
-  "eventCount": 866,
+  "eventCount": 867,
   "bullfightingEventCount": 749,
-  "programCount": 117,
+  "programCount": 118,
   "mergeStats": {
-    "historicalCandidates": 1510,
-    "historicalPreserved": 755,
+    "historicalCandidates": 1516,
+    "historicalPreserved": 761,
     "historicalDuplicatesMerged": 755,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 123,
+    "added": 118,
     "merged": 30,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -22,11 +22,11 @@
   "sources": {
     "elMuletazo": 2,
     "oneToro": 1,
-    "programasTaurinos": 1,
+    "programasTaurinos": 3,
     "canalSur": 0,
     "cmm": 9,
     "canalExtremadura": 2,
-    "mundoToro": 8,
+    "mundoToro": 7,
     "lasVentas": 12,
     "vaDeToros": 21,
     "aplausos": 0,
@@ -36,7 +36,7 @@
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2026-12-11T17:01:42.190Z",
+      "fetchedAt": "2026-12-12T08:35:00.784Z",
       "status": "ok",
       "error": null
     },
@@ -46,40 +46,40 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2026-12-11T17:02:28.747Z"
+      "lastAttemptAt": "2026-12-12T08:35:52.949Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
-      "eventCount": 1,
-      "fetchedAt": "2026-12-11T17:02:26.321Z",
+      "eventCount": 3,
+      "fetchedAt": "2026-12-12T08:35:50.683Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2026-12-11T17:01:55.390Z",
+      "fetchedAt": "2026-12-12T08:35:12.472Z",
       "status": "ok",
       "error": null
     },
     "cmm": {
       "label": "CMM",
       "eventCount": 9,
-      "fetchedAt": "2026-12-11T17:01:55.445Z",
+      "fetchedAt": "2026-12-12T08:35:12.510Z",
       "status": "ok",
       "error": null
     },
     "canalExtremadura": {
       "label": "Canal Extremadura",
       "eventCount": 2,
-      "fetchedAt": "2026-12-11T17:02:01.645Z",
+      "fetchedAt": "2026-12-12T08:35:18.633Z",
       "status": "ok",
       "error": null
     },
     "mundoToro": {
       "label": "Mundotoro",
-      "eventCount": 8,
-      "fetchedAt": "2026-12-11T17:02:06.687Z",
+      "eventCount": 7,
+      "fetchedAt": "2026-12-12T08:35:24.197Z",
       "status": "ok",
       "error": null
     },
@@ -31741,7 +31741,7 @@
       "id": "canalsur-andalucia-al-sur-del-tiempo-2026-12-11-0010",
       "date": "2026-12-11",
       "time": "00:10",
-      "channel": "Canal Sur Andalucía",
+      "channel": "Canal Sur",
       "deferred": false,
       "televised": true,
       "televisionUnconfirmed": false,
@@ -31782,7 +31782,7 @@
       "id": "canalsur-andalucia-toreros-historia-y-arte-2026-12-11-0105",
       "date": "2026-12-11",
       "time": "01:05",
-      "channel": "Canal Sur Andalucía",
+      "channel": "Canal Sur",
       "deferred": false,
       "televised": true,
       "televisionUnconfirmed": false,
@@ -31823,7 +31823,7 @@
       "id": "canalsur-andalucia-ruedos-con-historia-2026-12-11-0135",
       "date": "2026-12-11",
       "time": "01:35",
-      "channel": "Canal Sur Andalucía",
+      "channel": "Canal Sur",
       "deferred": false,
       "televised": true,
       "televisionUnconfirmed": false,
@@ -32004,7 +32004,7 @@
         "participants": "EMSA"
       },
       "country": "México",
-      "confidence": 97,
+      "confidence": 99,
       "status": "confirmed",
       "sourceLocalDate": "2026-12-11",
       "sourceLocalTime": "20:00",
@@ -32478,7 +32478,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-11T17:02:06.687Z"
+          "fetchedAt": "2026-12-12T08:35:24.197Z"
         },
         {
           "name": "Al Toro México",
@@ -32674,7 +32674,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-11T17:02:06.687Z"
+          "fetchedAt": "2026-12-12T08:35:24.197Z"
         },
         {
           "name": "Al Toro México",
@@ -32918,7 +32918,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%207%20al%2013%20de%20diciembre%20de%202026.pdf",
-          "fetchedAt": "2026-12-11T17:02:01.645Z"
+          "fetchedAt": "2026-12-12T08:35:18.633Z"
         }
       ],
       "fieldSources": {
@@ -32956,7 +32956,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
-          "fetchedAt": "2026-12-11T17:02:26.321Z"
+          "fetchedAt": "2026-12-12T08:35:50.683Z"
         }
       ],
       "fieldSources": {
@@ -33178,7 +33178,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-11T17:02:06.687Z"
+          "fetchedAt": "2026-12-12T08:35:24.197Z"
         },
         {
           "name": "Al Toro México",
@@ -33366,7 +33366,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%207%20al%2013%20de%20diciembre%20de%202026.pdf",
-          "fetchedAt": "2026-12-11T17:02:01.645Z"
+          "fetchedAt": "2026-12-12T08:35:18.633Z"
         }
       ],
       "fieldSources": {
@@ -33415,43 +33415,98 @@
       }
     },
     {
-      "id": "andalucia-tv-toros-para-todos-2026-12-14-0135",
-      "name": "Toros para Todos",
-      "title": "Toros para Todos",
+      "id": "toros-para-todos-2026-12-14-0150-andalucia-television",
       "date": "2026-12-14",
-      "time": "01:35",
+      "time": "01:50",
       "channel": "Andalucía Televisión",
-      "location": "Televisión",
-      "contentType": "programa",
-      "type": "Programa taurino",
-      "status": "confirmed",
+      "deferred": false,
       "televised": true,
       "televisionUnconfirmed": false,
-      "confidence": 90,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
       "breeding": "",
       "participants": [],
+      "name": "Toros para Todos",
+      "title": "Toros para Todos",
+      "image": null,
+      "eventUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
       "sourceLocalDate": "2026-12-14",
-      "sourceLocalTime": "01:35",
+      "sourceLocalTime": "01:50",
       "sourceTimeZone": "Europe/Madrid",
-      "sourceLocalEndDate": "2026-12-14",
-      "sourceLocalEndTime": "02:20",
-      "sourceUrl": "https://www.movistarplus.es/programacion-tv/andatv/2026-12-13",
-      "eventUrl": "https://www.movistarplus.es/programacion-tv/andatv/2026-12-13",
       "sources": [
-        "Movistar Plus+"
+        "Andalucía Televisión"
       ],
       "sourceDetails": [
         {
-          "name": "Movistar Plus+",
-          "sourceUrl": "https://www.movistarplus.es/programacion-tv/andatv/2026-12-13",
-          "confidence": 90,
-          "fetchedAt": "2026-12-10T16:51:00Z"
+          "name": "Andalucía Televisión",
+          "confidence": 80,
+          "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+          "fetchedAt": "2026-12-12T08:35:50.683Z"
         }
       ],
       "fieldSources": {
-        "localTime": "Movistar Plus+",
-        "type": "Movistar Plus+"
-      }
+        "localTime": "Andalucía Televisión",
+        "type": "Andalucía Televisión"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "channels": [
+        "Andalucía Televisión"
+      ],
+      "scheduleSourceUrls": [
+        "https://www.canalsur.es/guia-programacion/andalucia-television-75/"
+      ],
+      "sourceLocalEndDate": "2026-12-14",
+      "sourceLocalEndTime": "02:45"
+    },
+    {
+      "id": "toros-para-todos-2026-12-14-1300-andalucia-television",
+      "date": "2026-12-14",
+      "time": "13:00",
+      "channel": "Andalucía Televisión",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Toros para Todos",
+      "title": "Toros para Todos",
+      "image": null,
+      "eventUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "sourceLocalDate": "2026-12-14",
+      "sourceLocalTime": "13:00",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "Andalucía Televisión"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Andalucía Televisión",
+          "confidence": 80,
+          "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+          "fetchedAt": "2026-12-12T08:35:50.683Z"
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Andalucía Televisión",
+        "type": "Andalucía Televisión"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "channels": [
+        "Andalucía Televisión"
+      ],
+      "scheduleSourceUrls": [
+        "https://www.canalsur.es/guia-programacion/andalucia-television-75/"
+      ],
+      "sourceLocalEndDate": "2026-12-14",
+      "sourceLocalEndTime": "13:55"
     },
     {
       "id": "andalucia-tv-toros-para-todos-2026-12-14-1315",

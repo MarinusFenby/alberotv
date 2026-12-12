@@ -1,20 +1,20 @@
 {
   "scraperVersion": "2026-12-10-v7-canal-sur-epg",
   "source": "Programas taurinos",
-  "updatedAt": "2026-12-11T17:02:26.321Z",
+  "updatedAt": "2026-12-12T08:35:50.683Z",
   "timeZone": "Europe/Madrid",
   "checked": 4,
   "programsPresent": 1,
   "programsWithTime": 1,
-  "emissionsFound": 1,
+  "emissionsFound": 3,
   "diagnostics": [
     {
       "channel": "Canal Sur",
       "url": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
       "coverageDays": [
-        "2026-12-11",
         "2026-12-12",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "observedDistributorSlot": true,
       "conflictedIds": [],
@@ -25,9 +25,9 @@
       "channel": "Canal Sur Andalucía",
       "url": "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
       "coverageDays": [
-        "2026-12-11",
         "2026-12-12",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "observedDistributorSlot": true,
       "conflictedIds": [],
@@ -38,22 +38,22 @@
       "channel": "Andalucía Televisión",
       "url": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
       "coverageDays": [
-        "2026-12-11",
         "2026-12-12",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "observedDistributorSlot": true,
       "conflictedIds": [],
       "status": "observed",
-      "emissionsFound": 0
+      "emissionsFound": 2
     },
     {
       "channel": "Canal Sur 2 Accesible",
       "url": "https://www.canalsur.es/guia-programacion/canal-sur-2-accesible-81/",
       "coverageDays": [
-        "2026-12-11",
         "2026-12-12",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-14"
       ],
       "observedDistributorSlot": true,
       "conflictedIds": [],
@@ -93,6 +93,64 @@
         "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
         "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
         "https://www.canalsur.es/guia-programacion/canal-sur-2-accesible-81/"
+      ]
+    },
+    {
+      "id": "toros-para-todos-2026-12-14-0150-andalucia-television",
+      "title": "Toros para Todos",
+      "name": "Toros para Todos",
+      "date": "2026-12-14",
+      "time": "01:50",
+      "channel": "Andalucía Televisión",
+      "location": "Televisión",
+      "participants": [],
+      "contentType": "programa",
+      "type": "Programa taurino",
+      "sourceLocalDate": "2026-12-14",
+      "sourceLocalTime": "01:50",
+      "sourceLocalEndDate": "2026-12-14",
+      "sourceLocalEndTime": "02:45",
+      "sourceTimeZone": "Europe/Madrid",
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "status": "confirmed",
+      "source": "Andalucía Televisión",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "eventUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "channels": [
+        "Andalucía Televisión"
+      ],
+      "scheduleSourceUrls": [
+        "https://www.canalsur.es/guia-programacion/andalucia-television-75/"
+      ]
+    },
+    {
+      "id": "toros-para-todos-2026-12-14-1300-andalucia-television",
+      "title": "Toros para Todos",
+      "name": "Toros para Todos",
+      "date": "2026-12-14",
+      "time": "13:00",
+      "channel": "Andalucía Televisión",
+      "location": "Televisión",
+      "participants": [],
+      "contentType": "programa",
+      "type": "Programa taurino",
+      "sourceLocalDate": "2026-12-14",
+      "sourceLocalTime": "13:00",
+      "sourceLocalEndDate": "2026-12-14",
+      "sourceLocalEndTime": "13:55",
+      "sourceTimeZone": "Europe/Madrid",
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "status": "confirmed",
+      "source": "Andalucía Televisión",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "eventUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "channels": [
+        "Andalucía Televisión"
+      ],
+      "scheduleSourceUrls": [
+        "https://www.canalsur.es/guia-programacion/andalucia-television-75/"
       ]
     }
   ]
