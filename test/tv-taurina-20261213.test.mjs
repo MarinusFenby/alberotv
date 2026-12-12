@@ -25,7 +25,7 @@ test("no proyecta pases pasados ni otro domingo",()=> {
   assert.equal(projectVerifiedWeekendTV([], "2026-12-20"),0);
 });
 
-test("ajusta las filas de la parrilla doméstica sin unirlas con SAT ni enlazar a un PDF", () => {
+test("ajusta las filas de la parrilla doméstica sin unirlas con SAT ni cambiar los enlaces", () => {
   const pdf = "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%207%20al%2013%20de%20diciembre%20de%202026.pdf";
   const base = { contentType: "programa", status: "confirmed", title: "Extremadura Tierra de Toros",
     channel: "Canal Extremadura", sourceUrl: pdf, eventUrl: pdf };
@@ -38,7 +38,7 @@ test("ajusta las filas de la parrilla doméstica sin unirlas con SAT ni enlazar 
   assert.equal(new Set(extremadura.map(r => r.id)).size, 4);
   assert.deepEqual(extremadura.map(r => [r.sourceLocalTime, r.sourceLocalEndTime]),
     [["12:55", "13:57"], ["01:25", "02:25"], ["12:59", "13:57"], ["01:25", "02:25"]]);
-  assert.ok(extremadura.every(r => r.eventUrl === "https://www.canalextremadura.es/directo/television"));
+  assert.ok(extremadura.every(r => r.eventUrl === r.sourceUrl));
   assert.equal(extremadura[0].sourceUrl, pdf);
   assert.equal(refineExtremaduraWeekendTV(saturdayGrid, "2026-12-12"), 0);
   const conflict = [{ ...saturdayGrid[0], time: "13:20", sourceLocalTime: "13:20", eventUrl: pdf }];
