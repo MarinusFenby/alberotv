@@ -561,10 +561,36 @@ const VERIFIED_LURIN_CARTELS = [
   }
 ];
 
+// Solo el encierro anunciado para la segunda tarde, no una lista de lidia.
+const LURIN_SECOND_HERD_SOURCE =
+  "https://panoramataurinocanta.blogspot.com/2026/12/espectacular-cierre-de-temporada-limena.html";
+
+export function enrichVerifiedLurinSecondHerd(row) {
+  if (row.id !== "plazaticket-la-esperanza-144" ||
+      (row.sourceLocalDate || row.date) !== "2026-12-12" ||
+      row.country !== "Perú" || row.sourceTimeZone !== "America/Lima" ||
+      !/\blurin\b/.test(normalizeText(row.location)) ||
+      row.status !== "confirmed" ||
+      JSON.stringify((row.participants || []).map(normalizeText).sort()) !==
+        JSON.stringify(["david galvan", "fernando adrian", "morenito de aranda"]) ||
+      (row.breeding || "").trim() ||
+      (row.cattleCount != null && row.cattleCount !== 6)) return row;
+  return { ...row,
+    breeding: "San Pedro (3 toros) y tres toros de hierros españoles por confirmar",
+    cattleCount: 6,
+    fieldSources: { ...row.fieldSources, breeding: LURIN_SECOND_HERD_SOURCE, cattleCount: LURIN_SECOND_HERD_SOURCE }
+  };
+}
+
 export function projectVerifiedLurinCartels(events, todayKey) {
   let added = 0;
   for (const official of VERIFIED_LURIN_CARTELS) {
     if (official.date < todayKey) continue;
+    const sameId = events.findIndex(row => row.id === official.id);
+    if (sameId >= 0) {
+      events[sameId] = enrichVerifiedLurinSecondHerd(events[sameId]);
+      continue;
+    }
     // Si otra fuente ya publicó la misma tarde, incluso con estado distinto
     // o con el cartel incompleto, no crear una ficha paralela.
     if (events.some(row => {
@@ -576,7 +602,7 @@ export function projectVerifiedLurinCartels(events, todayKey) {
         (row.country === "Perú" && official.participants.every(name => (row.participants || []).some(candidate =>
           normalizeText(name) === normalizeText(candidate))));
     })) continue;
-    events.push({
+    events.push(enrichVerifiedLurinSecondHerd({
       ...normalizeGenericEvent({
         ...official,
         location: "Lurín (Lima) Perú",
@@ -592,7 +618,7 @@ export function projectVerifiedLurinCartels(events, todayKey) {
       }, "PlazaTicket"),
       status: "confirmed",
       confidence: 94
-    });
+    }));
     added += 1;
   }
   return added;
