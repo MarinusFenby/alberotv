@@ -1087,6 +1087,36 @@ export function preserveVerifiedCosioFormat(events, todayKey) {
   return 1;
 }
 
+// Modalidad y recinto precisados en la presentación del cartel guadalupano.
+export function preserveVerifiedCanadaDeMaderoFormat(events, todayKey) {
+  const date = "2026-12-12";
+  const source = "https://torosyfaenas.com.mx/2026/11/07/anuncian-festejo-taurino-en-la-canada-de-madero/";
+  if (date < todayKey) return 0;
+  const matching = events.filter(row => row?.id === "altoromexico-aef61225d94174");
+  if (matching.length !== 1) return 0;
+  const [row] = matching;
+  const type = normalizeText(row.type || "");
+  const venue = "Coso charro taurino La Cañada";
+  const key = values => values.map(normalizeText).sort().join("|");
+  if ((row.sourceLocalDate || row.date) !== date || row.contentType !== "festejo" ||
+      row.status !== "confirmed" || normalizeText(row.location || "") !== "canada de madero hidalgo mexico" ||
+      !["novillada", "novillada mixta"].includes(type) || !Array.isArray(row.participants) ||
+      key(row.participants) !== key(["Emilio Cano", "Paco de la Peña", "Emilio Rodríguez", "Alejandro Tinoco"]) ||
+      (row.plaza && normalizeText(row.plaza) !== normalizeText(venue))) return 0;
+  const fields = {};
+  if (type === "novillada") {
+    row.type = "Novillada mixta";
+    fields.type = source;
+  }
+  if (!row.plaza) {
+    row.plaza = venue;
+    fields.plaza = source;
+  }
+  if (!Object.keys(fields).length) return 0;
+  row.fieldSources = {...row.fieldSources, ...fields};
+  return 1;
+}
+
 // Carteles fechados de Tepeapulco y Francia. Sin inferir las horas de Hagetmau.
 export function projectVerifiedWinterSummer2027(events, todayKey) {
   const mx = "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/";
@@ -3759,6 +3789,7 @@ async function main() {
   mergeStats.added += projectVerifiedWinterSummer2027(merged, todayKey);
   preserveVerifiedMixedMx2027(merged, todayKey);
   preserveVerifiedCosioFormat(merged, todayKey);
+  preserveVerifiedCanadaDeMaderoFormat(merged, todayKey);
   mergeStats.added += projectVerifiedMacusaniThirdCard(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedWeekendTV(merged, todayKey);
