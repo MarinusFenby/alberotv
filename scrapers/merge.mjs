@@ -825,6 +825,40 @@ export function projectVerifiedTendidoCeroLa2(events, todayKey) {
   return added;
 }
 
+// Pases fechados de la guía oficial; no implican disponibilidad en un operador.
+export function projectVerifiedTendidoCeroInternacional(events, todayKey) {
+  const date = "2026-12-13";
+  if (date < todayKey) return 0;
+  let added = 0;
+  for (const [feed, region, time, end] of [
+    ["europa", "Europa", "01:40", "02:35"],
+    ["america", "América", "07:35", "08:30"]
+  ]) {
+    const channel = "TVE Internacional " + region;
+    const id = `rtve-int-${feed}-tendido-cero-${date}-${time.replace(":", "")}`;
+    if (events.some(row => row.id === id || (
+      (row.sourceLocalDate || row.date) === date &&
+      normalizeText(row.channel || "") === normalizeText(channel) &&
+      normalizeText(row.title || row.name || "").includes("tendido cero")
+    ))) continue;
+    const schedule = {
+      sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: "Europe/Madrid",
+      sourceLocalEndDate: date, sourceLocalEndTime: end
+    };
+    events.push({
+      ...normalizeProgramEvent({
+        id, title: "Tendido Cero", date, time, source: "RTVE", channel,
+        status: "confirmed", televised: true, ...schedule,
+        sourceUrl: "https://www.rtve.es/play/tve-internacional/emiratos-arabes-unidos/",
+        eventUrl: "https://www.rtve.es/play/videos/tendido-cero/"
+      }),
+      channel, ...schedule, status: "confirmed", confidence: 94
+    });
+    added++;
+  }
+  return added;
+}
+
 export function projectVerifiedDolarCartel(events, todayKey) {
   const date = "2026-12-06";
   const id = "dolar-granada-2026-12-06-novillada";
@@ -3702,6 +3736,7 @@ async function main() {
   mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
   mergeStats.added += projectVerifiedApuntAchoReplay(merged, todayKey);
   mergeStats.added += projectVerifiedTendidoCeroLa2(merged, todayKey);
+  mergeStats.added += projectVerifiedTendidoCeroInternacional(merged, todayKey);
 
   if (removeJalpaNewYearGuest(merged) === "needs_review") {
     console.warn("El cartel de Año Nuevo de Jalpa requiere revisión; se deja según la fuente.");
