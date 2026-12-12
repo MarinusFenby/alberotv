@@ -6,15 +6,16 @@ test("preserva hora, cartel y ganado de Cañada de Madero",()=>{
   const a=structuredClone(initial), nearby={...structuredClone(initial),id:"otra"};
   assert.equal(preserveVerifiedCanadaDeMaderoFormat([a,nearby],"2026-12-12"),1);
   assert.equal(a.type,"Novillada mixta");
+  assert.equal(a.category,"Novillada");
   assert.equal(a.plaza,"Coso charro taurino La Cañada");
   assert.equal(a.fieldSources.localTime,initial.fieldSources.localTime);
-  const {type,plaza,fieldSources,...rest}=a;
+  const {type,category,plaza,fieldSources,...rest}=a;
   assert.deepEqual(rest,Object.fromEntries(Object.entries(initial).filter(([k])=>!["type","fieldSources"].includes(k))));
   assert.deepEqual(nearby,{...initial,id:"otra"});
   assert.equal(preserveVerifiedCanadaDeMaderoFormat([a],"2026-12-12"),0);
 });
 test("no reinterpreta cancelaciones, recintos distintos ni carteles no coincidentes",()=>{
-  for(const changes of [{status:"cancelled"},{sourceLocalDate:"2026-12-13"},{plaza:"Otro recinto"},{participants:["Emilio Cano"]}]){
+  for(const changes of [{status:"cancelled"},{sourceLocalDate:"2026-12-13"},{plaza:"Otro recinto"},{category:"Festival taurino"},{participants:["Emilio Cano"]}]){
     const a={...structuredClone(initial),...changes};
     const old=structuredClone(a);
     assert.equal(preserveVerifiedCanadaDeMaderoFormat([a],"2026-12-12"),0);

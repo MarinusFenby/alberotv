@@ -1102,11 +1102,17 @@ export function preserveVerifiedCanadaDeMaderoFormat(events, todayKey) {
       row.status !== "confirmed" || normalizeText(row.location || "") !== "canada de madero hidalgo mexico" ||
       !["novillada", "novillada mixta"].includes(type) || !Array.isArray(row.participants) ||
       key(row.participants) !== key(["Emilio Cano", "Paco de la Peña", "Emilio Rodríguez", "Alejandro Tinoco"]) ||
+      (row.category && normalizeText(row.category) !== "novillada") ||
       (row.plaza && normalizeText(row.plaza) !== normalizeText(venue))) return 0;
   const fields = {};
   if (type === "novillada") {
     row.type = "Novillada mixta";
     fields.type = source;
+  }
+  // Tipo específico para la ficha; categoría base para el filtro de la API.
+  if (!row.category) {
+    row.category = "Novillada";
+    fields.category = source;
   }
   if (!row.plaza) {
     row.plaza = venue;
