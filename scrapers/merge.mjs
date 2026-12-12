@@ -994,6 +994,35 @@ export function projectVerifiedChotaRejones(events, todayKey) {
   return 1;
 }
 
+// Carteles mixtos verificados. El lector genérico puede aportar la misma ficha como corrida.
+const VERIFIED_MIXED_MX_2027 = [
+  [["altoromexico-25220c94a607f9","tepeapulco-2027-01-09-corrida-mixta"], "2027-01-09",
+    "Tepeapulco (Hidalgo) México", ["Guillermo Hermoso de Mendoza","Uriel Moreno El Zapata","Luis Gallardo"],
+    "https://www.xn--tupeatv-7za.com/2026/12/presentan-cartel-taurino-en-tepeapulco.html"],
+  [["altoromexico-57b6a272f8aa8a","jalostotitlan-2027-02-09-carnaval"], "2027-02-09",
+    "Jalostotitlán (Jalisco) México", ["Emiliano Gamero","David de Miranda","Diego San Román"],
+    "https://suertematadortoros.com/blog/2026/12/10/la-empresa-aja-toro-presenta-tres-carteles-de-lujo-para-el-carnaval-de-jalostotitlan/"]
+];
+
+export function preserveVerifiedMixedMx2027(events, todayKey) {
+  const cartelKey = names => names.map(normalizeText).sort().join("|");
+  let corrected = 0;
+  for (const [ids,date,place,cartel,source] of VERIFIED_MIXED_MX_2027) {
+    if (date < todayKey) continue;
+    const matching = events.filter(row => ids.includes(row?.id));
+    if (matching.length !== 1) continue;
+    const [row] = matching;
+    if ((row.sourceLocalDate || row.date) !== date || row.contentType === "programa" ||
+        row.status !== "confirmed" || normalizeText(row.location) !== normalizeText(place) ||
+        normalizeText(row.type) !== "corrida de toros" ||
+        !Array.isArray(row.participants) || cartelKey(row.participants) !== cartelKey(cartel)) continue;
+    row.type = "Festejo mixto";
+    row.fieldSources = {...row.fieldSources, type: source};
+    corrected++;
+  }
+  return corrected;
+}
+
 // Carteles fechados de Tepeapulco y Francia. Sin inferir las horas de Hagetmau.
 export function projectVerifiedWinterSummer2027(events, todayKey) {
   const mx = "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/";
@@ -3664,6 +3693,7 @@ async function main() {
   mergeStats.added += projectVerifiedMacusaniOpeningCards(merged, todayKey);
   mergeStats.added += projectVerifiedJalostotitlanCarnaval2027(merged, todayKey);
   mergeStats.added += projectVerifiedWinterSummer2027(merged, todayKey);
+  preserveVerifiedMixedMx2027(merged, todayKey);
   mergeStats.added += projectVerifiedMacusaniThirdCard(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedWeekendTV(merged, todayKey);
