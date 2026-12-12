@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { projectVerifiedLurinCartels } from "../scrapers/merge.mjs";
+import { projectVerifiedLurinCartels, enrichVerifiedLurinSecondHerd } from "../scrapers/merge.mjs";
 
 test("añade dos corridas de Lurín a 15:30 local, sin extender el cartel ganadero ni confirmar TV", () => {
   const rows = [];
@@ -18,9 +18,11 @@ test("añade dos corridas de Lurín a 15:30 local, sin extender el cartel ganade
     assert.equal(r.type,"Corrida de toros");
     assert.equal(r.status,"confirmed");
     assert.equal(r.televised,false);
-    assert.ok(!r.breeding);
-    assert.equal(r.cattleCount,undefined);
   }
+  assert.ok(!rows[0].breeding);
+  assert.equal(rows[0].cattleCount,undefined);
+  assert.equal(rows[1].breeding,"San Pedro (3 toros) y tres toros de hierros españoles por confirmar");
+  assert.equal(rows[1].cattleCount,6);
   assert.equal(projectVerifiedLurinCartels(rows, "2026-11-30"), 0);
 });
 test("no duplica un cartel previo ni confunde otra Esperanza con la plaza de Lurín", () => {
@@ -38,4 +40,24 @@ test("15:30 en Lima figura a las 00:30 del día siguiente en Dubái", () => {
   const f=timeZone=>new Intl.DateTimeFormat("en-GB",{timeZone,day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(at);
   assert.equal(f("America/Lima"),"08/12, 15:30");
   assert.equal(f("Asia/Dubai"),"09/12, 00:30");
+});
+
+
+test("enriquece la ficha exacta sin cambiar hora, cartel, ID ni otras fechas", () => {
+  const published = [];
+  projectVerifiedLurinCartels(published, "2026-12-12");
+  const [expected] = published;
+  const { breeding, cattleCount, ...bare } = expected;
+  const row = {...bare, breeding:"", fieldSources:{localTime:"PlazaTicket"}};
+  const events = [row];
+  assert.equal(projectVerifiedLurinCartels(events,"2026-12-12"),0);
+  assert.equal(events.length,1);
+  assert.equal(events[0].id,row.id);
+  assert.equal(events[0].sourceLocalTime,"15:30");
+  assert.equal(events[0].breeding,breeding);
+  assert.equal(events[0].cattleCount,6);
+  for (const change of [{sourceLocalDate:"2026-12-08"},{country:"México"},{breeding:"Confirmada"},{cattleCount:8},{status:"cancelled"}]) {
+    const other={...row,...change};
+    assert.strictEqual(enrichVerifiedLurinSecondHerd(other),other);
+  }
 });
