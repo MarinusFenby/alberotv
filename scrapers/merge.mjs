@@ -1328,7 +1328,19 @@ export function projectVerifiedMacusaniThirdCard(events, todayKey) {
 export function projectVerifiedSanPabloTecalco(events, todayKey) {
   const id = "san-pablo-tecalco-2026-12-13-novillada";
   const date = "2026-12-13";
-  if (date < todayKey || events.some(row => {
+  if (date < todayKey) return 0;
+  const exact = events.filter(row => row.id === id);
+  if (exact.length === 1) {
+    const [row] = exact;
+    if (row.status === "confirmed" && row.contentType === "festejo" && row.type === "Novillada" &&
+        row.sourceLocalDate === date && row.sourceLocalTime === "16:00" &&
+        row.sourceTimeZone === "America/Mexico_City" && row.plaza === "Plaza de Toros Eduardo Liceaga" &&
+        row.title === "Novillada mixta" && (!row.category || row.category === "Novillada")) {
+      events[events.indexOf(row)] = { ...row, type: "Novillada mixta", category: "Novillada" };
+    }
+    return 0;
+  }
+  if (events.some(row => {
     if (row.id === id) return true;
     if ((row.sourceLocalDate || row.date) !== date || row.contentType === "programa") return false;
     const place = normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" "));
@@ -1344,7 +1356,7 @@ export function projectVerifiedSanPabloTecalco(events, todayKey) {
       sourceLocalDate: date, sourceLocalTime: "16:00", sourceTimeZone: "America/Mexico_City",
       sourceUrl: "https://www.altoromexico.com/?acc=noticiad&id=53217"
     }, "Al Toro México"),
-    status: "confirmed", confidence: 94
+    type: "Novillada mixta", category: "Novillada", status: "confirmed", confidence: 94
   });
   return 1;
 }
