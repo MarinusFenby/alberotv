@@ -493,6 +493,28 @@ const VERIFIED_GRANA_Y_ORO = [
     "participants": [],
     "sourceUrl": "https://www.cyltv.es/GuiaTV/La8/La8Valladolid",
     "eventUrl": "https://www.cyltv.es/GuiaTV/La8/La8Valladolid"
+  },
+  {
+    "id": "la7rioja-grana-y-oro-2026-12-13-2130",
+    "title": "Grana y Oro",
+    "date": "2026-12-13",
+    "time": "21:30",
+    "source": "La 7 Rioja",
+    "type": "Programa taurino",
+    "contentType": "programa",
+    "location": "Televisión",
+    "channel": "La 7 Rioja",
+    "sourceLocalDate": "2026-12-13",
+    "sourceLocalTime": "21:30",
+    "sourceTimeZone": "Europe/Madrid",
+    "sourceLocalEndDate": "2026-12-13",
+    "sourceLocalEndTime": "22:30",
+    "status": "confirmed",
+    "televised": true,
+    "breeding": "",
+    "participants": [],
+    "sourceUrl": "https://www.7rioja.tv/GuiaTV",
+    "eventUrl": "https://www.7rioja.tv/Directo"
   }
 ];
 
