@@ -707,10 +707,10 @@ export function projectVerifiedCanalSurAndaluciaNight(events, todayKey) {
 
 // Franja fechada de Andalucía Televisión, distinta de Canal Sur Andalucía.
 export function projectVerifiedAndaluciaTvDec14(events, todayKey) {
-  const date = "2026-12-14", time = "13:15", end = "14:00";
-  const id = "andalucia-tv-toros-para-todos-2026-12-14-1315";
+  const date = "2026-12-14", time = "13:00", end = "13:55";
+  const id = "toros-para-todos-2026-12-14-1300-andalucia-television";
   const title = "Toros para Todos", channel = "Andalucía Televisión";
-  const guide = "https://www.movistarplus.es/programacion-tv/andatv/2026-12-14";
+  const guide = "https://www.canalsur.es/guia-programacion/andalucia-television-75/";
   if (date < todayKey || events.some(row => row.id === id ||
     (row.contentType === "programa" && isTorosParaTodosTitle(row.title || row.name) &&
      (row.sourceLocalDate || row.date) === date && (row.sourceLocalTime || row.time) === time &&
@@ -719,7 +719,7 @@ export function projectVerifiedAndaluciaTvDec14(events, todayKey) {
     sourceLocalEndDate: date, sourceLocalEndTime: end};
   events.push({
     ...normalizeProgramEvent({
-      id, title, date, time, channel, source: "Movistar Plus+", sourceUrl: guide,
+      id, title, date, time, channel, source: channel, sourceUrl: guide,
       fieldSources: { localTime: guide }, televised: true, televisionUnconfirmed: false, ...schedule
     }),
     // El enlace es de procedencia, no de reproducción.
