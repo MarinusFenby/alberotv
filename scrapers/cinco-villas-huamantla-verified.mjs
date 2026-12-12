@@ -50,3 +50,28 @@ export function restoreVerifiedHuamantlaCount(events, todayKey) {
   };
   return true;
 }
+
+// El Ayuntamiento distingue al rejoneador y los dos matadores en la sesión de tarde.
+export function preserveVerifiedHuamantlaFormat(events, todayKey) {
+  if (!todayKey || todayKey > date) return false;
+  const location = "Huamantla (Tlaxcala) México";
+  const plaza = "Plaza de Toros La Taurina";
+  const source = "https://huamantla.gob.mx/pages/news-details.php?nid=2475";
+  const matching = events.filter(row => huamantlaIds.has(row.id) ||
+    (sameEvent(row) && row.location === location && sameClock(row, "16:00")));
+  if (matching.length !== 1) return false;
+  const [row] = matching;
+  if (!huamantlaIds.has(row.id) || !sameEvent(row) || row.location !== location ||
+      !["Corrida de toros", "Festejo mixto"].includes(row.type) || row.breeding !== "Gonzalo Iturbe" ||
+      row.status !== "confirmed" || !sameClock(row, "16:00") || !sameCartel(row, huamantlaCartel) ||
+      row.cattleCount !== 6 || !row.sources?.includes(alToro) ||
+      (row.plaza && row.plaza !== plaza) || (row.venue && row.venue !== plaza)) return false;
+  const fields = {};
+  if (row.type !== "Festejo mixto") fields.type = source;
+  if (!row.plaza) fields.plaza = source;
+  if (!Object.keys(fields).length) return false;
+  events[events.indexOf(row)] = {
+    ...row, type: "Festejo mixto", plaza, fieldSources: { ...row.fieldSources, ...fields }
+  };
+  return true;
+}

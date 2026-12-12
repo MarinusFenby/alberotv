@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { removeVerifiedCincoVillasDuplicate as remove, restoreVerifiedHuamantlaCount as restore } from "../scrapers/cinco-villas-huamantla-verified.mjs";
+import { removeVerifiedCincoVillasDuplicate as remove, restoreVerifiedHuamantlaCount as restore, preserveVerifiedHuamantlaFormat as preserveFormat } from "../scrapers/cinco-villas-huamantla-verified.mjs";
 const today = "2026-12-10";
 const core = { date: "2026-12-13", sourceLocalDate: "2026-12-13", sourceTimeZone: "America/Mexico_City",
   country: "México", contentType: "festejo", status: "confirmed", time: null, channel: "Sin TV",
@@ -42,4 +42,31 @@ test("Huamantla: restaura seis para ambos IDs, sin alterar hora, cartel ni el en
   }
   assert.equal(restore([huamantla, { ...huamantla, id: "altoromexico-9cef8444fa3e60" }], today), false);
   assert.equal(restore([huamantla], "2026-12-14"), false);
+});
+
+test("Huamantla: conserva los seis y corrige solo modalidad y plaza por cualquiera de los dos IDs", () => {
+  for (const id of ["mundotoro-4151a4207d5a78", "altoromexico-9cef8444fa3e60"]) {
+    const row = { ...huamantla, id };
+    const events = [row, other, keep];
+    assert.equal(restore(events, today), true);
+    const before = structuredClone(events[0]);
+    assert.equal(preserveFormat(events, today), true);
+    const source = "https://huamantla.gob.mx/pages/news-details.php?nid=2475";
+    assert.deepEqual(events, [{ ...before, type: "Festejo mixto", plaza: "Plaza de Toros La Taurina",
+      fieldSources: { ...before.fieldSources, type: source, plaza: source } }, other, keep]);
+    assert.equal(preserveFormat(events, today), false);
+  }
+});
+
+test("Huamantla: no toca otros carteles, duplicados, cancelaciones o recintos contradictorios", () => {
+  const row = { ...huamantla, cattleCount: 6 };
+  for (const change of [{ sourceLocalTime: "09:00" }, { status: "cancelled" }, { plaza: "Otra plaza" },
+    { venue: "Otra plaza" }, { cattleCount: 4 }, { id: "otra" }]) {
+    const event = { ...row, ...change };
+    const events = [event, other];
+    assert.equal(preserveFormat(events, today), false);
+    assert.deepEqual(events, [event, other]);
+  }
+  assert.equal(preserveFormat([row, { ...row, id: "altoromexico-9cef8444fa3e60" }], today), false);
+  assert.equal(preserveFormat([row], "2026-12-14"), false);
 });

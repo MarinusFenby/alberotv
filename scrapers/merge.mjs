@@ -2,7 +2,7 @@ import { projectFrenchSpringDates2027 } from "./francia-primavera-fechas-2027.mj
 import { projectVerifiedTimucuy } from "./timucuy-20270103.mjs";
 import { projectVerifiedWeekendTV } from "./tv-taurina-20261213.mjs";
 import { projectVerifiedSpring2027 } from "./primavera-carteles-2027.mjs";
-import { removeVerifiedCincoVillasDuplicate, restoreVerifiedHuamantlaCount } from "./cinco-villas-huamantla-verified.mjs";
+import { removeVerifiedCincoVillasDuplicate, restoreVerifiedHuamantlaCount, preserveVerifiedHuamantlaFormat } from "./cinco-villas-huamantla-verified.mjs";
 import { removeVerifiedMeridaGuadalupanaDuplicate } from "./merida-guadalupana-verified.mjs";
 import { projectVerifiedSanJuanNavidad } from "./san-juan-navidad-verified.mjs";
 import { projectVerifiedAtltzayancaCount } from "./atltzayanca-verified-count.mjs";
@@ -3834,6 +3834,7 @@ async function main() {
 
   if (removeVerifiedCincoVillasDuplicate(merged, todayKey)) mergeStats.verifiedCincoVillasDuplicateRemoved = 1;
   if (restoreVerifiedHuamantlaCount(merged, todayKey)) mergeStats.verifiedHuamantlaCountRestored = 1;
+  preserveVerifiedHuamantlaFormat(merged, todayKey);
   mergeStats.verifiedAlmendralejoDuplicateRemoved = removeVerifiedAlmendralejoDuplicate(merged);
   if (removeVerifiedMeridaGuadalupanaDuplicate(merged, todayKey)) mergeStats.verifiedMeridaGuadalupanaDuplicateRemoved = 1;
   // Mantén el aviso verificado si Cartelería aún remite a la fecha anterior.
