@@ -1057,6 +1057,36 @@ export function preserveVerifiedMixedMx2027(events, todayKey) {
   return corrected;
 }
 
+// Cosío: un rejoneador y dos matadores, según la presentación del cartel.
+export function preserveVerifiedCosioFormat(events, todayKey) {
+  const date = "2026-12-26";
+  if (date < todayKey) return 0;
+  const matching = events.filter(row => row?.id === "altoromexico-a3c7046264712d");
+  if (matching.length !== 1) return 0;
+  const [row] = matching;
+  const type = normalizeText(row.type || "");
+  const venue = "Lienzo Charro Municipal";
+  const cartelKey = values => values.map(normalizeText).sort().join("|");
+  if ((row.sourceLocalDate || row.date) !== date || row.contentType !== "festejo" ||
+      row.status !== "confirmed" || normalizeText(row.location || "") !== "cosio aguascalientes mexico" ||
+      !["corrida de toros", "festejo mixto", "corrida mixta"].includes(type) ||
+      !Array.isArray(row.participants) ||
+      cartelKey(row.participants) !== cartelKey(["Cuauhtémoc Ayala", "Antonio Ferrera", "Arturo Saldívar"]) ||
+      (row.plaza && !normalizeText(row.plaza).startsWith("lienzo charro"))) return 0;
+  const fields = {};
+  if (type === "corrida de toros") {
+    row.type = "Festejo mixto";
+    fields.type = "https://suertematadortoros.com/blog/2026/12/10/anuncian-corrida-de-feria-para-cosio-a-darse-el-proximo-26-de-diciembre/";
+  }
+  if (!row.plaza) {
+    row.plaza = venue;
+    fields.plaza = "https://www.xn--tupeatv-7za.com/2026/12/listo-el-cartel-taurino-de-la-feria-de.html";
+  }
+  if (!Object.keys(fields).length) return 0;
+  row.fieldSources = {...row.fieldSources, ...fields};
+  return 1;
+}
+
 // Carteles fechados de Tepeapulco y Francia. Sin inferir las horas de Hagetmau.
 export function projectVerifiedWinterSummer2027(events, todayKey) {
   const mx = "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/";
@@ -3728,6 +3758,7 @@ async function main() {
   mergeStats.added += projectVerifiedJalostotitlanCarnaval2027(merged, todayKey);
   mergeStats.added += projectVerifiedWinterSummer2027(merged, todayKey);
   preserveVerifiedMixedMx2027(merged, todayKey);
+  preserveVerifiedCosioFormat(merged, todayKey);
   mergeStats.added += projectVerifiedMacusaniThirdCard(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedWeekendTV(merged, todayKey);
