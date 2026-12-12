@@ -1109,6 +1109,39 @@ export function preserveVerifiedCosioFormat(events, todayKey) {
   return 1;
 }
 
+// Sustitución anunciada el 11 de diciembre para la cuarta novillada.
+export function preserveVerifiedTepicSubstitution(events, todayKey) {
+  const date = "2026-12-13";
+  if (!todayKey || todayKey > date) return false;
+  const rows = events.filter(row => row.id === "altoromexico-654f5c3d0be022" ||
+    (row.contentType === "festejo" && row.location === "Tepic (Nayarit) México" &&
+      row.sourceLocalDate === date && row.sourceLocalTime === "16:30"));
+  if (rows.length !== 1) return false;
+  const [row] = rows;
+  const venue = "Plaza de Toros Don Antonio";
+  const source = "https://www.altoromexico.com/index.php?acc=noticiad&id=53288";
+  if (row.id !== "altoromexico-654f5c3d0be022" || row.date !== date || row.sourceLocalDate !== date ||
+      row.sourceLocalTime !== "16:30" || row.sourceTimeZone !== "America/Mazatlan" ||
+      row.contentType !== "festejo" || row.type !== "Novillada" || row.status !== "confirmed" ||
+      row.location !== "Tepic (Nayarit) México" || row.cattleCount !== 4 ||
+      !["Santa Lucía", "Santa Lucía Zaragoza Hermanos"].includes(row.breeding) ||
+      !row.sources?.includes("Al Toro México") || (row.plaza && row.plaza !== venue) ||
+      (row.venue && row.venue !== venue) || !Array.isArray(row.participants) ||
+      row.participants.length !== 4 || row.participants[0] !== "Alejandro Fernández" ||
+      !["Joaquín Cárdenas", "Paco de la Peña"].includes(row.participants[1]) ||
+      row.participants[2] !== "Isaías López" || row.participants[3] !== "Ulises Sánchez") return false;
+  const fields = {};
+  let participants = row.participants;
+  if (participants[1] === "Joaquín Cárdenas") {
+    participants = participants.with(1, "Paco de la Peña");
+    fields.participants = source;
+  }
+  if (!row.plaza) fields.plaza = source;
+  if (!Object.keys(fields).length) return false;
+  events[events.indexOf(row)] = { ...row, participants, plaza: venue, fieldSources: { ...row.fieldSources, ...fields } };
+  return true;
+}
+
 // Modalidad y recinto precisados en la presentación del cartel guadalupano.
 export function preserveVerifiedCanadaDeMaderoFormat(events, todayKey) {
   const date = "2026-12-12";
@@ -3835,6 +3868,7 @@ async function main() {
   if (removeVerifiedCincoVillasDuplicate(merged, todayKey)) mergeStats.verifiedCincoVillasDuplicateRemoved = 1;
   if (restoreVerifiedHuamantlaCount(merged, todayKey)) mergeStats.verifiedHuamantlaCountRestored = 1;
   preserveVerifiedHuamantlaFormat(merged, todayKey);
+  preserveVerifiedTepicSubstitution(merged, todayKey);
   mergeStats.verifiedAlmendralejoDuplicateRemoved = removeVerifiedAlmendralejoDuplicate(merged);
   if (removeVerifiedMeridaGuadalupanaDuplicate(merged, todayKey)) mergeStats.verifiedMeridaGuadalupanaDuplicateRemoved = 1;
   // Mantén el aviso verificado si Cartelería aún remite a la fecha anterior.
