@@ -1297,6 +1297,39 @@ export function projectVerifiedMacusaniOpeningCards(events, todayKey) {
   return count;
 }
 
+// Cartel de la plaza publicado por Perú Taurino, sin modalidad con/sin picadores acreditada.
+export function projectVerifiedAntaIzcuchaca(events, todayKey) {
+  const date = "2026-12-13";
+  const id = "anta-izcuchaca-2026-12-13-festejo";
+  const source = "Perú Taurino";
+  const sourceUrl = "https://perutaurino.blogspot.com/2026/12/tarde-taurina-en-anta.html?m=0";
+  const secondary = "https://www.fronteradigital.com.ve/entrada/77854";
+  if (date < todayKey || events.some(row => {
+    if (row.id === id) return true;
+    if ((row.sourceLocalDate || row.date) !== date || row.contentType === "programa") return false;
+    const place = normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" "));
+    return /\bizcuchaca\b/.test(place) || /\banta\b/.test(place) && /\bcusco\b/.test(place);
+  })) return 0;
+  const event = normalizeGenericEvent({
+    id, date, time: "20:00", location: "Anta Izcuchaca (Cusco) Perú", country: "Perú",
+    plaza: "Plaza de Toros Anta", type: "Festejo taurino",
+    participants: ["Alí Burguera", "Yubert Torres", "Diño Herrera"],
+    breeding: "Las Gemelas de Anta", cattleCount: 6, channel: "Sin TV",
+    televised: false, televisionUnconfirmed: true,
+    sourceLocalDate: date, sourceLocalTime: "14:00", sourceTimeZone: "America/Lima",
+    sourceUrl, fieldSources: {
+      date: sourceUrl, localTime: sourceUrl, plaza: sourceUrl,
+      breeding: sourceUrl, cattleCount: sourceUrl, participants: sourceUrl
+    }
+  }, source);
+  events.push({
+    ...event, status: "confirmed", confidence: 95,
+    sources: [...event.sources, "Diario Frontera"],
+    sourceDetails: [...event.sourceDetails, createSourceDetail("Diario Frontera", secondary, null)]
+  });
+  return 1;
+}
+
 // La tercera tarde de Macusani tiene cartel propio. No completar otras fechas con estos datos.
 export function projectVerifiedMacusaniThirdCard(events, todayKey) {
   const id = "macusani-2026-12-12-corrida";
@@ -3858,6 +3891,7 @@ async function main() {
   mergeStats.added += projectVerifiedChotaRejones(merged, todayKey);
   mergeStats.added += projectVerifiedSanPabloTecalco(merged, todayKey);
   mergeStats.added += projectVerifiedMacusaniOpeningCards(merged, todayKey);
+  mergeStats.added += projectVerifiedAntaIzcuchaca(merged, todayKey);
   mergeStats.added += projectVerifiedJalostotitlanCarnaval2027(merged, todayKey);
   mergeStats.added += projectVerifiedWinterSummer2027(merged, todayKey);
   preserveVerifiedMixedMx2027(merged, todayKey);
