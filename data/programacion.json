@@ -1,15 +1,15 @@
 {
   "generatedAt": "2026-12-13T00:52:58.317Z",
   "degraded": true,
-  "eventCount": 869,
-  "bullfightingEventCount": 749,
+  "eventCount": 870,
+  "bullfightingEventCount": 750,
   "programCount": 120,
   "mergeStats": {
     "historicalCandidates": 1539,
     "historicalPreserved": 778,
     "historicalDuplicatesMerged": 761,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 103,
+    "added": 104,
     "merged": 35,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -33106,6 +33106,64 @@
         "type": "CMM"
       },
       "confidence": 100,
+      "status": "confirmed"
+    },
+    {
+      "id": "anta-izcuchaca-2026-12-13-festejo",
+      "date": "2026-12-13",
+      "time": "20:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Anta Izcuchaca (Cusco) Perú",
+      "type": "Festejo taurino",
+      "contentType": "festejo",
+      "breeding": "Las Gemelas de Anta",
+      "participants": [
+        "Alí Burguera",
+        "Yubert Torres",
+        "Diño Herrera"
+      ],
+      "name": "Anta Izcuchaca (Cusco) Perú",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://perutaurino.blogspot.com/2026/12/tarde-taurina-en-anta.html?m=0",
+      "sourceUrl": "https://perutaurino.blogspot.com/2026/12/tarde-taurina-en-anta.html?m=0",
+      "sourceLocalDate": "2026-12-13",
+      "sourceLocalTime": "14:00",
+      "sourceTimeZone": "America/Lima",
+      "cattleCount": 6,
+      "plaza": "Plaza de Toros Anta",
+      "sources": [
+        "Perú Taurino",
+        "Diario Frontera"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Perú Taurino",
+          "confidence": 80,
+          "sourceUrl": "https://perutaurino.blogspot.com/2026/12/tarde-taurina-en-anta.html?m=0",
+          "fetchedAt": null
+        },
+        {
+          "name": "Diario Frontera",
+          "confidence": 80,
+          "sourceUrl": "https://www.fronteradigital.com.ve/entrada/77854",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://perutaurino.blogspot.com/2026/12/tarde-taurina-en-anta.html?m=0",
+        "localTime": "https://perutaurino.blogspot.com/2026/12/tarde-taurina-en-anta.html?m=0",
+        "plaza": "https://perutaurino.blogspot.com/2026/12/tarde-taurina-en-anta.html?m=0",
+        "breeding": "https://perutaurino.blogspot.com/2026/12/tarde-taurina-en-anta.html?m=0",
+        "cattleCount": "https://perutaurino.blogspot.com/2026/12/tarde-taurina-en-anta.html?m=0",
+        "participants": "https://perutaurino.blogspot.com/2026/12/tarde-taurina-en-anta.html?m=0",
+        "type": "Perú Taurino"
+      },
+      "country": "Perú",
+      "confidence": 95,
       "status": "confirmed"
     },
     {
