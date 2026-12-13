@@ -1312,14 +1312,14 @@ export function projectVerifiedAntaIzcuchaca(events, todayKey) {
   })) return 0;
   const event = normalizeGenericEvent({
     id, date, time: "20:00", location: "Anta Izcuchaca (Cusco) Perú", country: "Perú",
-    plaza: "Plaza de Toros Anta", type: "Festejo taurino",
+    plaza: "Plaza de Toros Anta", type: "Festejo mixto",
     participants: ["Alí Burguera", "Yubert Torres", "Diño Herrera"],
     breeding: "Las Gemelas de Anta", cattleCount: 6, channel: "Sin TV",
     televised: false, televisionUnconfirmed: true,
     sourceLocalDate: date, sourceLocalTime: "14:00", sourceTimeZone: "America/Lima",
     sourceUrl, fieldSources: {
       date: sourceUrl, localTime: sourceUrl, plaza: sourceUrl,
-      breeding: sourceUrl, cattleCount: sourceUrl, participants: sourceUrl
+      breeding: sourceUrl, cattleCount: sourceUrl, participants: sourceUrl, type: secondary
     }
   }, source);
   events.push({
