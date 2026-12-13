@@ -1109,6 +1109,43 @@ export function preserveVerifiedCosioFormat(events, todayKey) {
   return 1;
 }
 
+// Encierro anunciado por Forja Taurina: no es orden de lidia ni cuadrillas.
+export function preserveVerifiedApanDec20Details(events, todayKey) {
+  const date = "2026-12-20";
+  if (!todayKey || todayKey > date) return false;
+  const ids = ["mundotoro-d83d9eed2fc807", "altoromexico-499b4e20424f77"];
+  const place = "lazaro cardenas hidalgo mexico";
+  const rows = events.filter(row => ids.includes(row.id) ||
+    (row.contentType === "festejo" && (row.sourceLocalDate || row.date) === date &&
+      normalizeText(row.location) === place));
+  if (rows.length !== 1) return false;
+  const [row] = rows;
+  const venue = "Plaza Portátil Las Maravillas";
+  const source = "https://torosyfaenas.com.mx/2026/12/10/empresa-forja-taurina-amplia-calendario/";
+  if (!ids.includes(row.id) || row.date !== date || row.sourceLocalDate !== date ||
+      row.sourceLocalTime !== "15:00" || row.sourceTimeZone !== "America/Mexico_City" ||
+      row.contentType !== "festejo" || row.type !== "Corrida de toros" || row.status !== "confirmed" ||
+      normalizeText(row.location) !== place || normalizeText(row.breeding) !== "heriberto rodriguez" ||
+      (row.cattleCount != null && row.cattleCount !== 4) ||
+      [row.plaza, row.venue].some(value => value && !["plaza portatil las maravillas", "plaza de toros portatil las maravillas"].includes(normalizeText(value))) ||
+      !Array.isArray(row.participants) || row.participants.length !== 4 ||
+      !["manolo juarez", "manolo juarez el poeta"].includes(normalizeText(row.participants[0])) ||
+      row.participants.slice(1).map(normalizeText).join("|") !== "mario palacios|manolo castaneda|jesus sosa") return false;
+  const fields = {};
+  const patch = {};
+  if (row.cattleCount == null) {
+    patch.cattleCount = 4;
+    fields.cattleCount = source;
+  }
+  if (!row.plaza && !row.venue) {
+    patch.plaza = venue;
+    fields.plaza = source;
+  }
+  if (!Object.keys(fields).length) return false;
+  events[events.indexOf(row)] = { ...row, ...patch, fieldSources: {...row.fieldSources, ...fields} };
+  return true;
+}
+
 // Sustitución anunciada el 11 de diciembre para la cuarta novillada.
 export function preserveVerifiedTepicSubstitution(events, todayKey) {
   const date = "2026-12-13";
@@ -3915,6 +3952,7 @@ async function main() {
   if (restoreVerifiedHuamantlaCount(merged, todayKey)) mergeStats.verifiedHuamantlaCountRestored = 1;
   preserveVerifiedHuamantlaFormat(merged, todayKey);
   preserveVerifiedTepicSubstitution(merged, todayKey);
+  preserveVerifiedApanDec20Details(merged, todayKey);
   mergeStats.verifiedAlmendralejoDuplicateRemoved = removeVerifiedAlmendralejoDuplicate(merged);
   if (removeVerifiedMeridaGuadalupanaDuplicate(merged, todayKey)) mergeStats.verifiedMeridaGuadalupanaDuplicateRemoved = 1;
   // Mantén el aviso verificado si Cartelería aún remite a la fecha anterior.
