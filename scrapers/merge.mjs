@@ -727,6 +727,25 @@ export function projectVerifiedCanalSurAndaluciaNight(events, todayKey) {
   return added;
 }
 
+// Pase fechado de la parrilla de TV Azteca: no recurrente ni corrida en directo.
+export function projectVerifiedMexicoBravoDec16(events, todayKey) {
+  const date = "2026-12-16", title = "México Bravo";
+  const id = "adn-mexico-bravo-2026-12-16-0030";
+  const guide = "https://www.tvazteca.com/#:~:text=M%C3%A9xico%20Bravo";
+  const channel = "adn Noticias";
+  if (!todayKey || date < todayKey || events.some(row => row.id === id ||
+    ((row.sourceLocalDate || row.date) === date &&
+      normalizeText(row.title || row.name) === "mexico bravo"))) return 0;
+  const schedule = { sourceLocalDate: date, sourceLocalTime: "00:30",
+    sourceTimeZone: "America/Mexico_City", sourceLocalEndDate: date, sourceLocalEndTime: "01:00" };
+  events.push({ ...normalizeProgramEvent({
+    id, title, date, time: "07:30", channel, source: "TV Azteca", sourceUrl: guide,
+    eventUrl: "https://www.adn40.mx/tv-en-vivo/", fieldSources: { localTime: guide },
+    televised: true, televisionUnconfirmed: false, ...schedule
+  }), ...schedule, status: "confirmed", confidence: 96 });
+  return 1;
+}
+
 // Franja fechada de Andalucía Televisión, distinta de Canal Sur Andalucía.
 export function projectVerifiedAndaluciaTvDec14(events, todayKey) {
   const date = "2026-12-14", time = "13:00", end = "13:55";
@@ -3939,6 +3958,7 @@ async function main() {
   mergeStats.added += projectVerifiedWeekendTV(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurAndaluciaNight(merged, todayKey);
   mergeStats.added += projectVerifiedAndaluciaTvDec14(merged, todayKey);
+  mergeStats.added += projectVerifiedMexicoBravoDec16(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurMorante(merged, todayKey);
   mergeStats.added += projectVerifiedApuntAchoReplay(merged, todayKey);
   mergeStats.added += projectVerifiedTendidoCeroLa2(merged, todayKey);
