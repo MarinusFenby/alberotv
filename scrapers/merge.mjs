@@ -532,6 +532,53 @@ const VERIFIED_GRANA_Y_ORO_SALAMANCA = [
   }))
 ];
 
+// Horas y cierres de la guía fechada de CMM; no se proyecta una recurrencia.
+const VERIFIED_CMM_DEC19_20 = [
+  ["2026-12-19", "07:30", "08:00", "NUESTRO CAMPO BRAVO (2008)", 30],
+  ["2026-12-19", "08:00", "08:30", "NUESTRO CAMPO BRAVO (2008)", 30],
+  ["2026-12-19", "11:45", "12:15", "TOREROS, HISTORIA Y ARTE", 30],
+  ["2026-12-19", "12:15", "12:45", "TOREROS, HISTORIA Y ARTE", 30],
+  ["2026-12-19", "12:45", "13:30", "TIEMPO DE TOROS (2026)", 45],
+  ["2026-12-19", "17:45", "20:00", "TOROS: LO MEJOR DE LA TEMPORADA", 135],
+  ["2026-12-20", "07:30", "08:00", "NUESTRO CAMPO BRAVO (2008)", 30],
+  ["2026-12-20", "08:00", "08:30", "NUESTRO CAMPO BRAVO (2008)", 30],
+  ["2026-12-20", "17:15", "20:00", "TOROS: LO MEJOR DE LA TEMPORADA", 165],
+];
+
+export function projectVerifiedCmmDec19And20(events, todayKey) {
+  if (!todayKey) return 0;
+  let added = 0;
+  for (const [date, time, end, title, durationMinutes] of VERIFIED_CMM_DEC19_20) {
+    if (date < todayKey) continue;
+    const id = `cmm-${date}-${time.replace(":", "")}-parrilla`;
+    const matches = events.filter(row => row.channel === "CMM" &&
+      (row.sourceLocalDate || row.date) === date &&
+      (row.sourceLocalTime || row.time) === time);
+    const timing = {
+      sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: "Europe/Madrid",
+      sourceLocalEndDate: date, sourceLocalEndTime: end, durationMinutes
+    };
+    const eventUrl = "https://www.cmmplay.es/live/469/Television";
+    if (matches.length) {
+      const [row] = matches;
+      if (matches.length !== 1 || row.contentType !== "programa" ||
+          normalizeText(row.title || row.name) !== normalizeText(title) ||
+          (row.status && !["confirmed", "probable"].includes(row.status)) ||
+          Object.keys(timing).some(key => row[key] != null && row[key] !== timing[key])) continue;
+      events[events.indexOf(row)] = { ...row, ...timing, eventUrl };
+      continue;
+    }
+    if (events.some(row => row.id === id)) continue;
+    events.push({
+      ...normalizeProgramEvent({ id, date, time, title, source: "CMM", channel: "CMM",
+        televised: true, sourceUrl: "https://www.cmmedia.es/programacion/tv" }),
+      ...timing, eventUrl, status: "confirmed"
+    });
+    added += 1;
+  }
+  return added;
+}
+
 export function projectVerifiedGranaYOro(events, todayKey) {
   return projectGranaYOroSlots(events, todayKey, VERIFIED_GRANA_Y_ORO);
 }
@@ -3968,6 +4015,7 @@ async function main() {
   }
   mergeStats.added += projectVerifiedGranaYOro(merged, todayKey);
   mergeStats.added += projectVerifiedGranaYOroSalamanca(merged, todayKey);
+  mergeStats.added += projectVerifiedCmmDec19And20(merged, todayKey);
   mergeStats.added += projectVerifiedLurinCartels(merged, todayKey);
   mergeStats.added += projectVerifiedDolarCartel(merged, todayKey);
   mergeStats.added += projectVerifiedMalaguetaTribute(merged, todayKey);
