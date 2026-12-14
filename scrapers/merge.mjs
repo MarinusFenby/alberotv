@@ -518,22 +518,52 @@ const VERIFIED_GRANA_Y_ORO = [
   }
 ];
 
+const VERIFIED_GRANA_Y_ORO_SALAMANCA = [
+  // La 8 Salamanca: bloques fechados de la guía oficial, no una recurrencia.
+  ...[["2026-12-19", "15:25", "16:30"], ["2026-12-20", "00:05", "01:10"], ["2026-12-20", "21:25", "22:30"]].map(([date, time, end]) => ({
+    id: `cyltv-la8-salamanca-grana-y-oro-${date}-${time.replace(":", "")}`,
+    title: "Grana y Oro", date, time, source: "CyLTV",
+    type: "Programa taurino", contentType: "programa", location: "Televisión",
+    channel: "La 8 Salamanca", sourceLocalDate: date, sourceLocalTime: time,
+    sourceTimeZone: "Europe/Madrid", sourceLocalEndDate: date, sourceLocalEndTime: end,
+    status: "confirmed", televised: true, breeding: "", participants: [],
+    sourceUrl: "https://www.cyltv.es/GuiaTV/La8/Salamanca",
+    eventUrl: "https://www.cyltvplay.es/player/4b93450f-34f7-4301-9dc1-d43b076f117/la8sa/la-8-salamanca"
+  }))
+];
+
 export function projectVerifiedGranaYOro(events, todayKey) {
+  return projectGranaYOroSlots(events, todayKey, VERIFIED_GRANA_Y_ORO);
+}
+
+export function projectVerifiedGranaYOroSalamanca(events, todayKey) {
+  return projectGranaYOroSlots(events, todayKey, VERIFIED_GRANA_Y_ORO_SALAMANCA);
+}
+
+function projectGranaYOroSlots(events, todayKey, slots) {
+  if (!todayKey) return 0;
   const channelKey = value => {
     const key = normalizeText(value || "");
     if (/^(?:la ?7(?: cyl)?|cyltv ?7)$/.test(key)) return "la7";
     if (/^(?:la ?8(?: cyl)?|cyltv ?8)$/.test(key)) return "la8";
+    if (/^(?:la ?8 salamanca|cyltv ?8 salamanca)$/.test(key)) return "la8salamanca";
     if (/^(?:la ?7(?: de la)? rioja|7 ?rioja)$/.test(key)) return "la7rioja";
     return key;
   };
   let added = 0;
-  for (const official of VERIFIED_GRANA_Y_ORO) {
+  for (const official of slots) {
     if (official.date < todayKey) continue;
     const broadcaster = channelKey(official.channel);
     const sameDayOnChannel = row => row.contentType === "programa" &&
       normalizeText(row.title || row.name) === "grana y oro" &&
       row.date === official.date && channelKey(row.channel) === broadcaster;
     const samePass = row => sameDayOnChannel(row) && row.time === official.time;
+    // Una ficha genérica de La 8 al mismo minuto podría ser la misma emisión.
+    // No renombrar ni crear un duplicado si la provincia no viene confirmada.
+    if (broadcaster === "la8salamanca" && events.some(row => row.contentType === "programa" &&
+      normalizeText(row.title || row.name) === "grana y oro" &&
+      (row.sourceLocalDate || row.date) === official.date &&
+      (row.sourceLocalTime || row.time) === official.time && channelKey(row.channel) === "la8")) continue;
     const matches = events.filter(row => row.id === official.id ||
       (broadcaster === "la7rioja" ? sameDayOnChannel(row) : samePass(row)));
     if (matches.length > 1 || (matches.length === 1 && !samePass(matches[0]))) continue;
@@ -3937,6 +3967,7 @@ async function main() {
     console.warn("Algún cartel verificado de enero requiere revisión; se conserva el dato de la fuente.");
   }
   mergeStats.added += projectVerifiedGranaYOro(merged, todayKey);
+  mergeStats.added += projectVerifiedGranaYOroSalamanca(merged, todayKey);
   mergeStats.added += projectVerifiedLurinCartels(merged, todayKey);
   mergeStats.added += projectVerifiedDolarCartel(merged, todayKey);
   mergeStats.added += projectVerifiedMalaguetaTribute(merged, todayKey);
