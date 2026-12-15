@@ -57,3 +57,29 @@ test('13 de Mundotoro y 20 de Al Toro en la misma actualización: conserva una s
   for(const rows of [[old],[old,{...next,cattleCount:5}],[{...old,sourceLocalTime:'16:30'},next],[{...old,sources:['Mundotoro','Toros en el Mundo']},next],[old,next,{...next,id:'ambigua'}]])
     assert.equal(projectGuadalajara(rows).status,'needs_review');
 });
+
+test('conserva cada ID publicado y normaliza ganadería única y seis en la fecha nueva',()=>{
+  const mundo='https://www.mundotoro.com/carteles-taurinos';
+  const alToro='https://www.altoromexico.com/index.php?acc=carteleria';
+  const fixedDate={...stale,date:'2026-12-20',sourceLocalDate:'2026-12-20',
+    sources:['Mundotoro','Al Toro México'],sourceUrl:alToro,eventUrl:alToro,
+    sourceDetails:[{name:'Mundotoro',sourceUrl:mundo},{name:'Al Toro México',sourceUrl:alToro}]};
+  for(const id of ['mundotoro-5df1726716cb63','mundotoro-6597de8b136eb3']){
+    const row={...fixedDate,id};
+    const other={...row,id:'otra',location:'Otra plaza'};
+    const {status,events}=projectGuadalajara([row,other]);
+    assert.equal(status,'applied');
+    assert.equal(events[1],other);
+    const x=events[0];
+    for(const k of ['id','date','sourceLocalTime','sourceTimeZone','channel','participants']) assert.deepEqual(x[k],row[k]);
+    assert.equal(x.breeding,'Tequisquiapan de Fernando de la Mora');
+    assert.equal(x.cattleCount,6);
+    assert.equal(projectGuadalajara(events).status,'unchanged');
+    for(const conflict of [{status:'cancelled'},{cattleCount:7},{sourceLocalTime:'17:00'},{sourceDetails:[]}]){
+      const unsafe={...row,...conflict};
+      const result=projectGuadalajara([unsafe]);
+      assert.equal(result.status,'needs_review');
+      assert.equal(result.events[0],unsafe);
+    }
+  }
+});
