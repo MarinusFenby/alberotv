@@ -231,6 +231,18 @@ export function applyVerifiedLeonLightsCartel(events) {
 // Parrilla fechada de CyLTV: la columna (La 7 o La 8) manda, no la ruta de la página.
 // Solo fechas confirmadas; no se infieren repeticiones semanales.
 const VERIFIED_GRANA_Y_ORO = [
+  // La 7 CyL: pases fechados de la parrilla oficial, no recurrentes.
+  ...[["2026-12-18", "10:55", "11:55"], ["2026-12-19", "12:45", "13:44"]].map(([date, time, end]) => ({
+    id: `cyltv-la7-grana-y-oro-${date}-${time.replace(":", "")}`,
+    title: "Grana y Oro", date, time, source: "CyLTV",
+    type: "Programa taurino", contentType: "programa", location: "Televisión",
+    channel: "La 7 CyL", sourceLocalDate: date, sourceLocalTime: time,
+    sourceTimeZone: "Europe/Madrid", sourceLocalEndDate: date, sourceLocalEndTime: end,
+    status: "confirmed", televised: true, breeding: "", participants: [],
+    sourceUrl: "https://www.cyltv.es/GuiaTV",
+    eventUrl: "https://www.cyltvplay.es/player/d3badef6-d229-4a27-9609-03df3d17ca3/la7/la7"
+  })),
+
   {
     "id": "cyltv-la7-grana-y-oro-2026-12-04-1055",
     "title": "Grana y Oro",
