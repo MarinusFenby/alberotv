@@ -1,3 +1,4 @@
+import { setVerifiedExtremaduraDec20, shouldSkipExtremaduraDec20Raw } from "./extremadura-20261220.mjs";
 import { projectFrenchSpringDates2027 } from "./francia-primavera-fechas-2027.mjs";
 import { projectVerifiedTimucuy } from "./timucuy-20270103.mjs";
 import { projectVerifiedWeekendTV } from "./tv-taurina-20261213.mjs";
@@ -3797,6 +3798,7 @@ async function main() {
   }
 
   for (const event of canalExtremadura.data.events || []) {
+    if (shouldSkipExtremaduraDec20Raw(event, merged, todayKey)) continue;
     const normalized =
       event.contentType === "programa" ||
       normalizeType(event.type) === "Programa taurino"
@@ -4015,6 +4017,7 @@ async function main() {
   }
   mergeStats.added += projectVerifiedGranaYOro(merged, todayKey);
   mergeStats.added += projectVerifiedGranaYOroSalamanca(merged, todayKey);
+  setVerifiedExtremaduraDec20(merged, todayKey);
   mergeStats.added += projectVerifiedCmmDec19And20(merged, todayKey);
   mergeStats.added += projectVerifiedLurinCartels(merged, todayKey);
   mergeStats.added += projectVerifiedDolarCartel(merged, todayKey);
