@@ -1476,6 +1476,37 @@ export function projectVerifiedAntaIzcuchaca(events, todayKey) {
   return 1;
 }
 
+// Cartel de Pocohuanca: seis en conjunto; no consta reparto por ganadería.
+export function projectVerifiedPocohuanca(events, todayKey) {
+  const date = "2026-12-19";
+  const id = "pocohuanca-2026-12-19-corrida";
+  const source = "La Voz del Toro";
+  const sourceUrl = "https://lavozdeltoro.es/noticias/doble-presencia-espanola-en-la-corrida-de-pocohuanca";
+  const corroboration = "https://vincelombardi6.wordpress.com/2026/12/10/pepe-moral-y-lama-de-gongora-cruzaran-el-charco-para-hacer-el-paseillo-en-la-localidad-peruana-de-pocohuanca/";
+  if (date < todayKey || events.some(row => {
+    if (row.id === id) return true;
+    if ((row.sourceLocalDate || row.date) !== date || row.contentType === "programa") return false;
+    const place = normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" "));
+    return /\bpocohuanca\b/.test(place);
+  })) return 0;
+  const event = normalizeGenericEvent({
+    id, date, time: "20:00", location: "Pocohuanca (Apurímac) Perú", country: "Perú",
+    type: "Corrida de toros", breeding: "Checayani y Campo Sucre",
+    participants: ["Pepe Moral", "Paco Lama de Góngora", "Julio Alguiar"],
+    channel: "Sin TV", televised: false, televisionUnconfirmed: true,
+    sourceLocalDate: date, sourceLocalTime: "14:00", sourceTimeZone: "America/Lima",
+    sourceUrl, fieldSources: {
+      date: corroboration, localTime: corroboration, participants: corroboration,
+      breeding: corroboration, cattleCount: sourceUrl, type: sourceUrl
+    }
+  }, source);
+  events.push({ ...event, cattleCount: 6, status: "confirmed", confidence: 95,
+    sources: [...event.sources, "Verdad y Toro"],
+    sourceDetails: [...event.sourceDetails, createSourceDetail("Verdad y Toro", corroboration, null)]
+  });
+  return 1;
+}
+
 // La tercera tarde de Macusani tiene cartel propio. No completar otras fechas con estos datos.
 export function projectVerifiedMacusaniThirdCard(events, todayKey) {
   const id = "macusani-2026-12-12-corrida";
@@ -4042,6 +4073,7 @@ async function main() {
   mergeStats.added += projectVerifiedSanPabloTecalco(merged, todayKey);
   mergeStats.added += projectVerifiedMacusaniOpeningCards(merged, todayKey);
   mergeStats.added += projectVerifiedAntaIzcuchaca(merged, todayKey);
+  mergeStats.added += projectVerifiedPocohuanca(merged, todayKey);
   mergeStats.added += projectVerifiedJalostotitlanCarnaval2027(merged, todayKey);
   mergeStats.added += projectVerifiedWinterSummer2027(merged, todayKey);
   preserveVerifiedMixedMx2027(merged, todayKey);
