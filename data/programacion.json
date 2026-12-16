@@ -1,15 +1,15 @@
 {
   "generatedAt": "2026-12-14T23:08:31.827Z",
   "degraded": true,
-  "eventCount": 886,
-  "bullfightingEventCount": 750,
+  "eventCount": 887,
+  "bullfightingEventCount": 751,
   "programCount": 136,
   "mergeStats": {
     "historicalCandidates": 1578,
     "historicalPreserved": 799,
     "historicalDuplicatesMerged": 779,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 96,
+    "added": 97,
     "merged": 49,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -34095,6 +34095,62 @@
       "sourceLocalEndDate": "2026-12-19",
       "sourceLocalEndTime": "20:00",
       "durationMinutes": 135
+    },
+    {
+      "id": "pocohuanca-2026-12-19-corrida",
+      "date": "2026-12-19",
+      "time": "20:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Pocohuanca (Apurímac) Perú",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Checayani y Campo Sucre",
+      "participants": [
+        "Pepe Moral",
+        "Paco Lama de Góngora",
+        "Julio Alguiar"
+      ],
+      "name": "Pocohuanca (Apurímac) Perú",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://lavozdeltoro.es/noticias/doble-presencia-espanola-en-la-corrida-de-pocohuanca",
+      "sourceUrl": "https://lavozdeltoro.es/noticias/doble-presencia-espanola-en-la-corrida-de-pocohuanca",
+      "sourceLocalDate": "2026-12-19",
+      "sourceLocalTime": "14:00",
+      "sourceTimeZone": "America/Lima",
+      "sources": [
+        "La Voz del Toro",
+        "Verdad y Toro"
+      ],
+      "sourceDetails": [
+        {
+          "name": "La Voz del Toro",
+          "confidence": 80,
+          "sourceUrl": "https://lavozdeltoro.es/noticias/doble-presencia-espanola-en-la-corrida-de-pocohuanca",
+          "fetchedAt": null
+        },
+        {
+          "name": "Verdad y Toro",
+          "confidence": 80,
+          "sourceUrl": "https://vincelombardi6.wordpress.com/2026/12/10/pepe-moral-y-lama-de-gongora-cruzaran-el-charco-para-hacer-el-paseillo-en-la-localidad-peruana-de-pocohuanca/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://vincelombardi6.wordpress.com/2026/12/10/pepe-moral-y-lama-de-gongora-cruzaran-el-charco-para-hacer-el-paseillo-en-la-localidad-peruana-de-pocohuanca/",
+        "localTime": "https://vincelombardi6.wordpress.com/2026/12/10/pepe-moral-y-lama-de-gongora-cruzaran-el-charco-para-hacer-el-paseillo-en-la-localidad-peruana-de-pocohuanca/",
+        "participants": "https://vincelombardi6.wordpress.com/2026/12/10/pepe-moral-y-lama-de-gongora-cruzaran-el-charco-para-hacer-el-paseillo-en-la-localidad-peruana-de-pocohuanca/",
+        "breeding": "https://vincelombardi6.wordpress.com/2026/12/10/pepe-moral-y-lama-de-gongora-cruzaran-el-charco-para-hacer-el-paseillo-en-la-localidad-peruana-de-pocohuanca/",
+        "cattleCount": "https://lavozdeltoro.es/noticias/doble-presencia-espanola-en-la-corrida-de-pocohuanca",
+        "type": "https://lavozdeltoro.es/noticias/doble-presencia-espanola-en-la-corrida-de-pocohuanca"
+      },
+      "country": "Perú",
+      "confidence": 95,
+      "status": "confirmed",
+      "cattleCount": 6
     },
     {
       "id": "cyltv-la8-salamanca-grana-y-oro-2026-12-20-0005",
