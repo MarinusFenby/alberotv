@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-14T23:08:31.831Z",
-  "throughDate": "2026-12-15",
+  "generatedAt": "2026-12-16T18:39:33.676Z",
+  "throughDate": "2026-12-16",
   "eventCount": 799,
   "events": [
     {
@@ -32658,8 +32658,8 @@
         "localTime": "CyLTV",
         "type": "CyLTV"
       },
-      "confidence": 94,
-      "status": "confirmed",
+      "confidence": 82,
+      "status": "probable",
       "sourceLocalEndDate": "2026-12-13",
       "sourceLocalEndTime": "01:10"
     },
@@ -32699,7 +32699,7 @@
         "localTime": "RTVE",
         "type": "RTVE"
       },
-      "confidence": 94,
+      "confidence": 100,
       "status": "confirmed",
       "sourceLocalEndDate": "2026-12-13",
       "sourceLocalEndTime": "02:35"
@@ -32775,7 +32775,7 @@
         "localTime": "RTVE",
         "type": "RTVE"
       },
-      "confidence": 94,
+      "confidence": 100,
       "status": "confirmed",
       "sourceLocalEndDate": "2026-12-13",
       "sourceLocalEndTime": "08:30"
@@ -32867,10 +32867,10 @@
       "location": "Televisión",
       "contentType": "programa",
       "type": "Programa taurino",
-      "status": "confirmed",
+      "status": "probable",
       "televised": true,
       "televisionUnconfirmed": false,
-      "confidence": 90,
+      "confidence": 82,
       "breeding": "",
       "participants": [],
       "sourceLocalDate": "2026-12-13",
@@ -32895,7 +32895,8 @@
         "localTime": "Movistar Plus+",
         "type": "Movistar Plus+"
       },
-      "image": null
+      "image": null,
+      "deferred": false
     },
     {
       "id": "toros-para-todos-2026-12-13-1300",
@@ -32935,11 +32936,6 @@
       },
       "confidence": 100,
       "status": "confirmed",
-      "channels": [
-        "Canal Sur",
-        "Canal Sur Andalucía",
-        "Canal Sur 2 Accesible"
-      ],
       "scheduleSourceUrls": [
         "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
         "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
@@ -33038,8 +33034,8 @@
         "type": "https://www.fronteradigital.com.ve/entrada/77854"
       },
       "country": "Perú",
-      "confidence": 95,
-      "status": "confirmed"
+      "confidence": 86,
+      "status": "probable"
     },
     {
       "id": "cyltv-la8-grana-y-oro-2026-12-13-2125",
@@ -33077,8 +33073,8 @@
         "localTime": "CyLTV",
         "type": "CyLTV"
       },
-      "confidence": 94,
-      "status": "confirmed",
+      "confidence": 82,
+      "status": "probable",
       "sourceLocalEndDate": "2026-12-13",
       "sourceLocalEndTime": "22:30"
     },
@@ -33118,8 +33114,8 @@
         "localTime": "La 7 Rioja",
         "type": "La 7 Rioja"
       },
-      "confidence": 94,
-      "status": "confirmed",
+      "confidence": 82,
+      "status": "probable",
       "sourceLocalEndDate": "2026-12-13",
       "sourceLocalEndTime": "22:30"
     },
@@ -33142,7 +33138,7 @@
         "Daniel Nava «El Pintas»"
       ],
       "name": "Novillada mixta",
-      "title": "Novillada mixta",
+      "title": null,
       "image": null,
       "eventUrl": "https://www.altoromexico.com/?acc=noticiad&id=53217",
       "sourceUrl": "https://www.altoromexico.com/?acc=noticiad&id=53217",
@@ -33167,7 +33163,7 @@
         "type": "Al Toro México"
       },
       "country": "México",
-      "confidence": 94,
+      "confidence": 95,
       "status": "confirmed",
       "category": "Novillada"
     },
@@ -33505,11 +33501,8 @@
         "localTime": "Andalucía Televisión",
         "type": "Andalucía Televisión"
       },
-      "confidence": 94,
-      "status": "confirmed",
-      "channels": [
-        "Andalucía Televisión"
-      ],
+      "confidence": 82,
+      "status": "probable",
       "scheduleSourceUrls": [
         "https://www.canalsur.es/guia-programacion/andalucia-television-75/"
       ],
@@ -33552,11 +33545,8 @@
         "localTime": "Andalucía Televisión",
         "type": "Andalucía Televisión"
       },
-      "confidence": 94,
-      "status": "confirmed",
-      "channels": [
-        "Andalucía Televisión"
-      ],
+      "confidence": 82,
+      "status": "probable",
       "scheduleSourceUrls": [
         "https://www.canalsur.es/guia-programacion/andalucia-television-75/"
       ],
