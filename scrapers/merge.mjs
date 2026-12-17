@@ -1162,6 +1162,9 @@ export function projectVerifiedChotaRejones(events, todayKey) {
 
 // Carteles mixtos verificados. El lector genérico puede aportar la misma ficha como corrida.
 const VERIFIED_MIXED_MX_2027 = [
+  [["altoromexico-1be6d32444219a"], "2027-01-03",
+    "Tizimín (Yucatán) México", ["Pablo Hermoso de Mendoza","Leo Valadez"],
+    "https://www.peninsulataurina.com/2026/11/conozca-los-carteles-de-la-feria-de.html"],
   [["altoromexico-25220c94a607f9","tepeapulco-2027-01-09-corrida-mixta"], "2027-01-09",
     "Tepeapulco (Hidalgo) México", ["Guillermo Hermoso de Mendoza","Uriel Moreno El Zapata","Luis Gallardo"],
     "https://www.xn--tupeatv-7za.com/2026/12/presentan-cartel-taurino-en-tepeapulco.html"],
