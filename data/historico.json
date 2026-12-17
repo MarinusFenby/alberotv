@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-16T18:39:33.676Z",
-  "throughDate": "2026-12-16",
-  "eventCount": 799,
+  "generatedAt": "2026-12-17T00:44:33.270Z",
+  "throughDate": "2026-12-17",
+  "eventCount": 800,
   "events": [
     {
       "id": "cmm-2026-07-25-1245-1",
@@ -33552,6 +33552,47 @@
       ],
       "sourceLocalEndDate": "2026-12-14",
       "sourceLocalEndTime": "13:55"
+    },
+    {
+      "id": "adn-mexico-bravo-2026-12-16-0030",
+      "date": "2026-12-16",
+      "time": "07:30",
+      "channel": "adn Noticias",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "México Bravo",
+      "title": "México Bravo",
+      "image": null,
+      "eventUrl": "https://www.adn40.mx/tv-en-vivo/",
+      "sourceUrl": "https://www.tvazteca.com/#:~:text=M%C3%A9xico%20Bravo",
+      "sourceLocalDate": "2026-12-16",
+      "sourceLocalTime": "00:30",
+      "sourceTimeZone": "America/Mexico_City",
+      "sources": [
+        "TV Azteca"
+      ],
+      "sourceDetails": [
+        {
+          "name": "TV Azteca",
+          "confidence": 80,
+          "sourceUrl": "https://www.tvazteca.com/#:~:text=M%C3%A9xico%20Bravo",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "localTime": "https://www.tvazteca.com/#:~:text=M%C3%A9xico%20Bravo",
+        "type": "TV Azteca"
+      },
+      "confidence": 96,
+      "status": "confirmed",
+      "sourceLocalEndDate": "2026-12-16",
+      "sourceLocalEndTime": "01:00"
     }
   ]
 }
