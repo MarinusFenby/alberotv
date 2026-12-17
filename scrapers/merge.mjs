@@ -1,3 +1,4 @@
+import { restoreVerifiedChristmasCounts } from "./christmas-mx-verified-counts.mjs";
 import { setVerifiedExtremaduraDec20, shouldSkipExtremaduraDec20Raw } from "./extremadura-20261220.mjs";
 import { projectFrenchSpringDates2027 } from "./francia-primavera-fechas-2027.mjs";
 import { projectVerifiedTimucuy } from "./timucuy-20270103.mjs";
@@ -4145,6 +4146,7 @@ async function main() {
   mergeStats.added += projectVerifiedPocohuanca(merged, todayKey);
   mergeStats.added += projectVerifiedPeninsulaWinterCards(merged, todayKey);
   correctVerifiedSantaMariaTranspontina(merged);
+  restoreVerifiedChristmasCounts(merged, todayKey);
   mergeStats.added += projectVerifiedJalostotitlanCarnaval2027(merged, todayKey);
   mergeStats.added += projectVerifiedWinterSummer2027(merged, todayKey);
   preserveVerifiedMixedMx2027(merged, todayKey);
