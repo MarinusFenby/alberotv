@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {preserveVerifiedMixedMx2027 as fix} from '../scrapers/merge.mjs';
+const date='2027-01-03';
+const jan3={id:'altoromexico-1be6d32444219a',date,sourceLocalDate:date,sourceLocalTime:'16:00',
+ sourceTimeZone:'America/Merida',location:'Tizimín (Yucatán) México',cattleCount:4,breeding:'',
+ type:'Corrida de toros',contentType:'festejo',status:'confirmed',
+ participants:['Pablo Hermoso de Mendoza','Leo Valadez'],fieldSources:{localTime:'Al Toro México'}};
+const jan17={...jan3,id:'altoromexico-16a406962c5f70',date:'2027-01-17',sourceLocalDate:'2027-01-17',
+ breeding:'San Martín de Porres',participants:['Hernán Ondarza','Uriel Moreno El Zapata','Paco Rocha','Antonio García El Chihuahua']};
+const timucuy={...jan3,id:'timucuy-2027-01-03-novillada-mixta',location:'Timucuy (Yucatán) México',cattleCount:3};
+test('Solo Tizimín 3/01 cambia de tipo y conserva los demás datos',()=>{
+ const rows=structuredClone([jan3,jan17,timucuy]);
+ assert.equal(fix(rows,'2026-12-17'),1);
+ assert.deepEqual(rows[0],{...jan3,type:'Festejo mixto',fieldSources:{...jan3.fieldSources,type:'https://www.peninsulataurina.com/2026/11/conozca-los-carteles-de-la-feria-de.html'}});
+ assert.deepEqual(rows.slice(1),[jan17,timucuy]);
+ assert.equal(fix(rows,'2026-12-17'),0);
+});
+test('No cambia un cartel sustituido, cancelado, duplicado ni una fecha pasada',()=>{
+ for(const [entries,today] of [
+  [[{...jan3,participants:['Otro','Leo Valadez']}],'2026-12-17'],
+  [[{...jan3,status:'cancelled'}],'2026-12-17'],
+  [[jan3,jan3],'2026-12-17'],
+  [[jan3],'2027-01-04']
+ ]){
+  const rows=structuredClone(entries);
+  assert.equal(fix(rows,today),0);
+  assert.deepEqual(rows,entries);
+ }
+});
