@@ -1476,6 +1476,50 @@ export function projectVerifiedAntaIzcuchaca(events, todayKey) {
   return 1;
 }
 
+
+// Carteles fechados de Campeche y Yucatán. No completar horarios ni identificar
+// por inferencia la ganadería de los dos ejemplares pendientes del 2 de enero.
+export function projectVerifiedPeninsulaWinterCards(events, todayKey) {
+  const source = "Península Taurina";
+  const cards = [
+    ["seybaplaya", "2026-12-27", "16:30", "Seybaplaya (Campeche) México", null,
+      "Corrida mixta", ["Emiliano Gamero", "Óscar Rodríguez «El Sevillano»"], "San Marcos", 4,
+      "2026/11/seybaplaya-anuncia-una-corrida-mixta.html"],
+    ["peto", "2027-01-01", null, "Peto (Yucatán) México", "Plaza de toros de tablado",
+      "Corrida de rejones", ["Fernández Madera", "Santiago Valladares"], "San Salvador", 2,
+      "2026/12/anuncian-corrida-de-rejones-en-peto.html"],
+    ["peto", "2027-01-02", "17:00", "Peto (Yucatán) México", "Plaza de Toros Rosa Yolanda",
+      "Corrida de rejones", ["Pablo Hermoso de Mendoza", "Rafael Ayala"], "San Martín de Porres", 4,
+      "2026/12/peto-anuncia-un-cartel-de-rejones.html"],
+    ["peto", "2027-01-03", "17:00", "Peto (Yucatán) México", "Plaza de Toros Rosa Yolanda",
+      "Corrida mixta", ["André Lagravere «El Galo»", "Miriam Cabas"], "Quiriceo y Guayabé", 4,
+      "2026/10/anuncian-corrida-mixta-en-peto.html"]
+  ];
+  let added = 0;
+  for (const [place, date, hour, location, plaza, type, participants, breeding, cattleCount, path] of cards) {
+    const id = `${place}-${date}-cartel`;
+    const sourceUrl = `https://www.peninsulataurina.com/${path}`;
+    if (date < todayKey || events.some(row => row.id === id || (
+      row.contentType !== "programa" && (row.sourceLocalDate || row.date) === date &&
+      normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" ")).split(/[^a-z]+/).includes(place)
+    ))) continue;
+    const local = { sourceLocalDate: date, sourceLocalTime: hour, sourceTimeZone: "America/Merida" };
+    const normalized = normalizeGenericEvent({
+      id, date, time: null, location, plaza,
+      country: "México", type, participants, breeding, cattleCount, ...local, sourceUrl,
+      channel: "Sin TV", televised: false, televisionUnconfirmed: true,
+      fieldSources: { date: sourceUrl, participants: sourceUrl, breeding: sourceUrl,
+        cattleCount: sourceUrl, type: sourceUrl, ...(hour ? { localTime: sourceUrl } : {}),
+        ...(plaza ? { plaza: sourceUrl } : {}) }
+    }, source);
+    events.push({ ...normalized, ...local, ...(plaza ? { plaza } : {}),
+      cattleCount, status: "confirmed", confidence: 95 });
+    added++;
+  }
+  return added;
+}
+
+
 // Cartel de Pocohuanca: seis en conjunto; no consta reparto por ganadería.
 export function projectVerifiedPocohuanca(events, todayKey) {
   const date = "2026-12-19";
@@ -4074,6 +4118,7 @@ async function main() {
   mergeStats.added += projectVerifiedMacusaniOpeningCards(merged, todayKey);
   mergeStats.added += projectVerifiedAntaIzcuchaca(merged, todayKey);
   mergeStats.added += projectVerifiedPocohuanca(merged, todayKey);
+  mergeStats.added += projectVerifiedPeninsulaWinterCards(merged, todayKey);
   mergeStats.added += projectVerifiedJalostotitlanCarnaval2027(merged, todayKey);
   mergeStats.added += projectVerifiedWinterSummer2027(merged, todayKey);
   preserveVerifiedMixedMx2027(merged, todayKey);
