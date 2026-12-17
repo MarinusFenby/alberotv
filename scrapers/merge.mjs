@@ -1477,6 +1477,31 @@ export function projectVerifiedAntaIzcuchaca(events, todayKey) {
 }
 
 
+
+// The raw Cartelería location contributes to the existing ID. Correct display, not the input.
+export function correctVerifiedSantaMariaTranspontina(events) {
+  const id = "altoromexico-9f517006b78e96";
+  const matches = events.filter(row => row.id === id);
+  if (matches.length !== 1) return false;
+  const row = matches[0];
+  if ((row.sourceLocalDate || row.date) !== "2027-01-01" ||
+      !/\bsanta maria (?:transportina|transpontina)\b/.test(normalizeText(row.location)) ||
+      normalizeText(row.breeding) !== "de santiago" ||
+      ["axel lopez", "emiliano martinez", "adrian brand", "fernando brand"]
+        .some(name => !(row.participants || []).some(person => normalizeText(person) === name))) return false;
+  const location = "Santa María Transpontina (Jalisco) México";
+  const plaza = "Plaza de Toros José González «Carnicerito»";
+  const name = /\bsanta maria transportina\b/.test(normalizeText(row.name)) ? location : row.name;
+  if (row.location === location && row.plaza === plaza && row.name === name) return false;
+  Object.assign(row, { location, plaza, ...(name ? {name} : {}), fieldSources: {
+    ...row.fieldSources,
+    location: "https://iieg.gob.mx/ns/wp-content/uploads/2024/08/Encarnaci%C3%B3n-de-D%C3%ADaz.pdf#page=8",
+    plaza: "https://altoromexico.com/?acc=noticiad&id=53250"
+  } });
+  return true;
+}
+
+
 // Carteles fechados de Campeche y Yucatán. No completar horarios ni identificar
 // por inferencia la ganadería de los dos ejemplares pendientes del 2 de enero.
 export function projectVerifiedPeninsulaWinterCards(events, todayKey) {
@@ -4119,6 +4144,7 @@ async function main() {
   mergeStats.added += projectVerifiedAntaIzcuchaca(merged, todayKey);
   mergeStats.added += projectVerifiedPocohuanca(merged, todayKey);
   mergeStats.added += projectVerifiedPeninsulaWinterCards(merged, todayKey);
+  correctVerifiedSantaMariaTranspontina(merged);
   mergeStats.added += projectVerifiedJalostotitlanCarnaval2027(merged, todayKey);
   mergeStats.added += projectVerifiedWinterSummer2027(merged, todayKey);
   preserveVerifiedMixedMx2027(merged, todayKey);
