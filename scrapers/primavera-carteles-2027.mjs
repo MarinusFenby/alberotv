@@ -54,6 +54,19 @@ const key = (v = "") => String(v ?? "").normalize("NFD").replace(/\p{M}/gu, "")
 const samePlace = (row, group) => [row.location, row.venue, row.venueName, row.name]
   .map(key).some(x => [key(group.city), key(group.venue)].some(needle => ` ${x} `.includes(` ${needle} `)));
 
+// Two editorial aliases for verified cartels only. In particular, "Fraile" is
+// not an identity outside this contest. Reuse its existing canonical hierro.
+const verifiedBreedingLabels = {
+  "villaseca-de-la-sagra-2027-03-20-corrida-benefica": [
+    "Herederos de Celestino Cuadri", "Hijos de Celestino Cuadri Vides",
+  ],
+  "vic-fezensac-2027-05-16-concurso": ["Fraile", "Juan Luis Fraile"],
+};
+const normalizeVerifiedBreedingLabel = (breeding, id) => {
+  const pair = verifiedBreedingLabels[id];
+  return pair ? breeding.split(", ").map(name => name === pair[0] ? pair[1] : name).join(", ") : breeding;
+};
+
 // A fixture already imported for this same venue, date and session wins. Unknown
 // time is only a collision for the same family; do not merge morning and evening.
 export function projectVerifiedSpring2027(events, todayKey) {
@@ -62,6 +75,19 @@ export function projectVerifiedSpring2027(events, todayKey) {
   for (const [group, date, time, suffix, type, breeding, count, participants] of schedule) {
     if (date < todayKey) continue;
     const id = `${group.key}-${date}-${suffix}`;
+    const issuedBreeding = normalizeVerifiedBreedingLabel(breeding, id);
+    if (issuedBreeding !== breeding) {
+      const exact = events.filter(row => row.id === id);
+      if (exact.length === 1) {
+        const [row] = exact;
+        if (row.status === "confirmed" && row.contentType === "festejo" && row.country === group.country &&
+            row.sourceUrl === group.url && (row.sourceLocalDate || row.date) === date &&
+            (row.sourceLocalTime || row.time) === time && row.type === type &&
+            samePlace(row, group) && row.breeding === breeding) {
+          row.breeding = issuedBreeding;
+        }
+      }
+    }
     const participantSource = (suffix === "concurso" && group.contestParticipantsSource) || group.participantsSource;
     // Enrich only the exact, still-empty official fair card. Never overwrite
     // an existing lineup or modify another session on place/date alone.
@@ -91,7 +117,7 @@ export function projectVerifiedSpring2027(events, todayKey) {
       id, date, time, channel: "Sin TV", deferred: false, televised: false, televisionUnconfirmed: true,
       location: group.location, venue: group.venue, type,
       ...(suffix === "concurso" ? { category: corrida } : {}),
-      contentType: "festejo", breeding, participants: [...participants],
+      contentType: "festejo", breeding: issuedBreeding, participants: [...participants],
       name: title, title, image: null, eventUrl: group.url, sourceUrl: group.url,
       sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: group.zone,
       ...(count == null ? {} : { cattleCount: count }),
