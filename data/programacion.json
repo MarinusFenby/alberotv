@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-18T14:41:43.253Z",
+  "generatedAt": "2026-12-18T19:29:09.359Z",
   "degraded": true,
-  "eventCount": 897,
-  "bullfightingEventCount": 758,
+  "eventCount": 914,
+  "bullfightingEventCount": 775,
   "programCount": 139,
   "mergeStats": {
     "historicalCandidates": 1600,
     "historicalPreserved": 800,
     "historicalDuplicatesMerged": 800,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 106,
+    "added": 123,
     "merged": 40,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -33,7 +33,7 @@
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2026-12-18T14:40:50.919Z",
+      "fetchedAt": "2026-12-18T19:28:27.844Z",
       "status": "ok",
       "error": null
     },
@@ -43,40 +43,40 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2026-12-18T14:41:43.322Z"
+      "lastAttemptAt": "2026-12-18T19:29:09.429Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
       "eventCount": 2,
-      "fetchedAt": "2026-12-18T14:41:40.667Z",
+      "fetchedAt": "2026-12-18T19:29:07.361Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2026-12-18T14:41:03.186Z",
+      "fetchedAt": "2026-12-18T19:28:39.345Z",
       "status": "ok",
       "error": null
     },
     "cmm": {
       "label": "CMM",
       "eventCount": 9,
-      "fetchedAt": "2026-12-18T14:41:03.223Z",
+      "fetchedAt": "2026-12-18T19:28:39.384Z",
       "status": "ok",
       "error": null
     },
     "canalExtremadura": {
       "label": "Canal Extremadura",
       "eventCount": 2,
-      "fetchedAt": "2026-12-18T14:41:09.600Z",
+      "fetchedAt": "2026-12-18T19:28:44.408Z",
       "status": "ok",
       "error": null
     },
     "mundoToro": {
       "label": "Mundotoro",
       "eventCount": 15,
-      "fetchedAt": "2026-12-18T14:41:14.098Z",
+      "fetchedAt": "2026-12-18T19:28:49.021Z",
       "status": "ok",
       "error": null
     },
@@ -118,7 +118,7 @@
     "alToroMexico": {
       "label": "Al Toro México",
       "eventCount": 44,
-      "fetchedAt": "2026-12-18T07:45:47.839Z",
+      "fetchedAt": "2026-12-18T19:28:51.918Z",
       "status": "ok",
       "error": null
     }
@@ -33744,7 +33744,7 @@
           "name": "Canal Sur Andalucía",
           "confidence": 80,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
-          "fetchedAt": "2026-12-18T14:41:40.667Z"
+          "fetchedAt": "2026-12-18T19:29:07.361Z"
         }
       ],
       "fieldSources": {
@@ -34233,6 +34233,65 @@
       "sourceLocalEndTime": "16:30"
     },
     {
+      "id": "parla-2026-12-19-exhibicion-recortes",
+      "date": "2026-12-19",
+      "time": "16:00",
+      "sourceLocalDate": "2026-12-19",
+      "sourceLocalTime": "16:00",
+      "sourceTimeZone": "Europe/Madrid",
+      "location": "Parla (Madrid)",
+      "plaza": "Plaza de Toros de Parla",
+      "country": "España",
+      "type": "Recortes",
+      "contentType": "festejo",
+      "name": "Exhibición de recortadores",
+      "title": "Exhibición de recortadores",
+      "breeding": "Torrenueva",
+      "cattleCount": 1,
+      "participants": [
+        "Said Embeyrik",
+        "David Ramírez «El Peque»",
+        "Daniel Alcalá «Chikitín»",
+        "Sergio Martínez",
+        "Eduardo «Edu» Sánchez"
+      ],
+      "channel": "Sin TV",
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "deferred": false,
+      "image": null,
+      "sourceUrl": "https://arribestaurinas.es/2026/12/17/parla-celebrara-una-exhibicion-de-recortadores-y-una-suelta-de-reses-tras-quedarse-sin-toros-en-sus-ultimas-fiestas-patronales/",
+      "eventUrl": "https://arribestaurinas.es/2026/12/17/parla-celebrara-una-exhibicion-de-recortadores-y-una-suelta-de-reses-tras-quedarse-sin-toros-en-sus-ultimas-fiestas-patronales/",
+      "sources": [
+        "Arribes Taurinas",
+        "Va de Toros"
+      ],
+      "confidence": 94,
+      "status": "confirmed",
+      "sourceDetails": [
+        {
+          "name": "Arribes Taurinas",
+          "confidence": 94,
+          "sourceUrl": "https://arribestaurinas.es/2026/12/17/parla-celebrara-una-exhibicion-de-recortadores-y-una-suelta-de-reses-tras-quedarse-sin-toros-en-sus-ultimas-fiestas-patronales/",
+          "fetchedAt": null
+        },
+        {
+          "name": "Va de Toros",
+          "confidence": 94,
+          "sourceUrl": "https://vadetoros.es/agenda/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://arribestaurinas.es/2026/12/17/parla-celebrara-una-exhibicion-de-recortadores-y-una-suelta-de-reses-tras-quedarse-sin-toros-en-sus-ultimas-fiestas-patronales/",
+        "localTime": "https://arribestaurinas.es/2026/12/17/parla-celebrara-una-exhibicion-de-recortadores-y-una-suelta-de-reses-tras-quedarse-sin-toros-en-sus-ultimas-fiestas-patronales/",
+        "type": "https://arribestaurinas.es/2026/12/17/parla-celebrara-una-exhibicion-de-recortadores-y-una-suelta-de-reses-tras-quedarse-sin-toros-en-sus-ultimas-fiestas-patronales/",
+        "participants": "https://arribestaurinas.es/2026/12/17/parla-celebrara-una-exhibicion-de-recortadores-y-una-suelta-de-reses-tras-quedarse-sin-toros-en-sus-ultimas-fiestas-patronales/",
+        "breeding": "https://arribestaurinas.es/2026/12/17/parla-celebrara-una-exhibicion-de-recortadores-y-una-suelta-de-reses-tras-quedarse-sin-toros-en-sus-ultimas-fiestas-patronales/",
+        "cattleCount": "https://arribestaurinas.es/2026/12/17/parla-celebrara-una-exhibicion-de-recortadores-y-una-suelta-de-reses-tras-quedarse-sin-toros-en-sus-ultimas-fiestas-patronales/"
+      }
+    },
+    {
       "id": "cmm-2026-12-19-1745-6",
       "date": "2026-12-19",
       "time": "17:45",
@@ -34478,7 +34537,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%2014%20al%2020%20de%20diciembre%20de%202026.pdf",
-          "fetchedAt": "2026-12-18T14:41:09.600Z"
+          "fetchedAt": "2026-12-18T19:28:44.408Z"
         }
       ],
       "fieldSources": {
@@ -34524,7 +34583,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
-          "fetchedAt": "2026-12-18T14:41:40.667Z"
+          "fetchedAt": "2026-12-18T19:29:07.361Z"
         }
       ],
       "fieldSources": {
@@ -34659,13 +34718,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -34716,13 +34775,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -34755,8 +34814,7 @@
       "participants": [
         "Emiliano Gamero",
         "Francisco Martínez",
-        "José María Cuéllar",
-        "Forcados Amadores de México"
+        "José María Cuéllar"
       ],
       "name": "Villa Juárez (Aguascalientes) México",
       "title": null,
@@ -34776,7 +34834,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -34813,7 +34871,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%2014%20al%2020%20de%20diciembre%20de%202026.pdf",
-          "fetchedAt": "2026-12-18T14:41:09.600Z"
+          "fetchedAt": "2026-12-18T19:28:44.408Z"
         }
       ],
       "fieldSources": {
@@ -34853,13 +34911,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -34906,13 +34964,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -34941,8 +34999,7 @@
       "participants": [
         "Emiliano Gamero",
         "Leo Valadez",
-        "Miriam Cabas",
-        "Forcados Amadores de México"
+        "Miriam Cabas"
       ],
       "name": "Jalpa (Zacatecas) México",
       "title": null,
@@ -34958,13 +35015,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35010,13 +35067,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35068,13 +35125,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35124,7 +35181,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35165,13 +35222,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35218,13 +35275,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35253,8 +35310,7 @@
       "participants": [
         "Emiliano Gamero",
         "Juan Pablo Sánchez",
-        "Jesús Sosa",
-        "Forcados Amadores de México"
+        "Jesús Sosa"
       ],
       "name": "Fábrica María (Estado de México) México",
       "title": null,
@@ -35270,13 +35326,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35322,13 +35378,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35405,8 +35461,7 @@
       "participants": [
         "Guillermo Hermoso de Mendoza",
         "Alfredo Ríos El Conde",
-        "Antonio García El Chihuahua",
-        "Forcados Amadores de México"
+        "Antonio García El Chihuahua"
       ],
       "name": "Tlaltenango (Zacatecas) México",
       "title": null,
@@ -35422,13 +35477,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35473,13 +35528,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35528,7 +35583,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35576,7 +35631,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35622,7 +35677,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35665,13 +35720,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T14:41:14.098Z"
+          "fetchedAt": "2026-12-18T19:28:49.021Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35720,7 +35775,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35817,7 +35872,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -35868,7 +35923,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36015,7 +36070,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36110,7 +36165,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36159,7 +36214,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36204,7 +36259,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36249,7 +36304,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36298,7 +36353,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36345,7 +36400,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36391,7 +36446,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36437,7 +36492,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36484,7 +36539,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36526,7 +36581,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36573,7 +36628,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36619,7 +36674,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36665,7 +36720,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36711,7 +36766,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36757,7 +36812,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36803,7 +36858,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36849,7 +36904,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36895,7 +36950,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36941,7 +36996,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -36987,7 +37042,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -37033,7 +37088,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-18T07:45:47.839Z"
+          "fetchedAt": "2026-12-18T19:28:51.918Z"
         }
       ],
       "fieldSources": {
@@ -37275,6 +37330,47 @@
       },
       "country": "Francia",
       "confidence": 94,
+      "status": "confirmed"
+    },
+    {
+      "id": "malagueta-2027-03-27-corrida-picassiana",
+      "date": "2027-03-27",
+      "time": null,
+      "location": "Málaga (La Malagueta)",
+      "plaza": "Plaza de Toros de La Malagueta",
+      "country": "España",
+      "name": "Corrida de toros Picassiana",
+      "title": "Corrida de toros Picassiana",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-03-27",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "eventUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sources": [
+        "Plaza de Toros de La Malagueta"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Plaza de Toros de La Malagueta",
+          "confidence": 96,
+          "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://plazatorosmalaga.es/temporada-2027/",
+        "type": "https://plazatorosmalaga.es/temporada-2027/"
+      },
+      "confidence": 96,
       "status": "confirmed"
     },
     {
@@ -38218,6 +38314,642 @@
       "sourceLocalDate": "2027-08-01",
       "sourceLocalTime": null,
       "sourceTimeZone": "Europe/Paris"
+    },
+    {
+      "id": "malagueta-2027-08-07-recortes",
+      "date": "2027-08-07",
+      "time": null,
+      "location": "Málaga (La Malagueta)",
+      "plaza": "Plaza de Toros de La Malagueta",
+      "country": "España",
+      "name": "Concurso Nacional de Recortadores",
+      "title": "Concurso Nacional de Recortadores",
+      "type": "Recortes",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-07",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "eventUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sources": [
+        "Plaza de Toros de La Malagueta"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Plaza de Toros de La Malagueta",
+          "confidence": 96,
+          "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://plazatorosmalaga.es/temporada-2027/",
+        "type": "https://plazatorosmalaga.es/temporada-2027/"
+      },
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "malagueta-2027-08-08-novillada",
+      "date": "2027-08-08",
+      "time": null,
+      "location": "Málaga (La Malagueta)",
+      "plaza": "Plaza de Toros de La Malagueta",
+      "country": "España",
+      "name": "Novillada con picadores",
+      "title": "Novillada con picadores",
+      "type": "Novillada con picadores",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-08",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "eventUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sources": [
+        "Plaza de Toros de La Malagueta"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Plaza de Toros de La Malagueta",
+          "confidence": 96,
+          "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://plazatorosmalaga.es/temporada-2027/",
+        "type": "https://plazatorosmalaga.es/temporada-2027/"
+      },
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "malagueta-2027-08-14-corrida",
+      "date": "2027-08-14",
+      "time": null,
+      "location": "Málaga (La Malagueta)",
+      "plaza": "Plaza de Toros de La Malagueta",
+      "country": "España",
+      "name": "Corrida de toros",
+      "title": "Corrida de toros",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-14",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "eventUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sources": [
+        "Plaza de Toros de La Malagueta"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Plaza de Toros de La Malagueta",
+          "confidence": 96,
+          "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://plazatorosmalaga.es/temporada-2027/",
+        "type": "https://plazatorosmalaga.es/temporada-2027/"
+      },
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "malagueta-2027-08-15-rejones",
+      "date": "2027-08-15",
+      "time": null,
+      "location": "Málaga (La Malagueta)",
+      "plaza": "Plaza de Toros de La Malagueta",
+      "country": "España",
+      "name": "Corrida de rejones",
+      "title": "Corrida de rejones",
+      "type": "Corrida de rejones",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-15",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "eventUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sources": [
+        "Plaza de Toros de La Malagueta"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Plaza de Toros de La Malagueta",
+          "confidence": 96,
+          "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://plazatorosmalaga.es/temporada-2027/",
+        "type": "https://plazatorosmalaga.es/temporada-2027/"
+      },
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "malagueta-2027-08-16-corrida",
+      "date": "2027-08-16",
+      "time": null,
+      "location": "Málaga (La Malagueta)",
+      "plaza": "Plaza de Toros de La Malagueta",
+      "country": "España",
+      "name": "Corrida de toros",
+      "title": "Corrida de toros",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-16",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "eventUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sources": [
+        "Plaza de Toros de La Malagueta"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Plaza de Toros de La Malagueta",
+          "confidence": 96,
+          "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://plazatorosmalaga.es/temporada-2027/",
+        "type": "https://plazatorosmalaga.es/temporada-2027/"
+      },
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "malagueta-2027-08-17-corrida",
+      "date": "2027-08-17",
+      "time": null,
+      "location": "Málaga (La Malagueta)",
+      "plaza": "Plaza de Toros de La Malagueta",
+      "country": "España",
+      "name": "Corrida de toros",
+      "title": "Corrida de toros",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-17",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "eventUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sources": [
+        "Plaza de Toros de La Malagueta"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Plaza de Toros de La Malagueta",
+          "confidence": 96,
+          "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://plazatorosmalaga.es/temporada-2027/",
+        "type": "https://plazatorosmalaga.es/temporada-2027/"
+      },
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "malagueta-2027-08-18-corrida",
+      "date": "2027-08-18",
+      "time": null,
+      "location": "Málaga (La Malagueta)",
+      "plaza": "Plaza de Toros de La Malagueta",
+      "country": "España",
+      "name": "Corrida de toros",
+      "title": "Corrida de toros",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-18",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "eventUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sources": [
+        "Plaza de Toros de La Malagueta"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Plaza de Toros de La Malagueta",
+          "confidence": 96,
+          "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://plazatorosmalaga.es/temporada-2027/",
+        "type": "https://plazatorosmalaga.es/temporada-2027/"
+      },
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "malagueta-2027-08-19-corrida",
+      "date": "2027-08-19",
+      "time": null,
+      "location": "Málaga (La Malagueta)",
+      "plaza": "Plaza de Toros de La Malagueta",
+      "country": "España",
+      "name": "Corrida de toros",
+      "title": "Corrida de toros",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-19",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "eventUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sources": [
+        "Plaza de Toros de La Malagueta"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Plaza de Toros de La Malagueta",
+          "confidence": 96,
+          "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://plazatorosmalaga.es/temporada-2027/",
+        "type": "https://plazatorosmalaga.es/temporada-2027/"
+      },
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "malagueta-2027-08-20-corrida",
+      "date": "2027-08-20",
+      "time": null,
+      "location": "Málaga (La Malagueta)",
+      "plaza": "Plaza de Toros de La Malagueta",
+      "country": "España",
+      "name": "Corrida de toros",
+      "title": "Corrida de toros",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-20",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "eventUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sources": [
+        "Plaza de Toros de La Malagueta"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Plaza de Toros de La Malagueta",
+          "confidence": 96,
+          "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://plazatorosmalaga.es/temporada-2027/",
+        "type": "https://plazatorosmalaga.es/temporada-2027/"
+      },
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "malagueta-2027-08-21-corrida",
+      "date": "2027-08-21",
+      "time": null,
+      "location": "Málaga (La Malagueta)",
+      "plaza": "Plaza de Toros de La Malagueta",
+      "country": "España",
+      "name": "Gran corrida de toros",
+      "title": "Gran corrida de toros",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-21",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "eventUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+      "sources": [
+        "Plaza de Toros de La Malagueta"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Plaza de Toros de La Malagueta",
+          "confidence": 96,
+          "sourceUrl": "https://plazatorosmalaga.es/temporada-2027/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://plazatorosmalaga.es/temporada-2027/",
+        "type": "https://plazatorosmalaga.es/temporada-2027/"
+      },
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "bayonne-2027-08-27-corrida-goyesca",
+      "date": "2027-08-27",
+      "time": null,
+      "location": "Bayonne (Francia)",
+      "plaza": "Arènes de Lachepaillet",
+      "country": "Francia",
+      "name": "Corrida goyesca azul",
+      "title": "Corrida goyesca azul",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-27",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris",
+      "eventUrl": "https://torofiesta.com/49416-bayonne-110/",
+      "sourceUrl": "https://torofiesta.com/49416-bayonne-110/",
+      "sources": [
+        "Calendario de las Arènes de Bayonne (Torofiesta)",
+        "Sud Ouest"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Calendario de las Arènes de Bayonne (Torofiesta)",
+          "confidence": 95,
+          "sourceUrl": "https://torofiesta.com/49416-bayonne-110/",
+          "fetchedAt": null
+        },
+        {
+          "name": "Sud Ouest",
+          "confidence": 93,
+          "sourceUrl": "https://www.sudouest.fr/pyrenees-atlantiques/bayonne/pays-basque-bayonne-conserve-sept-spectacles-mais-modifie-les-dates-de-sa-saison-taurine-31961215.php",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://torofiesta.com/49416-bayonne-110/",
+        "type": "https://www.sudouest.fr/pyrenees-atlantiques/bayonne/pays-basque-bayonne-conserve-sept-spectacles-mais-modifie-les-dates-de-sa-saison-taurine-31961215.php"
+      },
+      "confidence": 95,
+      "status": "confirmed"
+    },
+    {
+      "id": "bayonne-2027-08-28-corrida",
+      "date": "2027-08-28",
+      "time": null,
+      "location": "Bayonne (Francia)",
+      "plaza": "Arènes de Lachepaillet",
+      "country": "Francia",
+      "name": "Corrida de toros",
+      "title": "Corrida de toros",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-28",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris",
+      "eventUrl": "https://torofiesta.com/49416-bayonne-110/",
+      "sourceUrl": "https://torofiesta.com/49416-bayonne-110/",
+      "sources": [
+        "Calendario de las Arènes de Bayonne (Torofiesta)"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Calendario de las Arènes de Bayonne (Torofiesta)",
+          "confidence": 95,
+          "sourceUrl": "https://torofiesta.com/49416-bayonne-110/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://torofiesta.com/49416-bayonne-110/",
+        "type": "https://torofiesta.com/49416-bayonne-110/"
+      },
+      "confidence": 95,
+      "status": "confirmed"
+    },
+    {
+      "id": "bayonne-2027-08-28-novillada",
+      "date": "2027-08-28",
+      "time": null,
+      "location": "Bayonne (Francia)",
+      "plaza": "Arènes de Lachepaillet",
+      "country": "Francia",
+      "name": "Novillada con picadores",
+      "title": "Novillada con picadores",
+      "type": "Novillada con picadores",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-28",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris",
+      "eventUrl": "https://torofiesta.com/49416-bayonne-110/",
+      "sourceUrl": "https://torofiesta.com/49416-bayonne-110/",
+      "sources": [
+        "Calendario de las Arènes de Bayonne (Torofiesta)",
+        "Sud Ouest"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Calendario de las Arènes de Bayonne (Torofiesta)",
+          "confidence": 95,
+          "sourceUrl": "https://torofiesta.com/49416-bayonne-110/",
+          "fetchedAt": null
+        },
+        {
+          "name": "Sud Ouest",
+          "confidence": 93,
+          "sourceUrl": "https://www.sudouest.fr/pyrenees-atlantiques/bayonne/pays-basque-bayonne-conserve-sept-spectacles-mais-modifie-les-dates-de-sa-saison-taurine-31961215.php",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://torofiesta.com/49416-bayonne-110/",
+        "type": "https://www.sudouest.fr/pyrenees-atlantiques/bayonne/pays-basque-bayonne-conserve-sept-spectacles-mais-modifie-les-dates-de-sa-saison-taurine-31961215.php"
+      },
+      "confidence": 95,
+      "status": "confirmed"
+    },
+    {
+      "id": "bayonne-2027-08-29-corrida",
+      "date": "2027-08-29",
+      "time": null,
+      "location": "Bayonne (Francia)",
+      "plaza": "Arènes de Lachepaillet",
+      "country": "Francia",
+      "name": "Corrida de clausura",
+      "title": "Corrida de clausura",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-29",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris",
+      "eventUrl": "https://torofiesta.com/49416-bayonne-110/",
+      "sourceUrl": "https://torofiesta.com/49416-bayonne-110/",
+      "sources": [
+        "Calendario de las Arènes de Bayonne (Torofiesta)"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Calendario de las Arènes de Bayonne (Torofiesta)",
+          "confidence": 95,
+          "sourceUrl": "https://torofiesta.com/49416-bayonne-110/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://torofiesta.com/49416-bayonne-110/",
+        "type": "https://torofiesta.com/49416-bayonne-110/"
+      },
+      "confidence": 95,
+      "status": "confirmed"
+    },
+    {
+      "id": "bayonne-2027-08-29-novillada",
+      "date": "2027-08-29",
+      "time": null,
+      "location": "Bayonne (Francia)",
+      "plaza": "Arènes de Lachepaillet",
+      "country": "Francia",
+      "name": "Novillada sin picadores",
+      "title": "Novillada sin picadores",
+      "type": "Novillada sin picadores",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "sourceLocalDate": "2027-08-29",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris",
+      "eventUrl": "https://torofiesta.com/49416-bayonne-110/",
+      "sourceUrl": "https://torofiesta.com/49416-bayonne-110/",
+      "sources": [
+        "Calendario de las Arènes de Bayonne (Torofiesta)",
+        "Sud Ouest"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Calendario de las Arènes de Bayonne (Torofiesta)",
+          "confidence": 95,
+          "sourceUrl": "https://torofiesta.com/49416-bayonne-110/",
+          "fetchedAt": null
+        },
+        {
+          "name": "Sud Ouest",
+          "confidence": 93,
+          "sourceUrl": "https://www.sudouest.fr/pyrenees-atlantiques/bayonne/pays-basque-bayonne-conserve-sept-spectacles-mais-modifie-les-dates-de-sa-saison-taurine-31961215.php",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://torofiesta.com/49416-bayonne-110/",
+        "type": "https://www.sudouest.fr/pyrenees-atlantiques/bayonne/pays-basque-bayonne-conserve-sept-spectacles-mais-modifie-les-dates-de-sa-saison-taurine-31961215.php"
+      },
+      "confidence": 95,
+      "status": "confirmed"
     }
   ]
 }
