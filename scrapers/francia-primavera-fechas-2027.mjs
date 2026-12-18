@@ -10,7 +10,9 @@ const garlin = {
 const gamarde = {
   slug: "gamarde-les-bains", place: "Gamarde-les-Bains", location: "Gamarde-les-Bains (Landes) Francia",
   venue: "Arènes de Gamarde-les-Bains", source: "Peña Gamardaise",
-  url: "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/"
+  url: "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/",
+  lineup: ["Daniel Crespo", "Aarón Palacio", "Julio Norte"],
+  lineupUrl: "https://feria.tv/news/3902/les-jeunes-valeurs-du-toreo-se-donnent-rendez-vous-a-gamarde/"
 };
 const entries = [
   [aignan, "2027-03-28", "novillada-sin-picadores", "Novillada sin picadores", "Pascua en Aignan", ""],
@@ -37,6 +39,20 @@ export function projectFrenchSpringDates2027(events, todayKey) {
   for (const [site, date, session, type, title, breeding] of entries) {
     if (date < todayKey) continue;
     const id = `${site.slug}-${date}-${session}`;
+    if (site.lineup) {
+      const matches = events.filter(row => row.id === id);
+      const [row] = matches;
+      if (matches.length === 1 && row.status === "confirmed" &&
+          !row.deferred && row.contentType === "festejo" &&
+          (row.sourceLocalDate || row.date) === date &&
+          key(row.country) === "francia" && key(row.location) === key(site.location) &&
+          key(row.type) === key(type) && key(row.breeding) === key(breeding) &&
+          Array.isArray(row.participants) && row.participants.length === 0 &&
+          !Object.hasOwn(row.fieldSources ?? {}, "participants")) {
+        row.participants = [...site.lineup];
+        row.fieldSources = {...row.fieldSources, participants: site.lineupUrl};
+      }
+    }
     const exists = events.some(row => row.id === id || (
       (row.sourceLocalDate || row.date) === date &&
       row.contentType !== "programa" &&
@@ -48,11 +64,12 @@ export function projectFrenchSpringDates2027(events, todayKey) {
     events.push({
       id, date, time: null, channel: "Sin TV", deferred: false, televised: false, televisionUnconfirmed: true,
       location: site.location, ...(site.venue ? { venue: site.venue } : {}),
-      type, contentType: "festejo", breeding, participants: [],
+      type, contentType: "festejo", breeding, participants: [...(site.lineup ?? [])],
       name: `${type} · ${title}`, title, image: null, eventUrl: site.url, sourceUrl: site.url,
       sourceLocalDate: date, sourceLocalTime: null, sourceTimeZone: "Europe/Paris",
       sources: [site.source], sourceDetails: [{name: site.source, confidence: 96, sourceUrl: site.url, fetchedAt: null}],
-      fieldSources: {date: site.url, type: site.url, ...(breeding ? {breeding: site.url} : {})},
+      fieldSources: {date: site.url, type: site.url, ...(breeding ? {breeding: site.url} : {}),
+        ...(site.lineupUrl ? {participants: site.lineupUrl} : {})},
       country: "Francia", confidence: 96, status: "confirmed"
     });
     added++;
