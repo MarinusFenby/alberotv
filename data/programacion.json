@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-18T07:46:04.988Z",
+  "generatedAt": "2026-12-18T14:41:43.253Z",
   "degraded": true,
-  "eventCount": 894,
-  "bullfightingEventCount": 756,
-  "programCount": 138,
+  "eventCount": 897,
+  "bullfightingEventCount": 758,
+  "programCount": 139,
   "mergeStats": {
     "historicalCandidates": 1600,
     "historicalPreserved": 800,
     "historicalDuplicatesMerged": 800,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 103,
+    "added": 106,
     "merged": 40,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -19,7 +19,7 @@
   "sources": {
     "elMuletazo": 2,
     "oneToro": 1,
-    "programasTaurinos": 1,
+    "programasTaurinos": 2,
     "canalSur": 0,
     "cmm": 9,
     "canalExtremadura": 2,
@@ -33,7 +33,7 @@
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2026-12-18T07:45:22.415Z",
+      "fetchedAt": "2026-12-18T14:40:50.919Z",
       "status": "ok",
       "error": null
     },
@@ -43,40 +43,40 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2026-12-18T07:46:05.051Z"
+      "lastAttemptAt": "2026-12-18T14:41:43.322Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
-      "eventCount": 1,
-      "fetchedAt": "2026-12-18T07:46:03.079Z",
+      "eventCount": 2,
+      "fetchedAt": "2026-12-18T14:41:40.667Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2026-12-18T07:45:35.051Z",
+      "fetchedAt": "2026-12-18T14:41:03.186Z",
       "status": "ok",
       "error": null
     },
     "cmm": {
       "label": "CMM",
       "eventCount": 9,
-      "fetchedAt": "2026-12-18T07:45:35.091Z",
+      "fetchedAt": "2026-12-18T14:41:03.223Z",
       "status": "ok",
       "error": null
     },
     "canalExtremadura": {
       "label": "Canal Extremadura",
       "eventCount": 2,
-      "fetchedAt": "2026-12-18T07:45:40.659Z",
+      "fetchedAt": "2026-12-18T14:41:09.600Z",
       "status": "ok",
       "error": null
     },
     "mundoToro": {
       "label": "Mundotoro",
       "eventCount": 15,
-      "fetchedAt": "2026-12-18T07:45:45.583Z",
+      "fetchedAt": "2026-12-18T14:41:14.098Z",
       "status": "ok",
       "error": null
     },
@@ -33744,7 +33744,7 @@
           "name": "Canal Sur Andalucía",
           "confidence": 80,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
-          "fetchedAt": "2026-12-18T07:46:03.079Z"
+          "fetchedAt": "2026-12-18T14:41:40.667Z"
         }
       ],
       "fieldSources": {
@@ -33802,6 +33802,107 @@
       "status": "confirmed",
       "sourceLocalEndDate": "2026-12-18",
       "sourceLocalEndTime": "11:55"
+    },
+    {
+      "id": "poccohuanca-2026-12-18-corrida-mixta",
+      "date": "2026-12-18",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Poccohuanca (Apurímac) Perú",
+      "type": "Festejo mixto",
+      "contentType": "festejo",
+      "breeding": "Iván Rodríguez y Huancani",
+      "participants": [
+        "Francisco Javier Rodríguez",
+        "César Maldonado",
+        "Alberto Maldonado «El Beto»",
+        "Gabriel Marcilla"
+      ],
+      "name": "Poccohuanca (Apurímac) Perú",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://perutaurino.blogspot.com/2026/12/corrida-mixta-la-segunda-de-poccohuanca.html?m=0",
+      "sourceUrl": "https://perutaurino.blogspot.com/2026/12/corrida-mixta-la-segunda-de-poccohuanca.html?m=0",
+      "sources": [
+        "Perú Taurino"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Perú Taurino",
+          "confidence": 80,
+          "sourceUrl": "https://perutaurino.blogspot.com/2026/12/corrida-mixta-la-segunda-de-poccohuanca.html?m=0",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://perutaurino.blogspot.com/2026/12/corrida-mixta-la-segunda-de-poccohuanca.html?m=0",
+        "participants": "https://perutaurino.blogspot.com/2026/12/corrida-mixta-la-segunda-de-poccohuanca.html?m=0",
+        "breeding": "https://perutaurino.blogspot.com/2026/12/corrida-mixta-la-segunda-de-poccohuanca.html?m=0",
+        "type": "https://perutaurino.blogspot.com/2026/12/corrida-mixta-la-segunda-de-poccohuanca.html?m=0"
+      },
+      "country": "Perú",
+      "confidence": 95,
+      "status": "confirmed",
+      "sourceLocalDate": "2026-12-18",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "America/Lima"
+    },
+    {
+      "id": "tlaxcala-2026-12-18-novillada-navidad",
+      "date": "2026-12-18",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Tlaxcala (Tlaxcala) México",
+      "type": "Novillada sin picadores",
+      "contentType": "festejo",
+      "breeding": "La Trasquila",
+      "participants": [
+        "Daniel Nava «El Pintas»",
+        "Paolo Pedroza",
+        "Raúl Ibarra",
+        "David Osorio",
+        "Daniel Sánchez «El Diamante»",
+        "Alan López"
+      ],
+      "name": "Tlaxcala (Tlaxcala) México",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.xn--tupeatv-7za.com/2026/12/david-osorio-sustituye-alejandro.html",
+      "sourceUrl": "https://www.xn--tupeatv-7za.com/2026/12/david-osorio-sustituye-alejandro.html",
+      "sourceLocalDate": "2026-12-18",
+      "sourceLocalTime": "19:00",
+      "sourceTimeZone": "America/Mexico_City",
+      "cattleCount": 6,
+      "plaza": "Plaza de Toros Jorge «El Ranchero» Aguilar",
+      "sources": [
+        "Empresa 2001 / Tu Peña TV"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Empresa 2001 / Tu Peña TV",
+          "confidence": 80,
+          "sourceUrl": "https://www.xn--tupeatv-7za.com/2026/12/david-osorio-sustituye-alejandro.html",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://www.xn--tupeatv-7za.com/2026/12/david-osorio-sustituye-alejandro.html",
+        "localTime": "https://www.altoromexico.com/index.php?acc=noticiad&id=53181",
+        "plaza": "https://www.xn--tupeatv-7za.com/2026/12/david-osorio-sustituye-alejandro.html",
+        "participants": "https://www.xn--tupeatv-7za.com/2026/12/david-osorio-sustituye-alejandro.html",
+        "breeding": "https://www.xn--tupeatv-7za.com/2026/12/david-osorio-sustituye-alejandro.html",
+        "cattleCount": "https://www.xn--tupeatv-7za.com/2026/12/david-osorio-sustituye-alejandro.html",
+        "type": "https://www.xn--tupeatv-7za.com/2026/12/david-osorio-sustituye-alejandro.html"
+      },
+      "country": "México",
+      "confidence": 95,
+      "status": "confirmed"
     },
     {
       "id": "cmm-2026-12-19-0730-1",
@@ -34377,7 +34478,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%2014%20al%2020%20de%20diciembre%20de%202026.pdf",
-          "fetchedAt": "2026-12-18T07:45:40.659Z"
+          "fetchedAt": "2026-12-18T14:41:09.600Z"
         }
       ],
       "fieldSources": {
@@ -34393,6 +34494,57 @@
       "sourceLocalEndDate": "2026-12-20",
       "sourceLocalEndTime": "13:57",
       "durationMinutes": 62
+    },
+    {
+      "id": "toros-para-todos-2026-12-20-1305",
+      "date": "2026-12-20",
+      "time": "13:05",
+      "channel": "Canal Sur",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Toros para Todos",
+      "title": "Toros para Todos",
+      "image": null,
+      "eventUrl": "https://www.canalsur.es/television/directo-television/",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+      "sourceLocalDate": "2026-12-20",
+      "sourceLocalTime": "13:05",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "Canal Sur"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Canal Sur",
+          "confidence": 98,
+          "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+          "fetchedAt": "2026-12-18T14:41:40.667Z"
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Canal Sur",
+        "type": "Canal Sur"
+      },
+      "confidence": 100,
+      "status": "confirmed",
+      "channels": [
+        "Canal Sur",
+        "Canal Sur Andalucía",
+        "Canal Sur 2 Accesible"
+      ],
+      "scheduleSourceUrls": [
+        "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
+        "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
+        "https://www.canalsur.es/guia-programacion/canal-sur-2-accesible-81/"
+      ],
+      "sourceLocalEndDate": "2026-12-20",
+      "sourceLocalEndTime": "14:00"
     },
     {
       "id": "cmm-2026-12-20-1715-9",
@@ -34507,7 +34659,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -34564,7 +34716,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -34661,7 +34813,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%2014%20al%2020%20de%20diciembre%20de%202026.pdf",
-          "fetchedAt": "2026-12-18T07:45:40.659Z"
+          "fetchedAt": "2026-12-18T14:41:09.600Z"
         }
       ],
       "fieldSources": {
@@ -34701,7 +34853,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -34754,7 +34906,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -34806,7 +34958,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -34858,7 +35010,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -34916,7 +35068,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -35013,7 +35165,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -35066,7 +35218,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -35118,7 +35270,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -35170,7 +35322,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -35270,7 +35422,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -35321,7 +35473,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -35513,7 +35665,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-18T07:45:45.583Z"
+          "fetchedAt": "2026-12-18T14:41:14.098Z"
         },
         {
           "name": "Al Toro México",
@@ -37455,7 +37607,11 @@
       "type": "Corrida de toros",
       "contentType": "festejo",
       "breeding": "Victoriano del Río",
-      "participants": [],
+      "participants": [
+        "Daniel Crespo",
+        "Aarón Palacio",
+        "Julio Norte"
+      ],
       "name": "Corrida de toros · Corrida de Gamarde-les-Bains",
       "title": "Corrida de Gamarde-les-Bains",
       "image": null,
@@ -37478,7 +37634,8 @@
       "fieldSources": {
         "date": "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/",
         "type": "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/",
-        "breeding": "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/"
+        "breeding": "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/",
+        "participants": "https://feria.tv/news/3902/les-jeunes-valeurs-du-toreo-se-donnent-rendez-vous-a-gamarde/"
       },
       "country": "Francia",
       "confidence": 96,
