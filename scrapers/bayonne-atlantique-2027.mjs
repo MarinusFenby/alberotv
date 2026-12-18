@@ -1,0 +1,56 @@
+const source = "Calendario de las Arènes de Bayonne (Torofiesta)";
+const sourceUrl = "https://torofiesta.com/49416-bayonne-110/";
+const confirmationUrl = "https://www.sudouest.fr/pyrenees-atlantiques/bayonne/pays-basque-bayonne-conserve-sept-spectacles-mais-modifie-les-dates-de-sa-saison-taurine-31961215.php";
+const days = [
+  ["27", "corrida-goyesca", "Corrida de toros", "Corrida goyesca azul"],
+  ["28", "novillada", "Novillada con picadores", "Novillada con picadores"],
+  ["28", "corrida", "Corrida de toros", "Corrida de toros"],
+  ["29", "novillada", "Novillada sin picadores", "Novillada sin picadores"],
+  ["29", "corrida", "Corrida de toros", "Corrida de clausura"]
+];
+const key = value => String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+function isBayonne(row) {
+  if (row.country && !["fr", "francia", "france"].includes(key(row.country))) return false;
+  return [row.location, row.plaza, row.venue, row.venueName]
+    .some(value => /\b(?:bayonne|baiona|lachepaillet)\b/.test(key(value)));
+}
+
+function family(row) {
+  const type = key(row.type);
+  if (/\bnovillada\b/.test(type)) return "novillada";
+  if (/\bcorrida\b/.test(type) && !/\b(?:rejones|mixta)\b/.test(type)) return "corrida";
+  return "";
+}
+
+// Only the individually dated August slots; no exact times or dated cattle are announced.
+export function projectBayonneAtlantique2027(events, todayKey) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(todayKey ?? "")) return 0;
+  let added = 0;
+  for (const [day, slug, type, title] of days) {
+    const date = `2027-08-${day}`, id = `bayonne-${date}-${slug}`;
+    const slot = family({type});
+    if (date < todayKey || events.some(row => row.id === id || (
+      row.contentType !== "programa" && (row.sourceLocalDate || row.date) === date &&
+      isBayonne(row) && family(row) === slot
+    ))) continue;
+    const corroborated = day === "27" || slot === "novillada";
+    events.push({
+      id, date, time: null, location: "Bayonne (Francia)", plaza: "Arènes de Lachepaillet",
+      country: "Francia", name: title, title, type, contentType: "festejo",
+      image: null, breeding: "", participants: [], deferred: false,
+      televised: false, televisionUnconfirmed: true, channel: "Sin TV",
+      sourceLocalDate: date, sourceLocalTime: null, sourceTimeZone: "Europe/Paris",
+      eventUrl: sourceUrl, sourceUrl, sources: corroborated ? [source, "Sud Ouest"] : [source],
+      sourceDetails: [
+        {name: source, confidence: 95, sourceUrl, fetchedAt: null},
+        ...(corroborated ? [{name: "Sud Ouest", confidence: 93, sourceUrl: confirmationUrl, fetchedAt: null}] : [])
+      ],
+      fieldSources: {date: sourceUrl, type: corroborated ? confirmationUrl : sourceUrl},
+      confidence: 95, status: "confirmed"
+    });
+    added++;
+  }
+  return added;
+}
