@@ -1581,6 +1581,28 @@ export function projectVerifiedTlaxcalaChristmasNovillada(events, todayKey) {
   return 1;
 }
 
+// Segunda cita de la feria: no hereda hora, recuento ni cartel del 19.
+export function projectVerifiedPoccohuancaSecondCard(events, todayKey) {
+  const date = "2026-12-18";
+  const id = "poccohuanca-2026-12-18-corrida-mixta";
+  if (date < todayKey || events.some(row => row.id === id || (
+    row.contentType !== "programa" && (row.sourceLocalDate || row.date) === date &&
+    /\bpoc{1,2}ohuanca\b/.test(normalizeText([row.location, row.plaza].filter(Boolean).join(" ")))
+  ))) return 0;
+  const sourceUrl = "https://perutaurino.blogspot.com/2026/12/corrida-mixta-la-segunda-de-poccohuanca.html?m=0";
+  const local = { sourceLocalDate: date, sourceLocalTime: null, sourceTimeZone: "America/Lima" };
+  const normalized = normalizeGenericEvent({
+    id, date, time: null, location: "Poccohuanca (Apurímac) Perú", country: "Perú",
+    type: "Corrida mixta", participants: ["Francisco Javier Rodríguez", "César Maldonado",
+      "Alberto Maldonado «El Beto»", "Gabriel Marcilla"],
+    breeding: "Iván Rodríguez y Huancani", ...local, sourceUrl,
+    channel: "Sin TV", televised: false, televisionUnconfirmed: true,
+    fieldSources: { date: sourceUrl, participants: sourceUrl, breeding: sourceUrl, type: sourceUrl }
+  }, "Perú Taurino");
+  events.push({ ...normalized, ...local, status: "confirmed", confidence: 95 });
+  return 1;
+}
+
 // Cartel de Pocohuanca: seis en conjunto; no consta reparto por ganadería.
 export function projectVerifiedPocohuanca(events, todayKey) {
   const date = "2026-12-19";
@@ -4179,6 +4201,9 @@ async function main() {
   mergeStats.added += projectVerifiedMacusaniOpeningCards(merged, todayKey);
   mergeStats.added += projectVerifiedAntaIzcuchaca(merged, todayKey);
   mergeStats.added += projectVerifiedPocohuanca(merged, todayKey);
+  mergeStats.added += projectVerifiedPoccohuancaSecondCard(
+    merged, getDateKeyInTimeZone(new Date(), "America/Lima")
+  );
   mergeStats.added += projectVerifiedPeninsulaWinterCards(merged, todayKey);
   mergeStats.added += projectVerifiedTlaxcalaChristmasNovillada(
     merged, getDateKeyInTimeZone(new Date(), "America/Mexico_City")
