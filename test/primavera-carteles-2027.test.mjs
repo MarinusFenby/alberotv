@@ -43,3 +43,28 @@ test("Vic del 16: concurso y corrida conservan tipos distintos y categoría de p
   assert.equal(evening.breeding, "Pallarés");
   assert.equal(evening.cattleCount, 6);
 });
+
+test("binds two existing irons to the exact source cartels and preserves the other names", () => {
+  const rows = [];
+  add(rows, "2026-12-18");
+  const v = rows.find(row => row.id === "villaseca-de-la-sagra-2027-03-20-corrida-benefica");
+  const f = rows.find(row => row.id === "vic-fezensac-2027-05-16-concurso");
+  assert.equal(v.breeding, "Adolfo Martín, Baltasar Ibán, Cebada Gago, Hijos de Celestino Cuadri Vides, Fuente Ymbro, Peñajara");
+  assert.equal(f.breeding, "Saltillo, Juan Luis Fraile, Barcial, Samuel Flores, Araúz de Robles, Valdellán");
+  const before = structuredClone(rows);
+  v.breeding = v.breeding.replace("Hijos de Celestino Cuadri Vides", "Herederos de Celestino Cuadri");
+  f.breeding = f.breeding.replace("Juan Luis Fraile", "Fraile");
+  const other = {...f, id: "ad-hoc", breeding: "Fraile", sourceLocalTime: "18:00"};
+  const conflict = {...f, breeding: "Fraile, otro hierro"};
+  const drift = {...v, sourceUrl: "https://example.com/nuevo-cartel"};
+  add([...rows, other], "2026-12-18");
+  assert.deepEqual(rows,before);
+  assert.equal(other.breeding,"Fraile");
+  for (const untouched of [conflict,drift]) {
+    const original = {...untouched};
+    add([untouched], "2026-12-18");
+    assert.deepEqual(untouched,original);
+  }
+  add(rows, "2026-12-18");
+  assert.deepEqual(rows,before);
+});
