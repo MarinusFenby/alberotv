@@ -1,6 +1,7 @@
 import { restoreVerifiedChristmasCounts } from "./christmas-mx-verified-counts.mjs";
 import { setVerifiedExtremaduraDec20, shouldSkipExtremaduraDec20Raw } from "./extremadura-20261220.mjs";
 import { projectFrenchSpringDates2027 } from "./francia-primavera-fechas-2027.mjs";
+import { omitKnownCollectiveFromMexicoAgenda } from "./mexico-agenda-participant-roles.mjs";
 import { projectBayonneAtlantique2027 } from "./bayonne-atlantique-2027.mjs";
 import { projectMalaguetaDates2027 } from "./malagueta-fechas-2027.mjs";
 import { projectParlaRecortes } from "./parla-recortes-20261219.mjs";
@@ -4385,6 +4386,9 @@ async function main() {
       recursive: true
     }
   );
+
+  // Ajuste de presentación de Agenda, no reescritura de los datos de archivo.
+  omitKnownCollectiveFromMexicoAgenda(merged);
 
   await Promise.all([
     fs.writeFile(
