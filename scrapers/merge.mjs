@@ -1551,6 +1551,36 @@ export function projectVerifiedPeninsulaWinterCards(events, todayKey) {
 }
 
 
+// Cartel actualizado de Empresa 2001; la hora procede de la presentación ITDT.
+export function projectVerifiedTlaxcalaChristmasNovillada(events, todayKey) {
+  const date = "2026-12-18";
+  const id = "tlaxcala-2026-12-18-novillada-navidad";
+  if (date < todayKey || events.some(row => {
+    if (row.id === id) return true;
+    if (row.contentType === "programa" || (row.sourceLocalDate || row.date) !== date) return false;
+    const place = normalizeText([row.location, row.plaza].filter(Boolean).join(" "));
+    const type = normalizeText([row.type, row.name, row.title].filter(Boolean).join(" "));
+    return /ranchero.*aguilar/.test(place) ||
+      (/^tlaxcala(?:\s|$)/.test(place) && /novillada/.test(type));
+  })) return 0;
+  const sourceUrl = "https://www.xn--tupeatv-7za.com/2026/12/david-osorio-sustituye-alejandro.html";
+  const presentation = "https://www.altoromexico.com/index.php?acc=noticiad&id=53181";
+  const plaza = "Plaza de Toros Jorge «El Ranchero» Aguilar";
+  const local = { sourceLocalDate: date, sourceLocalTime: "19:00", sourceTimeZone: "America/Mexico_City" };
+  const normalized = normalizeGenericEvent({
+    id, date, time: null, location: "Tlaxcala (Tlaxcala) México", plaza, country: "México",
+    type: "Novillada sin picadores",
+    participants: ["Daniel Nava «El Pintas»", "Paolo Pedroza", "Raúl Ibarra",
+      "David Osorio", "Daniel Sánchez «El Diamante»", "Alan López"],
+    breeding: "La Trasquila", cattleCount: 6, ...local, sourceUrl,
+    channel: "Sin TV", televised: false, televisionUnconfirmed: true,
+    fieldSources: { date: sourceUrl, localTime: presentation, plaza: sourceUrl,
+      participants: sourceUrl, breeding: sourceUrl, cattleCount: sourceUrl, type: sourceUrl }
+  }, "Empresa 2001 / Tu Peña TV");
+  events.push({ ...normalized, ...local, plaza, cattleCount: 6, status: "confirmed", confidence: 95 });
+  return 1;
+}
+
 // Cartel de Pocohuanca: seis en conjunto; no consta reparto por ganadería.
 export function projectVerifiedPocohuanca(events, todayKey) {
   const date = "2026-12-19";
@@ -4150,6 +4180,9 @@ async function main() {
   mergeStats.added += projectVerifiedAntaIzcuchaca(merged, todayKey);
   mergeStats.added += projectVerifiedPocohuanca(merged, todayKey);
   mergeStats.added += projectVerifiedPeninsulaWinterCards(merged, todayKey);
+  mergeStats.added += projectVerifiedTlaxcalaChristmasNovillada(
+    merged, getDateKeyInTimeZone(new Date(), "America/Mexico_City")
+  );
   correctVerifiedSantaMariaTranspontina(merged);
   restoreVerifiedChristmasCounts(merged, todayKey);
   mergeStats.added += projectVerifiedJalostotitlanCarnaval2027(merged, todayKey);
