@@ -927,11 +927,13 @@ export function projectVerifiedApuntAchoReplay(events, todayKey) {
 // Pases fechados de La 2, no una regla semanal. La previsión de RTVE leída el
 // 11 dic. identifica el sábado 12 en el cuerpo: Página Dos 12:55,
 // Tendido Cero 13:25, Jara y Sedal 14:15 (hora peninsular).
+// La guía oficial del 18 dic. confirma el pase del 19 con el mismo tramo.
 export function projectVerifiedTendidoCeroLa2(events, todayKey) {
   let added = 0;
-  for (const { date, time, endTime } of [
+  for (const { date, time, endTime, sourceUrl = "https://www.rtve.es/play/guia-tve/la2/ma%C3%B1ana" } of [
     { date: "2026-12-05", time: "13:25", endTime: "14:15" },
-    { date: "2026-12-12", time: "13:25", endTime: "14:15" }
+    { date: "2026-12-12", time: "13:25", endTime: "14:15" },
+    { date: "2026-12-19", time: "13:25", endTime: "14:15", sourceUrl: "https://www.rtve.es/play/guia-tve/" }
   ]) {
     const id = `rtve-la2-tendido-cero-${date}-${time.replace(":", "")}`;
     if (date < todayKey || events.some(row => row.id === id || (
@@ -947,7 +949,7 @@ export function projectVerifiedTendidoCeroLa2(events, todayKey) {
       ...normalizeProgramEvent({
         id, title: "Tendido Cero", date, time, source: "RTVE", channel: "La 2",
         status: "confirmed", televised: true, ...schedule,
-        sourceUrl: "https://www.rtve.es/play/guia-tve/la2/ma%C3%B1ana",
+        sourceUrl,
         eventUrl: "https://www.rtve.es/play/videos/tendido-cero/"
       }),
       channel: "La 2", ...schedule, status: "confirmed", confidence: 94
