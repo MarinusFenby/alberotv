@@ -39,3 +39,28 @@ test("does not project expired dates or unaudited dates in July", () => {
   assert.equal(project([], "2027-08-30"), 0);
   assert.equal(project([]), 0);
 });
+
+import { projectBayonneJuly2027 as july } from "../scrapers/bayonne-atlantique-2027.mjs";
+
+test("July creates only the two confirmed corridas with unconfirmed details blank", () => {
+  const rows = [];
+  assert.equal(july(rows, "2026-12-19"), 2);
+  assert.deepEqual(rows.map(r => r.id), ["bayonne-2027-07-17-corrida", "bayonne-2027-07-18-corrida"]);
+  assert.ok(rows.every(r => r.sourceLocalDate === r.date && r.sourceTimeZone === "Europe/Paris" &&
+    r.time === null && r.sourceLocalTime === null && !r.breeding && !r.cattleCount &&
+    r.participants.length === 0 && !r.televised && r.televisionUnconfirmed && r.status === "confirmed"));
+  assert.equal(july(rows, "2026-12-19"), 0);
+  assert.equal(july([], "2027-07-19"), 0);
+});
+
+test("July respects a more specific existing corrida in Bayonne, not TV or another city", () => {
+  const rows = [
+    {id:"specified", sourceLocalDate:"2027-07-17", location:"Baiona", country:"France", type:"Corrida de rejones", time:"18:30"},
+    {id:"tv", date:"2027-07-18", location:"Bayonne", type:"Corrida de toros", contentType:"programa"},
+    {id:"other", date:"2027-07-18", location:"Dax", country:"France", type:"Corrida de toros"}
+  ];
+  const protectedRows = structuredClone(rows);
+  assert.equal(july(rows, "2026-12-19"), 1);
+  assert.deepEqual(rows.slice(0, 3), protectedRows);
+  assert.equal(rows.at(-1).id, "bayonne-2027-07-18-corrida");
+});
