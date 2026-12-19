@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-19T07:40:58.365Z",
+  "generatedAt": "2026-12-19T13:52:22.345Z",
   "degraded": true,
-  "eventCount": 916,
+  "eventCount": 917,
   "bullfightingEventCount": 775,
-  "programCount": 141,
+  "programCount": 142,
   "mergeStats": {
     "historicalCandidates": 1608,
     "historicalPreserved": 804,
     "historicalDuplicatesMerged": 804,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 121,
+    "added": 122,
     "merged": 40,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -33,7 +33,7 @@
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2026-12-19T07:40:03.994Z",
+      "fetchedAt": "2026-12-19T13:51:30.726Z",
       "status": "ok",
       "error": null
     },
@@ -43,33 +43,33 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2026-12-19T07:40:58.433Z"
+      "lastAttemptAt": "2026-12-19T13:52:22.410Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
       "eventCount": 3,
-      "fetchedAt": "2026-12-19T07:40:55.917Z",
+      "fetchedAt": "2026-12-19T13:52:20.167Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2026-12-19T07:40:17.368Z",
+      "fetchedAt": "2026-12-19T13:51:41.640Z",
       "status": "ok",
       "error": null
     },
     "cmm": {
       "label": "CMM",
       "eventCount": 9,
-      "fetchedAt": "2026-12-19T07:40:17.407Z",
+      "fetchedAt": "2026-12-19T13:51:41.677Z",
       "status": "ok",
       "error": null
     },
     "canalExtremadura": {
       "label": "Canal Extremadura",
       "eventCount": 2,
-      "fetchedAt": "2026-12-19T07:40:23.742Z",
+      "fetchedAt": "2026-12-19T13:51:48.707Z",
       "status": "ok",
       "error": null
     },
@@ -34534,7 +34534,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%2014%20al%2020%20de%20diciembre%20de%202026.pdf",
-          "fetchedAt": "2026-12-19T07:40:23.742Z"
+          "fetchedAt": "2026-12-19T13:51:48.707Z"
         }
       ],
       "fieldSources": {
@@ -34580,7 +34580,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
-          "fetchedAt": "2026-12-19T07:40:55.917Z"
+          "fetchedAt": "2026-12-19T13:52:20.167Z"
         }
       ],
       "fieldSources": {
@@ -34683,6 +34683,47 @@
       "status": "confirmed",
       "sourceLocalEndDate": "2026-12-20",
       "sourceLocalEndTime": "22:30"
+    },
+    {
+      "id": "atv-toro-entre-el-estoque-y-la-dehesa-2026-12-20-2255",
+      "title": "Toro, entre el estoque y la dehesa",
+      "name": "Toro, entre el estoque y la dehesa",
+      "date": "2026-12-20",
+      "time": "22:55",
+      "channel": "Andalucía Televisión",
+      "channels": [
+        "Andalucía Televisión"
+      ],
+      "location": "Televisión",
+      "participants": [],
+      "breeding": "",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "status": "confirmed",
+      "confidence": 100,
+      "sourceLocalDate": "2026-12-20",
+      "sourceLocalTime": "22:55",
+      "sourceLocalEndDate": "2026-12-20",
+      "sourceLocalEndTime": "23:45",
+      "sourceTimeZone": "Europe/Madrid",
+      "sourceUrl": null,
+      "eventUrl": null,
+      "sources": [
+        "Andalucía Televisión"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Andalucía Televisión",
+          "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+          "confidence": 100
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Andalucía Televisión",
+        "channel": "Andalucía Televisión"
+      }
     },
     {
       "id": "mundotoro-6597de8b136eb3",
@@ -34805,7 +34846,7 @@
       "televised": false,
       "televisionUnconfirmed": false,
       "location": "Villa Juárez (Aguascalientes) México",
-      "type": "Corrida de toros",
+      "type": "Corrida mixta",
       "contentType": "festejo",
       "breeding": "Cabrera",
       "participants": [
@@ -34868,7 +34909,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%2014%20al%2020%20de%20diciembre%20de%202026.pdf",
-          "fetchedAt": "2026-12-19T07:40:23.742Z"
+          "fetchedAt": "2026-12-19T13:51:48.707Z"
         }
       ],
       "fieldSources": {
@@ -34906,7 +34947,7 @@
           "name": "Andalucía Televisión",
           "confidence": 80,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
-          "fetchedAt": "2026-12-19T07:40:55.917Z"
+          "fetchedAt": "2026-12-19T13:52:20.167Z"
         }
       ],
       "fieldSources": {
@@ -34953,7 +34994,7 @@
           "name": "Andalucía Televisión",
           "confidence": 80,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
-          "fetchedAt": "2026-12-19T07:40:55.917Z"
+          "fetchedAt": "2026-12-19T13:52:20.167Z"
         }
       ],
       "fieldSources": {
@@ -35084,7 +35125,7 @@
       "televised": false,
       "televisionUnconfirmed": false,
       "location": "Jalpa (Zacatecas) México",
-      "type": "Corrida de toros",
+      "type": "Corrida mixta",
       "contentType": "festejo",
       "breeding": "Monte Caldera",
       "participants": [
