@@ -3,7 +3,7 @@ import { setVerifiedExtremaduraDec20, shouldSkipExtremaduraDec20Raw } from "./ex
 import { projectFrenchSpringDates2027 } from "./francia-primavera-fechas-2027.mjs";
 import { applyVerifiedMixedDecember } from "./mixtos-mx-202612.mjs";
 import { omitKnownCollectiveFromMexicoAgenda } from "./mexico-agenda-participant-roles.mjs";
-import { projectBayonneAtlantique2027 } from "./bayonne-atlantique-2027.mjs";
+import { projectBayonneAtlantique2027, projectBayonneJuly2027 } from "./bayonne-atlantique-2027.mjs";
 import { projectMalaguetaDates2027 } from "./malagueta-fechas-2027.mjs";
 import { projectParlaRecortes } from "./parla-recortes-20261219.mjs";
 import { projectVerifiedTimucuy } from "./timucuy-20270103.mjs";
@@ -4256,6 +4256,7 @@ async function main() {
   mergeStats.added += projectFrenchSpringDates2027(merged, todayKey);
   mergeStats.added += projectMalaguetaDates2027(merged, todayKey);
   mergeStats.added += projectBayonneAtlantique2027(merged, todayKey);
+  mergeStats.added += projectBayonneJuly2027(merged, todayKey);
   mergeStats.added += projectParlaRecortes(merged, todayKey);
   mergeStats.added += projectVerifiedTimucuy(merged, todayKey);
   sortEvents(merged);

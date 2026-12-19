@@ -54,3 +54,36 @@ export function projectBayonneAtlantique2027(events, todayKey) {
   }
   return added;
 }
+
+// July dates were confirmed after the civic calendar moved. The individual
+// modalities are not allocated; an existing specific corrida wins on its date.
+export function projectBayonneJuly2027(events, todayKey) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(todayKey ?? "")) return 0;
+  const report = "https://www.vueltaalostoros.fr/bayonne-les-dates-de-la-temporada-2027-ont-ete-devoilees-officiellement/";
+  let added = 0;
+  for (const date of ["2027-07-17", "2027-07-18"]) {
+    const id = `bayonne-${date}-corrida`;
+    if (date < todayKey || events.some(row => row.id === id || (
+      row.contentType !== "programa" && (row.sourceLocalDate || row.date) === date &&
+      isBayonne(row) && /\b(?:corrida|rejoneo|rejones)\b/.test(key(row.type))
+    ))) continue;
+    const title = "Corrida de las fiestas de Bayonne";
+    events.push({
+      id, date, time: null, location: "Bayonne (Francia)", plaza: "Arènes de Lachepaillet",
+      country: "Francia", name: title, title, type: "Corrida de toros", contentType: "festejo",
+      image: null, breeding: "", participants: [], deferred: false,
+      televised: false, televisionUnconfirmed: true, channel: "Sin TV",
+      sourceLocalDate: date, sourceLocalTime: null, sourceTimeZone: "Europe/Paris",
+      eventUrl: sourceUrl, sourceUrl, sources: [source, "Vuelta a los Toros", "Sud Ouest"],
+      sourceDetails: [
+        {name: source, confidence: 95, sourceUrl, fetchedAt: null},
+        {name: "Vuelta a los Toros", confidence: 93, sourceUrl: report, fetchedAt: null},
+        {name: "Sud Ouest", confidence: 93, sourceUrl: confirmationUrl, fetchedAt: null}
+      ],
+      fieldSources: {date: sourceUrl, type: report},
+      confidence: 95, status: "confirmed"
+    });
+    added++;
+  }
+  return added;
+}
