@@ -6,6 +6,7 @@ import { projectBayonneAtlantique2027 } from "./bayonne-atlantique-2027.mjs";
 import { projectMalaguetaDates2027 } from "./malagueta-fechas-2027.mjs";
 import { projectParlaRecortes } from "./parla-recortes-20261219.mjs";
 import { projectVerifiedTimucuy } from "./timucuy-20270103.mjs";
+import { projectVerifiedAtvDocumentary } from "./documental-atv-20261220.mjs";
 import { projectVerifiedWeekendTV } from "./tv-taurina-20261213.mjs";
 import { projectVerifiedSpring2027 } from "./primavera-carteles-2027.mjs";
 import { removeVerifiedCincoVillasDuplicate, restoreVerifiedHuamantlaCount, preserveVerifiedHuamantlaFormat } from "./cinco-villas-huamantla-verified.mjs";
@@ -4222,6 +4223,7 @@ async function main() {
   mergeStats.added += projectVerifiedMacusaniThirdCard(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurNight(merged, todayKey);
   mergeStats.added += projectVerifiedWeekendTV(merged, todayKey);
+  mergeStats.added += projectVerifiedAtvDocumentary(merged, todayKey);
   mergeStats.added += projectVerifiedCanalSurAndaluciaNight(merged, todayKey);
   mergeStats.added += projectVerifiedAndaluciaTvDec14(merged, todayKey);
   mergeStats.added += projectVerifiedMexicoBravoDec16(merged, todayKey);
