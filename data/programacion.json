@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-20T00:28:21.453Z",
+  "generatedAt": "2026-12-20T05:31:47.075Z",
   "degraded": true,
-  "eventCount": 919,
-  "bullfightingEventCount": 777,
+  "eventCount": 924,
+  "bullfightingEventCount": 782,
   "programCount": 142,
   "mergeStats": {
-    "historicalCandidates": 1619,
+    "historicalCandidates": 1630,
     "historicalPreserved": 815,
-    "historicalDuplicatesMerged": 804,
+    "historicalDuplicatesMerged": 815,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 113,
+    "added": 118,
     "merged": 46,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -33,7 +33,7 @@
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2026-12-20T00:27:37.735Z",
+      "fetchedAt": "2026-12-20T05:30:53.897Z",
       "status": "ok",
       "error": null
     },
@@ -43,19 +43,19 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2026-12-20T00:28:21.541Z"
+      "lastAttemptAt": "2026-12-20T05:31:47.145Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
       "eventCount": 3,
-      "fetchedAt": "2026-12-20T00:28:19.134Z",
+      "fetchedAt": "2026-12-20T05:31:44.863Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2026-12-20T00:27:49.910Z",
+      "fetchedAt": "2026-12-20T05:31:06.428Z",
       "status": "ok",
       "error": null
     },
@@ -71,7 +71,7 @@
     "canalExtremadura": {
       "label": "Canal Extremadura",
       "eventCount": 2,
-      "fetchedAt": "2026-12-20T00:27:54.651Z",
+      "fetchedAt": "2026-12-20T05:31:13.002Z",
       "status": "ok",
       "error": null
     },
@@ -34107,8 +34107,8 @@
         "localTime": "CyLTV",
         "type": "CyLTV"
       },
-      "confidence": 94,
-      "status": "confirmed",
+      "confidence": 82,
+      "status": "probable",
       "sourceLocalEndDate": "2026-12-19",
       "sourceLocalEndTime": "13:44"
     },
@@ -34190,7 +34190,7 @@
         "localTime": "RTVE",
         "type": "RTVE"
       },
-      "confidence": 94,
+      "confidence": 100,
       "status": "confirmed",
       "sourceLocalEndDate": "2026-12-19",
       "sourceLocalEndTime": "14:15"
@@ -34231,8 +34231,8 @@
         "localTime": "CyLTV",
         "type": "CyLTV"
       },
-      "confidence": 94,
-      "status": "confirmed",
+      "confidence": 82,
+      "status": "probable",
       "sourceLocalEndDate": "2026-12-19",
       "sourceLocalEndTime": "16:30"
     },
@@ -34249,7 +34249,7 @@
       "type": "Recortes",
       "contentType": "festejo",
       "name": "Exhibición de recortadores",
-      "title": "Exhibición de recortadores",
+      "title": null,
       "breeding": "Torrenueva",
       "cattleCount": 1,
       "participants": [
@@ -34270,7 +34270,7 @@
         "Arribes Taurinas",
         "Va de Toros"
       ],
-      "confidence": 94,
+      "confidence": 100,
       "status": "confirmed",
       "sourceDetails": [
         {
@@ -34389,8 +34389,8 @@
         "type": "https://lavozdeltoro.es/noticias/doble-presencia-espanola-en-la-corrida-de-pocohuanca"
       },
       "country": "Perú",
-      "confidence": 95,
-      "status": "confirmed",
+      "confidence": 86,
+      "status": "probable",
       "cattleCount": 6
     },
     {
@@ -34542,7 +34542,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%2014%20al%2020%20de%20diciembre%20de%202026.pdf",
-          "fetchedAt": "2026-12-20T00:27:54.651Z"
+          "fetchedAt": "2026-12-20T05:31:13.002Z"
         }
       ],
       "fieldSources": {
@@ -34588,7 +34588,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
-          "fetchedAt": "2026-12-20T00:28:19.134Z"
+          "fetchedAt": "2026-12-20T05:31:44.863Z"
         }
       ],
       "fieldSources": {
@@ -34917,7 +34917,7 @@
           "name": "Canal Extremadura",
           "confidence": 98,
           "sourceUrl": "http://www.canalextremadura.es/sites/default/files/file/Programaci%C3%B3n%20Canal%20Extremadura%20TV%20del%2014%20al%2020%20de%20diciembre%20de%202026.pdf",
-          "fetchedAt": "2026-12-20T00:27:54.651Z"
+          "fetchedAt": "2026-12-20T05:31:13.002Z"
         }
       ],
       "fieldSources": {
@@ -34955,7 +34955,7 @@
           "name": "Andalucía Televisión",
           "confidence": 80,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
-          "fetchedAt": "2026-12-20T00:28:19.134Z"
+          "fetchedAt": "2026-12-20T05:31:44.863Z"
         }
       ],
       "fieldSources": {
@@ -35002,7 +35002,7 @@
           "name": "Andalucía Televisión",
           "confidence": 80,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
-          "fetchedAt": "2026-12-20T00:28:19.134Z"
+          "fetchedAt": "2026-12-20T05:31:44.863Z"
         }
       ],
       "fieldSources": {
@@ -36282,7 +36282,7 @@
       "location": "Tizimín (Yucatán) México",
       "type": "Festejo mixto",
       "contentType": "festejo",
-      "breeding": "",
+      "breeding": "La Estancia",
       "participants": [
         "Pablo Hermoso de Mendoza",
         "Leo Valadez"
@@ -36310,7 +36310,8 @@
       ],
       "fieldSources": {
         "type": "https://www.peninsulataurina.com/2026/11/conozca-los-carteles-de-la-feria-de.html",
-        "localTime": "Al Toro México"
+        "localTime": "Al Toro México",
+        "breeding": "https://www.peninsulataurina.com/2026/12/la-estancia-lidiara-en-la-feria-de.html"
       },
       "country": "México",
       "confidence": 94,
@@ -38288,6 +38289,135 @@
       "status": "confirmed"
     },
     {
+      "id": "mimizan-2027-06-12-corrida",
+      "date": "2027-06-12",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Mimizan (Landes) Francia",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Pagès-Mailhan",
+      "participants": [],
+      "name": "Corrida de toros · Corrida de Mimizan",
+      "title": "Corrida de Mimizan",
+      "image": null,
+      "eventUrl": "https://feria.tv/agenda/2356/corrida/",
+      "sourceUrl": "https://feria.tv/agenda/2356/corrida/",
+      "sourceLocalDate": "2027-06-12",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris",
+      "sources": [
+        "Club Taurin Mimizannais (Feria TV)"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Club Taurin Mimizannais (Feria TV)",
+          "confidence": 96,
+          "sourceUrl": "https://feria.tv/agenda/2356/corrida/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://feria.tv/agenda/2356/corrida/",
+        "type": "https://feria.tv/agenda/2356/corrida/",
+        "breeding": "https://feria.tv/agenda/2356/corrida/"
+      },
+      "country": "Francia",
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "ceret-2027-07-17-novillada",
+      "date": "2027-07-17",
+      "time": "11:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Céret (Pyrénées-Orientales) Francia",
+      "venue": "Arènes de Céret",
+      "type": "Novillada",
+      "contentType": "festejo",
+      "breeding": "São Martinho",
+      "participants": [],
+      "name": "Novillada · Céret de Toros",
+      "title": "Novillada · Céret de Toros",
+      "image": null,
+      "eventUrl": "https://feria.tv/agenda/2330/ceret-de-toros/",
+      "sourceUrl": "https://feria.tv/agenda/2330/ceret-de-toros/",
+      "sourceLocalDate": "2027-07-17",
+      "sourceLocalTime": "11:00",
+      "sourceTimeZone": "Europe/Paris",
+      "cattleCount": 4,
+      "sources": [
+        "ADAC (comunicado en Feria TV)"
+      ],
+      "sourceDetails": [
+        {
+          "name": "ADAC (comunicado en Feria TV)",
+          "confidence": 96,
+          "sourceUrl": "https://feria.tv/agenda/2330/ceret-de-toros/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "localTime": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "type": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "breeding": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "cattleCount": "https://feria.tv/agenda/2330/ceret-de-toros/"
+      },
+      "country": "Francia",
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "ceret-2027-07-17-corrida-desafio",
+      "date": "2027-07-17",
+      "time": "18:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Céret (Pyrénées-Orientales) Francia",
+      "venue": "Arènes de Céret",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Reta de Casta Navarra, Dias Coutinho",
+      "participants": [],
+      "name": "Corrida de toros (desafío ganadero) · Céret de Toros",
+      "title": "Corrida de toros (desafío ganadero) · Céret de Toros",
+      "image": null,
+      "eventUrl": "https://feria.tv/agenda/2330/ceret-de-toros/",
+      "sourceUrl": "https://feria.tv/agenda/2330/ceret-de-toros/",
+      "sourceLocalDate": "2027-07-17",
+      "sourceLocalTime": "18:00",
+      "sourceTimeZone": "Europe/Paris",
+      "sources": [
+        "ADAC (comunicado en Feria TV)"
+      ],
+      "sourceDetails": [
+        {
+          "name": "ADAC (comunicado en Feria TV)",
+          "confidence": 96,
+          "sourceUrl": "https://feria.tv/agenda/2330/ceret-de-toros/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "localTime": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "type": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "breeding": "https://feria.tv/agenda/2330/ceret-de-toros/"
+      },
+      "country": "Francia",
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
       "id": "bayonne-2027-07-17-corrida",
       "date": "2027-07-17",
       "time": null,
@@ -38340,6 +38470,94 @@
         "type": "https://www.vueltaalostoros.fr/bayonne-les-dates-de-la-temporada-2027-ont-ete-devoilees-officiellement/"
       },
       "confidence": 95,
+      "status": "confirmed"
+    },
+    {
+      "id": "ceret-2027-07-18-novillada",
+      "date": "2027-07-18",
+      "time": "11:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Céret (Pyrénées-Orientales) Francia",
+      "venue": "Arènes de Céret",
+      "type": "Novillada",
+      "contentType": "festejo",
+      "breeding": "Isaías y Tulio Vázquez",
+      "participants": [],
+      "name": "Novillada · Céret de Toros",
+      "title": "Novillada · Céret de Toros",
+      "image": null,
+      "eventUrl": "https://feria.tv/agenda/2330/ceret-de-toros/",
+      "sourceUrl": "https://feria.tv/agenda/2330/ceret-de-toros/",
+      "sourceLocalDate": "2027-07-18",
+      "sourceLocalTime": "11:00",
+      "sourceTimeZone": "Europe/Paris",
+      "cattleCount": 4,
+      "sources": [
+        "ADAC (comunicado en Feria TV)"
+      ],
+      "sourceDetails": [
+        {
+          "name": "ADAC (comunicado en Feria TV)",
+          "confidence": 96,
+          "sourceUrl": "https://feria.tv/agenda/2330/ceret-de-toros/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "localTime": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "type": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "breeding": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "cattleCount": "https://feria.tv/agenda/2330/ceret-de-toros/"
+      },
+      "country": "Francia",
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "ceret-2027-07-18-corrida",
+      "date": "2027-07-18",
+      "time": "18:00",
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Céret (Pyrénées-Orientales) Francia",
+      "venue": "Arènes de Céret",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "José Escolar Gil",
+      "participants": [],
+      "name": "Corrida de toros · Céret de Toros",
+      "title": "Corrida de toros · Céret de Toros",
+      "image": null,
+      "eventUrl": "https://feria.tv/agenda/2330/ceret-de-toros/",
+      "sourceUrl": "https://feria.tv/agenda/2330/ceret-de-toros/",
+      "sourceLocalDate": "2027-07-18",
+      "sourceLocalTime": "18:00",
+      "sourceTimeZone": "Europe/Paris",
+      "sources": [
+        "ADAC (comunicado en Feria TV)"
+      ],
+      "sourceDetails": [
+        {
+          "name": "ADAC (comunicado en Feria TV)",
+          "confidence": 96,
+          "sourceUrl": "https://feria.tv/agenda/2330/ceret-de-toros/",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "localTime": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "type": "https://feria.tv/agenda/2330/ceret-de-toros/",
+        "breeding": "https://feria.tv/agenda/2330/ceret-de-toros/"
+      },
+      "country": "Francia",
+      "confidence": 96,
       "status": "confirmed"
     },
     {
