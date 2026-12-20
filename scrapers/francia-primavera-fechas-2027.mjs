@@ -14,11 +14,17 @@ const gamarde = {
   lineup: ["Daniel Crespo", "Aarón Palacio", "Julio Norte"],
   lineupUrl: "https://feria.tv/news/3902/les-jeunes-valeurs-du-toreo-se-donnent-rendez-vous-a-gamarde/"
 };
+const mimizan = {
+  slug: "mimizan", place: "Mimizan", location: "Mimizan (Landes) Francia",
+  source: "Club Taurin Mimizannais (Feria TV)",
+  url: "https://feria.tv/agenda/2356/corrida/"
+};
 const entries = [
   [aignan, "2027-03-28", "novillada-sin-picadores", "Novillada sin picadores", "Pascua en Aignan", ""],
   [aignan, "2027-03-28", "corrida", "Corrida de toros", "Pascua en Aignan", ""],
   [garlin, "2027-04-04", "novillada", "Novillada con picadores", "Novillada de Primavera de Garlin", "El Palmeral"],
-  [gamarde, "2027-04-11", "corrida", "Corrida de toros", "Corrida de Gamarde-les-Bains", "Victoriano del Río"]
+  [gamarde, "2027-04-11", "corrida", "Corrida de toros", "Corrida de Gamarde-les-Bains", "Victoriano del Río"],
+  [mimizan, "2027-06-12", "corrida", "Corrida de toros", "Corrida de Mimizan", "Pagès-Mailhan"]
 ];
 const key = (v) => String(v ?? "").normalize("NFD").replace(/\p{M}/gu, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();

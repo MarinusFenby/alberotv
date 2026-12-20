@@ -4,16 +4,17 @@ import { projectFrenchSpringDates2027 as add } from "../scrapers/francia-primave
 const today = "2026-12-18";
 const id = "gamarde-les-bains-2027-04-11-corrida";
 const lineup = ["Daniel Crespo", "Aarón Palacio", "Julio Norte"];
-test("cuatro carteles separados y solo los datos respaldados", () => {
+test("cinco carteles separados y solo los datos respaldados", () => {
   const rows = [];
-  assert.equal(add(rows,today),4);
+  assert.equal(add(rows,today),5);
   assert.deepEqual(rows.map(x=>[x.sourceLocalDate,x.type,x.breeding]),[
     ["2027-03-28","Novillada sin picadores",""],
     ["2027-03-28","Corrida de toros",""],
     ["2027-04-04","Novillada con picadores","El Palmeral"],
     ["2027-04-11","Corrida de toros","Victoriano del Río"],
+    ["2027-06-12","Corrida de toros","Pagès-Mailhan"],
   ]);
-  assert.equal(new Set(rows.map(x=>x.id)).size,4);
+  assert.equal(new Set(rows.map(x=>x.id)).size,5);
   assert.ok(rows.every(x=>x.time === null && x.sourceLocalTime === null &&
     !x.televised && x.televisionUnconfirmed && x.sourceLocalTime === null &&
     x.sourceTimeZone === "Europe/Paris" && x.cattleCount === undefined));
@@ -30,12 +31,12 @@ test("no duplica ni modifica una sesión exacta si ya hay cartel; no confunde la
     {id:"anterior",date:"2027-04-10",location:"Gamarde-les-Bains",type:"Corrida de toros"},
   ];
   const rows = structuredClone(original);
-  assert.equal(add(rows,today),3);
+  assert.equal(add(rows,today),4);
   assert.deepEqual(rows.slice(0,3),original);
   assert.deepEqual(rows.slice(3).map(x=>x.id),[
-    "aignan-2027-03-28-novillada-sin-picadores","garlin-2027-04-04-novillada","gamarde-les-bains-2027-04-11-corrida"
+    "aignan-2027-03-28-novillada-sin-picadores","garlin-2027-04-04-novillada","gamarde-les-bains-2027-04-11-corrida","mimizan-2027-06-12-corrida"
   ]);
-  assert.equal(add([],"2027-04-12"),0);
+  assert.equal(add([],"2027-06-13"),0);
 });
 
 test("completa solo cartel y fuente del ID confirmado sin agregar otra ficha", () => {
@@ -75,4 +76,19 @@ test("protege cambios, cancelaciones, carteles existentes y coincidencias ambigu
   const original = structuredClone(duplicates);
   assert.equal(add(duplicates,today),0);
   assert.deepEqual(duplicates,original);
+});
+
+test("Mimizan: conserva una ficha existente sin inventar hora, cartel o recuento", () => {
+  const rows = [];
+  assert.equal(add(rows,"2027-06-12"),1);
+  const [e] = rows;
+  assert.equal(e.id,"mimizan-2027-06-12-corrida");
+  assert.equal(e.breeding,"Pagès-Mailhan");
+  assert.equal(e.sourceLocalTime,null);
+  assert.deepEqual(e.participants,[]);
+  assert.equal(e.cattleCount,undefined);
+  assert.equal(e.fieldSources.breeding,e.sourceUrl);
+  const latest = {...e,id:"otra-fuente",sourceLocalTime:"18:00",participants:["Cartel posterior"]};
+  assert.equal(add([latest],"2027-06-12"),0);
+  assert.equal(latest.sourceLocalTime,"18:00");
 });
