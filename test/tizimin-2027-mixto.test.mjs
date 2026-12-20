@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {preserveVerifiedMixedMx2027 as fix} from '../scrapers/merge.mjs';
+import {preserveVerifiedMixedMx2027 as fix,fillVerifiedTiziminBreeding2027 as fill} from '../scrapers/merge.mjs';
 const date='2027-01-03';
 const jan3={id:'altoromexico-1be6d32444219a',date,sourceLocalDate:date,sourceLocalTime:'16:00',
  sourceTimeZone:'America/Merida',location:'Tizimín (Yucatán) México',cattleCount:4,breeding:'',
@@ -27,4 +27,27 @@ test('No cambia un cartel sustituido, cancelado, duplicado ni una fecha pasada',
   assert.equal(fix(rows,today),0);
   assert.deepEqual(rows,entries);
  }
+});
+
+test('Añade La Estancia solo al cartel exacto ya corregido, sin cambiar el 17 ni Timucuy',()=>{
+ const rows=structuredClone([jan3,jan17,timucuy]);
+ assert.equal(fill(rows,'2026-12-20'),0);
+ assert.equal(fix(rows,'2026-12-20'),1);
+ const expected=structuredClone(rows);
+ expected[0].breeding='La Estancia';
+ expected[0].fieldSources.breeding='https://www.peninsulataurina.com/2026/12/la-estancia-lidiara-en-la-feria-de.html';
+ assert.equal(fill(rows,'2026-12-20'),1);
+ assert.deepEqual(rows,expected);
+ assert.equal(fill(rows,'2026-12-20'),0);
+});
+test('No sobrescribe otra fuente, una sustitución o una ficha ambigua o pasada',()=>{
+ const target={...jan3,type:'Festejo mixto'};
+ for(const patch of [{breeding:'Otra'},{fieldSources:{breeding:'otra fuente'}},{cattleCount:5},
+  {sourceLocalTime:'17:00'},{sourceTimeZone:'Europe/Madrid'},{status:'cancelled'},{deferred:true},
+  {participants:['Otra persona','Leo Valadez']},{sourceLocalDate:'2027-01-17'}]){
+  const row={...target,...patch};const before=structuredClone(row);
+  assert.equal(fill([row],'2026-12-20'),0);assert.deepEqual(row,before);
+ }
+ assert.equal(fill([target,target],'2026-12-20'),0);
+ assert.equal(fill([target],'2027-01-04'),0);
 });

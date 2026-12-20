@@ -1200,6 +1200,28 @@ export function preserveVerifiedMixedMx2027(events, todayKey) {
   return corrected;
 }
 
+// Tizimín 3/01: el anuncio posterior identifica los cuatro toros de La Estancia.
+export function fillVerifiedTiziminBreeding2027(events, todayKey) {
+  const date = "2027-01-03";
+  if (!todayKey || date < todayKey) return 0;
+  const matches = events.filter(row => row?.id === "altoromexico-1be6d32444219a");
+  if (matches.length !== 1) return 0;
+  const [row] = matches;
+  const cartel = Array.isArray(row.participants)
+    ? row.participants.map(normalizeText).sort().join("|") : "";
+  if ((row.sourceLocalDate || row.date) !== date ||
+      normalizeText(row.location) !== normalizeText("Tizimín (Yucatán) México") ||
+      row.sourceLocalTime !== "16:00" || row.sourceTimeZone !== "America/Merida" ||
+      row.cattleCount !== 4 || row.contentType !== "festejo" || row.status !== "confirmed" ||
+      row.deferred || row.type !== "Festejo mixto" ||
+      cartel !== "leo valadez|pablo hermoso de mendoza" ||
+      String(row.breeding ?? "").trim() || row.fieldSources?.breeding) return 0;
+  row.breeding = "La Estancia";
+  row.fieldSources = {...row.fieldSources, breeding:
+    "https://www.peninsulataurina.com/2026/12/la-estancia-lidiara-en-la-feria-de.html"};
+  return 1;
+}
+
 // Cosío: un rejoneador y dos matadores, según la presentación del cartel.
 export function preserveVerifiedCosioFormat(events, todayKey) {
   const date = "2026-12-26";
@@ -4219,6 +4241,7 @@ async function main() {
   mergeStats.added += projectVerifiedJalostotitlanCarnaval2027(merged, todayKey);
   mergeStats.added += projectVerifiedWinterSummer2027(merged, todayKey);
   preserveVerifiedMixedMx2027(merged, todayKey);
+  fillVerifiedTiziminBreeding2027(merged, todayKey);
   preserveVerifiedCosioFormat(merged, todayKey);
   preserveVerifiedCanadaDeMaderoFormat(merged, todayKey);
   mergeStats.added += projectVerifiedMacusaniThirdCard(merged, todayKey);
