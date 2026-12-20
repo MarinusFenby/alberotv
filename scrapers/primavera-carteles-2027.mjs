@@ -27,6 +27,11 @@ const tresPuyazos = {
   contestParticipantsSource: "https://chicuelinasytafalleras.com/actualidad/la-feria-del-aficionado-2027-ya-es-oficial",
   title: "Feria del Aficionado"
 };
+const ceret = {
+  key: "ceret", city: "Céret", location: "Céret (Pyrénées-Orientales) Francia", venue: "Arènes de Céret",
+  country: "Francia", zone: "Europe/Paris", source: "ADAC (comunicado en Feria TV)",
+  url: "https://feria.tv/agenda/2330/ceret-de-toros/", title: "Céret de Toros"
+};
 const corrida = "Corrida de toros";
 const schedule = [
   [illescas, "2027-03-13", "17:30", "corrida", corrida, "Domingo Hernández", 6,
@@ -48,6 +53,10 @@ const schedule = [
   [vic, "2027-05-16", "18:00", "corrida", corrida, "Pallarés", 6, []],
   [vic, "2027-05-17", "11:00", "sin-picadores", "Novillada sin picadores", "", null, []],
   [vic, "2027-05-17", "17:00", "corrida", corrida, "Miura", 6, []],
+  [ceret, "2027-07-17", "11:00", "novillada", "Novillada", "São Martinho", 4, []],
+  [ceret, "2027-07-17", "18:00", "corrida-desafio", corrida, "Reta de Casta Navarra, Dias Coutinho", null, []],
+  [ceret, "2027-07-18", "11:00", "novillada", "Novillada", "Isaías y Tulio Vázquez", 4, []],
+  [ceret, "2027-07-18", "18:00", "corrida", corrida, "José Escolar Gil", null, []],
 ];
 const key = (v = "") => String(v ?? "").normalize("NFD").replace(/\p{M}/gu, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
