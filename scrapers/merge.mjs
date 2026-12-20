@@ -1,3 +1,4 @@
+import { projectMadridHispanidad2027 } from "./madrid-hispanidad-2027.mjs";
 import { restoreVerifiedChristmasCounts } from "./christmas-mx-verified-counts.mjs";
 import { setVerifiedExtremaduraDec20, shouldSkipExtremaduraDec20Raw } from "./extremadura-20261220.mjs";
 import { projectFrenchSpringDates2027 } from "./francia-primavera-fechas-2027.mjs";
@@ -4280,6 +4281,7 @@ async function main() {
   mergeStats.added += projectMalaguetaDates2027(merged, todayKey);
   mergeStats.added += projectBayonneAtlantique2027(merged, todayKey);
   mergeStats.added += projectBayonneJuly2027(merged, todayKey);
+  mergeStats.added += projectMadridHispanidad2027(merged, todayKey);
   mergeStats.added += projectParlaRecortes(merged, todayKey);
   mergeStats.added += projectVerifiedTimucuy(merged, todayKey);
   sortEvents(merged);
