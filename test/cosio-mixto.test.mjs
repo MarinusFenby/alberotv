@@ -26,3 +26,36 @@ test("no pisa otro cartel, ficha cancelada, recinto contradictorio o doble ident
   assert.equal(preserveVerifiedCosioFormat([structuredClone(row),structuredClone(row)],"2026-12-12"),0);
   assert.equal(preserveVerifiedCosioFormat([structuredClone(row)],"2026-12-27"),0);
 });
+
+test("restaura la ficha MundoToro sin duplicar y completa cinco anunciados con fuente", () => {
+  const original = {...structuredClone(row), id:"mundotoro-c80c624ea581f1", cattleCount: null};
+  const current = structuredClone(original);
+  const neighbor = {...structuredClone(row), id:"otra", location:"Otro municipio"};
+  const rows = [current, neighbor];
+  const control = structuredClone(neighbor);
+  assert.equal(preserveVerifiedCosioFormat(rows,"2026-12-21"),1);
+  assert.equal(rows.length,2);
+  assert.equal(current.id,original.id);
+  assert.deepEqual(current.participants, original.participants);
+  assert.equal(current.sourceLocalTime, original.sourceLocalTime);
+  assert.equal(current.type,"Festejo mixto");
+  assert.equal(current.plaza,"Lienzo Charro Municipal");
+  assert.equal(current.cattleCount,5);
+  assert.match(current.fieldSources.cattleCount,/suertematadortoros/);
+  assert.deepEqual(neighbor,control);
+  assert.equal(preserveVerifiedCosioFormat(rows,"2026-12-21"),0);
+  const both = [row, original].map(x=>structuredClone(x));
+  const before = structuredClone(both);
+  assert.equal(preserveVerifiedCosioFormat(both,"2026-12-21"),0);
+  assert.deepEqual(both,before);
+});
+
+test("Cosío no sobreescribe un recuento o una procedencia en conflicto", () => {
+  for(const edit of [{cattleCount:4},{breeding:"Otra ganadería",cattleCount:null},
+    {sourceLocalTime:"16:00",cattleCount:null},{cattleCount:null, fieldSources:{cattleCount:"otra fuente"}}]){
+    const current = {...structuredClone(row), ...edit};
+    const before = current.cattleCount;
+    preserveVerifiedCosioFormat([current],"2026-12-21");
+    assert.equal(current.cattleCount,before);
+  }
+});
