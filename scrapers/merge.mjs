@@ -1228,7 +1228,7 @@ export function fillVerifiedTiziminBreeding2027(events, todayKey) {
 export function preserveVerifiedCosioFormat(events, todayKey) {
   const date = "2026-12-26";
   if (date < todayKey) return 0;
-  const matching = events.filter(row => row?.id === "altoromexico-a3c7046264712d");
+  const matching = events.filter(row => ["altoromexico-a3c7046264712d", "mundotoro-c80c624ea581f1"].includes(row?.id));
   if (matching.length !== 1) return 0;
   const [row] = matching;
   const type = normalizeText(row.type || "");
@@ -1248,6 +1248,12 @@ export function preserveVerifiedCosioFormat(events, todayKey) {
   if (!row.plaza) {
     row.plaza = venue;
     fields.plaza = "https://www.xn--tupeatv-7za.com/2026/12/listo-el-cartel-taurino-de-la-feria-de.html";
+  }
+  if (row.cattleCount == null && !row.fieldSources?.cattleCount &&
+      row.sourceLocalTime === "16:30" && row.sourceTimeZone === "America/Mexico_City" &&
+      normalizeText(row.breeding || "") === "san antonio de triana") {
+    row.cattleCount = 5;
+    fields.cattleCount = "https://suertematadortoros.com/blog/2026/12/10/anuncian-corrida-de-feria-para-cosio-a-darse-el-proximo-26-de-diciembre/";
   }
   if (!Object.keys(fields).length) return 0;
   row.fieldSources = {...row.fieldSources, ...fields};
