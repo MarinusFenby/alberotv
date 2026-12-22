@@ -602,6 +602,57 @@ export function projectVerifiedCmmDec19And20(events, todayKey) {
   return added;
 }
 
+const CHRISTMAS_WEEKEND_TV = [
+  {id:"cmm-2026-12-26-1215-ruedos-con-historia", date:"2026-12-26", time:"12:15", end:"12:45",
+    title:"Ruedos con historia", channel:"CMM", source:"CMM",
+    sourceUrl:"https://www.cmmedia.es/programacion/tv", eventUrl:"https://www.cmmplay.es/live/469"},
+  {id:"cyltv-la7-grana-y-oro-2026-12-26-1244", date:"2026-12-26", time:"12:44", end:"13:43",
+    title:"Grana y Oro", channel:"La 7 CyL", source:"CyLTV",
+    sourceUrl:"https://www1.cyltv.es/GuiaTV",
+    eventUrl:"https://www.cyltvplay.es/player/d3badef6-d229-4a27-9609-03df3d17ca3/la7/la7"},
+  ...[["2026-12-26", "15:25"], ["2026-12-27", "21:25"]].map(([date, time]) => ({
+    id:`cyltv-la8-salamanca-grana-y-oro-${date}-${time.replace(":", "")}`, date, time,
+    end:time === "15:25" ? "16:30" : "22:30", title:"Grana y Oro", channel:"La 8 Salamanca", source:"CyLTV",
+    sourceUrl:"https://www.cyltv.es/GuiaTV/La8/La8Salamanca",
+    eventUrl:"https://www.cyltvplay.es/player/4b93450f-34f7-4301-9dc1-d43b076f117/la8sa/la-8-salamanca"
+  }))
+];
+
+function christmasWeekendSignal(value) {
+  const key = normalizeText(value || "");
+  if (/^(?:la ?7(?: cyl)?|cyltv ?7)$/.test(key)) return "La 7 CyL";
+  if (/^(?:la ?8 salamanca|cyltv ?8 salamanca)$/.test(key)) return "La 8 Salamanca";
+  if (/^(?:la ?8(?: cyl)?|cyltv ?8)$/.test(key)) return "La 8";
+  return normalizeChannel(value) === "CMM" ? "CMM" : key;
+}
+
+// Only dated official emissions. In particular, do not change the CMM reader's
+// batch positions: those suffixes are already used as identifiers for alerts.
+export function projectVerifiedChristmasWeekendTV(events, todayKey) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(todayKey ?? "")) return 0;
+  let added = 0;
+  for (const {date, time, end, ...official} of CHRISTMAS_WEEKEND_TV) {
+    if (date < todayKey || events.some(row => {
+      if (row.id === official.id) return true;
+      if ((row.sourceLocalDate || row.date) !== date) return false;
+      const signal = christmasWeekendSignal(row.channel);
+      const sameTitle = normalizeText(row.title || row.name || "") === normalizeText(official.title);
+      const sameTime = (row.sourceLocalTime || row.time) === time;
+      // A general La 8 entry at the same time could be this local emission.
+      return (signal === official.channel && (sameTitle || sameTime)) ||
+        (official.channel === "La 8 Salamanca" && signal === "La 8" && sameTitle && sameTime);
+    })) continue;
+
+    const timing = {sourceLocalDate:date, sourceLocalTime:time, sourceTimeZone:"Europe/Madrid",
+      sourceLocalEndDate:date, sourceLocalEndTime:end};
+    const row = normalizeProgramEvent({...official, date, time, televised:true, status:"confirmed", ...timing});
+    events.push({...row, ...timing, status:"confirmed", confidence:94,
+      fieldSources:{...row.fieldSources, localTime:official.sourceUrl}});
+    added++;
+  }
+  return added;
+}
+
 export function projectVerifiedGranaYOro(events, todayKey) {
   return projectGranaYOroSlots(events, todayKey, VERIFIED_GRANA_Y_ORO);
 }
@@ -3650,6 +3701,13 @@ export function isRetiredCmmProgramme(event = {}) {
     event.contentType === "programa" ||
     normalizeType(event.type) === "Programa taurino";
   if (!programme) return false;
+  // Preserve this exact editorially verified programme without changing the live reader's IDs.
+  const [ruedos] = CHRISTMAS_WEEKEND_TV;
+  if (event.id === ruedos.id && (event.sourceLocalDate || event.date) === ruedos.date &&
+      (event.sourceLocalTime || event.time) === ruedos.time &&
+      christmasWeekendSignal(event.channel) === ruedos.channel &&
+      normalizeText(event.title || event.name || "") === normalizeText(ruedos.title) &&
+      event.sourceUrl === ruedos.sourceUrl) return false;
   return classifyBroadcast(
     event.title || event.name || "",
     event.description || event.sourceDescription || "",
@@ -4226,6 +4284,7 @@ async function main() {
   mergeStats.added += projectVerifiedGranaYOroSalamanca(merged, todayKey);
   setVerifiedExtremaduraDec20(merged, todayKey);
   mergeStats.added += projectVerifiedCmmDec19And20(merged, todayKey);
+  mergeStats.added += projectVerifiedChristmasWeekendTV(merged, todayKey);
   mergeStats.added += projectVerifiedLurinCartels(merged, todayKey);
   mergeStats.added += projectVerifiedDolarCartel(merged, todayKey);
   mergeStats.added += projectVerifiedMalaguetaTribute(merged, todayKey);
