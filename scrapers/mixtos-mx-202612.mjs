@@ -25,7 +25,7 @@ export function applyVerifiedMixedDecember(events, todayKey) {
     changed++;
   }
   return changed + preserveConfirmedMexicoAgendaRows(events, todayKey) + preserveVerifiedChristmasMexico(events, todayKey)
-    + preserveVerifiedApizacoVenue(events, todayKey);
+    + preserveVerifiedApizacoVenue(events, todayKey) + preserveVerifiedTlaltenango(events, todayKey);
 }
 
 // Carteles contrastados: dos fechas e identidades distintas, sin cambios globales.
@@ -160,6 +160,47 @@ export function preserveVerifiedApizacoVenue(events, todayKey) {
         String(e.plaza ?? "").trim() || e.fieldSources?.plaza) continue;
     e.plaza = apizacoVenue;
     e.fieldSources = {...e.fieldSources, plaza: apizacoSource};
+    changed++;
+  }
+  return changed;
+}
+
+// Presentación de Casa Toreros: dos fichas existentes, sin confirmar hora ni ganadería.
+const tlaltenangoSource = "https://www.altoromexico.com/index.php?acc=noticiad&id=53101";
+const tlaltenangoCards = [
+  {date:"2026-12-27", ids:["altoromexico-f40faccca77791","mundotoro-5fb8699490f9a8"], mixed:true,
+    roster:["guillermo hermoso de mendoza","alfredo rios el conde","antonio garcia el chihuahua"]},
+  {date:"2027-01-03", ids:["altoromexico-ccb4ef1ed54fa2"],
+    roster:["emilio de frutos","angel jimenez","pablo paez","cesar montes","antonio romero","emmanuel cuenca"]},
+];
+export function preserveVerifiedTlaltenango(events, todayKey) {
+  if (!todayKey) return 0;
+  const place = "tlaltenango (zacatecas) mexico";
+  let changed = 0;
+  for (const r of tlaltenangoCards) {
+    if (r.date < todayKey) continue;
+    const matches = events.filter(e => r.ids.includes(e?.id) ||
+      ((e?.sourceLocalDate || e?.date) === r.date && norm(e?.location) === place));
+    if (matches.length !== 1) continue;
+    const [e] = matches;
+    const names = Array.isArray(e.participants) ? e.participants.map(norm) : [];
+    const type = norm(e.type);
+    if (!r.ids.includes(e.id) || (e.sourceLocalDate || e.date) !== r.date ||
+        norm(e.location) !== place || e.status !== "confirmed" || e.deferred ||
+        e.contentType !== "festejo" || e.sourceTimeZone !== "America/Mexico_City" ||
+        !(type === "corrida de toros" || (r.mixed && type === "corrida mixta")) ||
+        names.length !== r.roster.length || !r.roster.every(n => names.includes(n))) continue;
+    const fields = {};
+    if (r.mixed && type === "corrida de toros") {
+      e.type = "Corrida mixta";
+      fields.type = tlaltenangoSource;
+    }
+    if (!String(e.plaza ?? "").trim() && !e.fieldSources?.plaza) {
+      e.plaza = "Plaza de Toros Julián Llaguno";
+      fields.plaza = tlaltenangoSource;
+    }
+    if (!Object.keys(fields).length) continue;
+    e.fieldSources = {...e.fieldSources,...fields};
     changed++;
   }
   return changed;
