@@ -25,7 +25,7 @@ export function applyVerifiedMixedDecember(events, todayKey) {
     changed++;
   }
   return changed + preserveConfirmedMexicoAgendaRows(events, todayKey) + preserveVerifiedChristmasMexico(events, todayKey)
-    + preserveVerifiedApizacoVenue(events, todayKey) + preserveVerifiedTlaltenango(events, todayKey);
+    + preserveVerifiedApizacoVenue(events, todayKey) + preserveVerifiedTlaltenango(events, todayKey) + preserveVerifiedXitejeVenue(events, todayKey);
 }
 
 // Carteles contrastados: dos fechas e identidades distintas, sin cambios globales.
@@ -204,4 +204,26 @@ export function preserveVerifiedTlaltenango(events, todayKey) {
     changed++;
   }
   return changed;
+}
+
+// Recinto comunicado por el Comité Taurino para la corrida navideña existente.
+export function preserveVerifiedXitejeVenue(events, todayKey) {
+  const date = "2026-12-25";
+  if (!todayKey || date < todayKey) return 0;
+  const ids = ["altoromexico-4f52729c0cac85", "mundotoro-2c8cc7f4d649c3"];
+  const place = "xiteje de zapata (hidalgo) mexico";
+  const hits = events.filter(e => ids.includes(e?.id) ||
+    ((e?.sourceLocalDate || e?.date) === date && norm(e?.location) === place));
+  if (hits.length !== 1) return 0;
+  const [e] = hits;
+  const names = Array.isArray(e.participants) ? e.participants.map(norm).sort().join("|") : "";
+  if (!ids.includes(e.id) || (e.sourceLocalDate || e.date) !== date || norm(e.location) !== place ||
+      e.status !== "confirmed" || e.deferred || e.contentType !== "festejo" ||
+      norm(e.type) !== "corrida de toros" || e.sourceTimeZone !== "America/Mexico_City" ||
+      e.sourceLocalTime !== "15:30" || norm(e.breeding) !== "xajay" ||
+      (e.cattleCount != null && e.cattleCount !== 4) || names !== "alejandro lima el mojito|jose mauricio" ||
+      String(e.plaza ?? "").trim() || String(e.venue ?? "").trim() || e.fieldSources?.plaza) return 0;
+  e.plaza = "Plaza de Toros de Xitejé";
+  e.fieldSources = {...e.fieldSources, plaza:"https://www.xn--tupeatv-7za.com/2026/12/jose-mauricio-y-alejandro-lima-el.html"};
+  return 1;
 }
