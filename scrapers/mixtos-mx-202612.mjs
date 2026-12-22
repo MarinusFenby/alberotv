@@ -24,7 +24,8 @@ export function applyVerifiedMixedDecember(events, todayKey) {
     e.type = "Corrida mixta";
     changed++;
   }
-  return changed + preserveConfirmedMexicoAgendaRows(events, todayKey) + preserveVerifiedChristmasMexico(events, todayKey);
+  return changed + preserveConfirmedMexicoAgendaRows(events, todayKey) + preserveVerifiedChristmasMexico(events, todayKey)
+    + preserveVerifiedApizacoVenue(events, todayKey);
 }
 
 // Carteles contrastados: dos fechas e identidades distintas, sin cambios globales.
@@ -122,6 +123,43 @@ export function preserveVerifiedChristmasMexico(events, todayKey) {
     }
     if (!Object.keys(fields).length) continue;
     e.fieldSources = {...e.fieldSources,...fields};
+    changed++;
+  }
+  return changed;
+}
+
+// La sede figura en ambos carteles del mismo organizador; no se infiere en otras fechas.
+const apizacoVenue = "Plaza de Toros Monumental Rodolfo Rodríguez El Pana";
+const apizacoSource = "https://www.altoromexico.com/index.php?acc=noticiad&id=53253";
+const apizacoCards = [
+  { date: "2026-12-25", ids: ["altoromexico-78ec1593217552", "mundotoro-6192c873f72a72"],
+    type: "corrida de toros", herd: "la estancia",
+    roster: ["uriel moreno el zapata", "daniel luque", "diego san roman"] },
+  { date: "2027-01-01", ids: ["altoromexico-8f69c5c39f4501"], type: "novillada",
+    herd: "garcia mendez", roster: ["andres garcia", "olga casado", "juan pablo ibarra"] },
+];
+
+export function preserveVerifiedApizacoVenue(events, todayKey) {
+  if (!todayKey) return 0;
+  const place = "apizaco (tlaxcala) mexico";
+  let changed = 0;
+  for (const r of apizacoCards) {
+    if (r.date < todayKey) continue;
+    const matches = events.filter(e => r.ids.includes(e?.id) ||
+      ((e?.sourceLocalDate || e?.date) === r.date && norm(e?.location) === place));
+    if (matches.length !== 1) continue;
+    const [e] = matches;
+    const names = Array.isArray(e.participants) ? e.participants.map(norm) : [];
+    if (!r.ids.includes(e.id) || (e.sourceLocalDate || e.date) !== r.date ||
+        norm(e.location) !== place || e.sourceLocalTime !== "17:00" ||
+        e.sourceTimeZone !== "America/Mexico_City" || e.status !== "confirmed" ||
+        e.contentType !== "festejo" || e.deferred || norm(e.type) !== r.type ||
+        norm(e.breeding) !== r.herd || names.length !== r.roster.length ||
+        !r.roster.every(name => names.includes(name)) ||
+        (e.cattleCount != null && e.cattleCount !== 6) ||
+        String(e.plaza ?? "").trim() || e.fieldSources?.plaza) continue;
+    e.plaza = apizacoVenue;
+    e.fieldSources = {...e.fieldSources, plaza: apizacoSource};
     changed++;
   }
   return changed;
