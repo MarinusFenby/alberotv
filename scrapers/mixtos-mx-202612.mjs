@@ -25,7 +25,8 @@ export function applyVerifiedMixedDecember(events, todayKey) {
     changed++;
   }
   return changed + preserveConfirmedMexicoAgendaRows(events, todayKey) + preserveVerifiedChristmasMexico(events, todayKey)
-    + preserveVerifiedApizacoVenue(events, todayKey) + preserveVerifiedTlaltenango(events, todayKey) + preserveVerifiedXitejeVenue(events, todayKey);
+    + preserveVerifiedApizacoVenue(events, todayKey) + preserveVerifiedTlaltenango(events, todayKey) + preserveVerifiedXitejeVenue(events, todayKey)
+    + preserveVerifiedVillaDeReyesVenue(events, todayKey);
 }
 
 // Carteles contrastados: dos fechas e identidades distintas, sin cambios globales.
@@ -225,5 +226,31 @@ export function preserveVerifiedXitejeVenue(events, todayKey) {
       String(e.plaza ?? "").trim() || String(e.venue ?? "").trim() || e.fieldSources?.plaza) return 0;
   e.plaza = "Plaza de Toros de Xitejé";
   e.fieldSources = {...e.fieldSources, plaza:"https://www.xn--tupeatv-7za.com/2026/12/jose-mauricio-y-alejandro-lima-el.html"};
+  return 1;
+}
+
+// Recinto confirmado por el Comité organizador de Feria Villa 2026.
+export function preserveVerifiedVillaDeReyesVenue(events, todayKey) {
+  const date = "2026-12-25";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(todayKey ?? "") || date < todayKey) return 0;
+  const id = "altoromexico-7dd95e99544381";
+  const place = "villa de reyes (san luis potosi) mexico";
+  const hits = events.filter(e => e?.id === id ||
+    ((e?.sourceLocalDate || e?.date) === date && norm(e?.location) === place));
+  if (hits.length !== 1) return 0;
+  const [e] = hits;
+  const names = Array.isArray(e.participants) ? e.participants.map(norm).sort() : [];
+  if (e.id !== id || (e.sourceLocalDate || e.date) !== date || norm(e.location) !== place ||
+      e.status !== "confirmed" || e.deferred || e.contentType !== "festejo" || norm(e.type) !== "novillada" ||
+      e.sourceTimeZone !== "America/Mexico_City" || e.sourceLocalTime !== "16:00" ||
+      norm(e.breeding) !== "marco garfias" || e.cattleCount !== 4 ||
+      names.length !== 4 || names[0] !== "abraham guerrero" ||
+      !["currito de ojuelos", "curro de ojuelos"].includes(names[1]) ||
+      names[2] !== "gonzalo macias" || names[3] !== "homero gonzalez" ||
+      String(e.plaza ?? "").trim() || String(e.venue ?? "").trim() ||
+      e.fieldSources?.plaza || e.fieldSources?.venue) return 0;
+  e.plaza = "Plaza de Toros Rodolfo Gaona";
+  e.fieldSources = {...e.fieldSources,
+    plaza:"https://www.xn--tupeatv-7za.com/2026/12/gonzalo-macias-homero-gonzalez-abraham.html"};
   return 1;
 }
