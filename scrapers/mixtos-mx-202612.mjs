@@ -24,7 +24,7 @@ export function applyVerifiedMixedDecember(events, todayKey) {
     e.type = "Corrida mixta";
     changed++;
   }
-  return changed + preserveConfirmedMexicoAgendaRows(events, todayKey);
+  return changed + preserveConfirmedMexicoAgendaRows(events, todayKey) + preserveVerifiedChristmasMexico(events, todayKey);
 }
 
 // Carteles contrastados: dos fechas e identidades distintas, sin cambios globales.
@@ -68,6 +68,60 @@ function preserveConfirmedMexicoAgendaRows(events, todayKey) {
     if (e.cattleCount==null&&!e.fieldSources?.cattleCount) { e.cattleCount=s.count; hints.cattleCount=s.source; }
     if(!Object.keys(hints).length) continue;
     e.fieldSources={...e.fieldSources,...hints};
+    changed++;
+  }
+  return changed;
+}
+
+// Detalles de los carteles de Navidad confirmados para la Agenda, no para Resultado.
+const christmas = [
+  {place:"espita (yucatan) mexico", ids:["altoromexico-261988804d07ac","mundotoro-678e62d6690f8e"],
+    herd:"jose garfias", time:"16:30", zone:"America/Merida",
+    roster:["antonio garcia el chihuahua","jussef hernandez medina","erik argaez"],
+    type:"Festejo mixto", plaza:"Plaza de toros de tablado",
+    source:"https://www.altoromexico.com/?acc=noticiad&id=53235"},
+  {place:"jalpa (zacatecas) mexico", ids:["altoromexico-75cf90862035d9","mundotoro-fecc18613363b3"],
+    herd:"monte caldera", time:"16:30", zone:"America/Mexico_City",
+    roster:["emiliano gamero","leo valadez","miriam cabas"],
+    plaza:"Plaza de Toros José Rodríguez Elías", cattleCount:6,
+    source:"https://guarismodelocho.com/anuncian-corridas-para-la-feria-de-jalpa-a-darse-el-25-de-diciembre-y-1-de-enero/"},
+  {place:"uriangato (guanajuato) mexico", ids:["altoromexico-cf851edb24737e","mundotoro-33869e6a7db896"],
+    herd:"san miguel de mimiahuapam", time:"16:30", zone:"America/Mexico_City",
+    roster:["guillermo hermoso de mendoza","luis david adame","isaac fonseca"],
+    type:"Corrida mixta", plaza:"Plaza de Toros San Miguel",
+    source:"https://www.altoromexico.com/index.php?acc=noticiad&id=53226"},
+];
+export function preserveVerifiedChristmasMexico(events, todayKey) {
+  const date = "2026-12-25";
+  if (!todayKey || date < todayKey) return 0;
+  let changed = 0;
+  for (const r of christmas) {
+    const matches = events.filter(e => r.ids.includes(e?.id) ||
+      ((e?.sourceLocalDate || e?.date) === date && norm(e?.location) === r.place));
+    if (matches.length !== 1) continue;
+    const [e] = matches;
+    const roster = (Array.isArray(e.participants) ? e.participants : []).map(norm).sort().join("|");
+    if (!r.ids.includes(e.id) || (e.sourceLocalDate || e.date) !== date ||
+        norm(e.location) !== r.place || e.status !== "confirmed" ||
+        e.contentType !== "festejo" || e.deferred ||
+        !["corrida de toros","corrida mixta","festejo mixto"].includes(norm(e.type)) ||
+        norm(e.breeding) !== r.herd || e.sourceLocalTime !== r.time ||
+        e.sourceTimeZone !== r.zone || roster !== [...r.roster].sort().join("|")) continue;
+    const fields = {};
+    if (r.type && norm(e.type) === "corrida de toros") {
+      e.type = r.type;
+      fields.type = r.source;
+    }
+    if (!String(e.plaza ?? "").trim() && !e.fieldSources?.plaza) {
+      e.plaza = r.plaza;
+      fields.plaza = r.source;
+    }
+    if (r.cattleCount && e.cattleCount == null && !e.fieldSources?.cattleCount) {
+      e.cattleCount = r.cattleCount;
+      fields.cattleCount = r.source;
+    }
+    if (!Object.keys(fields).length) continue;
+    e.fieldSources = {...e.fieldSources,...fields};
     changed++;
   }
   return changed;
