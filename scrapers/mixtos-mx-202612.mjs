@@ -26,7 +26,7 @@ export function applyVerifiedMixedDecember(events, todayKey) {
   }
   return changed + preserveConfirmedMexicoAgendaRows(events, todayKey) + preserveVerifiedChristmasMexico(events, todayKey)
     + preserveVerifiedApizacoVenue(events, todayKey) + preserveVerifiedTlaltenango(events, todayKey) + preserveVerifiedXitejeVenue(events, todayKey)
-    + preserveVerifiedVillaDeReyesVenue(events, todayKey);
+    + preserveVerifiedVillaDeReyesVenue(events, todayKey) + preserveVerifiedSeybaplayaVenue(events, todayKey);
 }
 
 // Carteles contrastados: dos fechas e identidades distintas, sin cambios globales.
@@ -252,5 +252,31 @@ export function preserveVerifiedVillaDeReyesVenue(events, todayKey) {
   e.plaza = "Plaza de Toros Rodolfo Gaona";
   e.fieldSources = {...e.fieldSources,
     plaza:"https://www.xn--tupeatv-7za.com/2026/12/gonzalo-macias-homero-gonzalez-abraham.html"};
+  return 1;
+}
+
+// La plaza figura en el cartel de Unión de Palqueros y Promotora Peninsular.
+export function preserveVerifiedSeybaplayaVenue(events, todayKey) {
+  const date = "2026-12-27";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(todayKey ?? "") || date < todayKey) return 0;
+  const id = "seybaplaya-2026-12-27-cartel";
+  const place = "seybaplaya (campeche) mexico";
+  const hits = events.filter(e => e?.id === id ||
+    ((e?.sourceLocalDate || e?.date) === date && norm(e?.location) === place));
+  if (hits.length !== 1) return 0;
+  const [e] = hits;
+  const names = Array.isArray(e.participants) ? e.participants.map(norm).sort() : [];
+  if (e.id !== id || (e.sourceLocalDate || e.date) !== date || norm(e.location) !== place ||
+      e.status !== "confirmed" || e.deferred || e.contentType !== "festejo" ||
+      !["festejo mixto", "corrida mixta"].includes(norm(e.type)) ||
+      e.sourceTimeZone !== "America/Merida" || e.sourceLocalTime !== "16:30" ||
+      norm(e.breeding) !== "san marcos" || e.cattleCount !== 4 ||
+      names.length !== 2 || names[0] !== "emiliano gamero" ||
+      names[1] !== "oscar rodriguez «el sevillano»" ||
+      String(e.plaza ?? "").trim() || String(e.venue ?? "").trim() ||
+      e.fieldSources?.plaza || e.fieldSources?.venue) return 0;
+  e.plaza = "Plaza Seybaplaya";
+  e.fieldSources = {...e.fieldSources,
+    plaza:"https://www.peninsulataurina.com/2026/11/seybaplaya-anuncia-una-corrida-mixta.html"};
   return 1;
 }
