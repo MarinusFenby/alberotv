@@ -544,7 +544,8 @@ const VERIFIED_GRANA_Y_ORO = [
 
 const VERIFIED_GRANA_Y_ORO_SALAMANCA = [
   // La 8 Salamanca: bloques fechados de la guía oficial, no una recurrencia.
-  ...[["2026-12-19", "15:25", "16:30"], ["2026-12-20", "00:05", "01:10"], ["2026-12-20", "21:25", "22:30"]].map(([date, time, end]) => ({
+  ...[["2026-12-19", "15:25", "16:30"], ["2026-12-20", "00:05", "01:10"], ["2026-12-20", "21:25", "22:30"],
+       ["2026-12-27", "00:00", "01:05"], ["2026-12-28", "10:30", "11:20"]].map(([date, time, end]) => ({
     id: `cyltv-la8-salamanca-grana-y-oro-${date}-${time.replace(":", "")}`,
     title: "Grana y Oro", date, time, source: "CyLTV",
     type: "Programa taurino", contentType: "programa", location: "Televisión",
@@ -4354,10 +4355,11 @@ async function main() {
     console.warn("Algún cartel verificado de enero requiere revisión; se conserva el dato de la fuente.");
   }
   mergeStats.added += projectVerifiedGranaYOro(merged, todayKey);
-  mergeStats.added += projectVerifiedGranaYOroSalamanca(merged, todayKey);
   setVerifiedExtremaduraDec20(merged, todayKey);
   mergeStats.added += projectVerifiedCmmDec19And20(merged, todayKey);
   mergeStats.added += projectVerifiedChristmasWeekendTV(merged, todayKey);
+  // Preserve the published evening pass before projecting the midnight repeat.
+  mergeStats.added += projectVerifiedGranaYOroSalamanca(merged, todayKey);
   mergeStats.added += projectVerifiedLurinCartels(merged, todayKey);
   mergeStats.added += projectVerifiedDolarCartel(merged, todayKey);
   mergeStats.added += projectVerifiedMalaguetaTribute(merged, todayKey);
