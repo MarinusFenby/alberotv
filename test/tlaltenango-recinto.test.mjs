@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {preserveVerifiedTlaltenango as apply} from "../scrapers/mixtos-mx-202612.mjs";
+import {preserveVerifiedTlaltenango as apply, preserveVerifiedTlaltenangoLivestock as livestock} from "../scrapers/mixtos-mx-202612.mjs";
 const base = {status:"confirmed", contentType:"festejo", location:"Tlaltenango (Zacatecas) México",
   sourceLocalTime:"16:30", sourceTimeZone:"America/Mexico_City", type:"Corrida de toros",
   fieldSources:{localTime:"otra fuente"}};
@@ -35,4 +35,31 @@ test("Tlaltenango: preserva horario, plaza con valor nuevo y evita fichas incomp
   }
   assert.equal(apply([structuredClone(dec)],"2026-12-28"),0);
   assert.equal(apply([structuredClone(dec),{...dec,id:"otro"}],today),0);
+});
+
+const established = {...dec,type:"Corrida mixta",plaza:"Plaza de Toros Julián Llaguno"};
+const release = "https://www.xn--tupeatv-7za.com/2026/12/casa-toreros-presenta-los-carteles.html?m=0";
+
+test("Tlaltenango: cartel del 27 completa solo ganadería y los seis ejemplares anunciados en ambos IDs", () => {
+  for (const id of [dec.id,"mundotoro-5fb8699490f9a8"]) {
+    const rows = structuredClone([{...established,id},jan]);
+    assert.equal(livestock(rows,today),1);
+    assert.deepEqual(rows,[{...established,id,breeding:"Pozohondo",cattleCount:6,
+      fieldSources:{...base.fieldSources,breeding:release,cattleCount:release}},jan]);
+    assert.equal(livestock(rows,today),0);
+  }
+});
+test("Tlaltenango: no sobrescribe otra evidencia ni aplica a un duplicado, fecha u hora distinta", () => {
+  for (const rows of [[{...established,breeding:"Otra ganadería"}],
+    [{...established,fieldSources:{breeding:"otra fuente"}}],[{...established,sourceLocalTime:"17:00"}],
+    [{...established,sourceLocalDate:"2027-01-03"}],[{...established,status:"cancelled"}],
+    [established,{...established,id:"otra ficha"}]]) {
+    const copy=structuredClone(rows);
+    assert.equal(livestock(copy,today),0);
+    assert.deepEqual(copy,rows);
+  }
+  const row=structuredClone({...established,cattleCount:5,fieldSources:{...base.fieldSources,cattleCount:"otro cartel"}});
+  assert.equal(livestock([row],today),1);
+  assert.equal(row.cattleCount,5);
+  assert.equal(row.fieldSources.cattleCount,"otro cartel");
 });
