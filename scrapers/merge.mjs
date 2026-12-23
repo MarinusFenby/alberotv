@@ -1316,7 +1316,7 @@ export function preserveVerifiedCosioFormat(events, todayKey) {
 // Carteles de fin de año: completar únicamente los campos documentados.
 export function fillVerifiedHolidayCardDetails(events, todayKey) {
   if (!todayKey) return 0;
-  const fieldsFor = (date, ids, place) => {
+  const fieldsFor = (date, ids, place, timeZone = "America/Mexico_City") => {
     if (date < todayKey) return null;
     const matches = events.filter(row => ids.includes(row?.id) ||
       ((row?.sourceLocalDate || row?.date) === date && row?.contentType === "festejo" &&
@@ -1325,7 +1325,7 @@ export function fillVerifiedHolidayCardDetails(events, todayKey) {
     const [row] = matches;
     if (!ids.includes(row.id) || row.date !== date || (row.sourceLocalDate || row.date) !== date ||
         row.contentType !== "festejo" || row.status !== "confirmed" || row.deferred ||
-        row.sourceTimeZone !== "America/Mexico_City" || normalizeText(row.location || "") !== place) return null;
+        row.sourceTimeZone !== timeZone || normalizeText(row.location || "") !== place) return null;
     return row;
   };
   const setFields = (row, values, source) => {
@@ -1367,6 +1367,17 @@ export function fillVerifiedHolidayCardDetails(events, todayKey) {
       (!tepeapulco.venue || ["plaza de toros san marcos", "monumental arena san marcos"].includes(normalizeText(tepeapulco.venue)))) {
     count += setFields(tepeapulco, {plaza: "Plaza de Toros San Marcos"},
       "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/");
+  }
+  const espita = fieldsFor("2026-12-25", ["altoromexico-261988804d07ac", "mundotoro-678e62d6690f8e"],
+    "espita yucatan mexico", "America/Merida");
+  if (espita && espita.sourceLocalTime === "16:30" &&
+      ["festejo mixto", "corrida mixta"].includes(normalizeText(espita.type || "")) &&
+      normalizeText(espita.breeding || "") === "jose garfias" && espita.cattleCount == null &&
+      !espita.fieldSources?.cattleCount && Array.isArray(espita.participants) &&
+      espita.participants.map(normalizeText).sort().join("|") ===
+        "antonio garcia el chihuahua|erik argaez|jussef hernandez medina") {
+    count += setFields(espita, {cattleCount: 5},
+      "https://www.peninsulataurina.com/2026/12/espita-presenta-su-corrida-navidena.html");
   }
   return count;
 }

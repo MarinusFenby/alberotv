@@ -81,3 +81,26 @@ test("San Marcos: no modifica fichas duplicadas, aplazadas, con otro cartel, hor
   }
   assert.equal(apply([structuredClone(tepeapulco)],"2027-01-10"),0);
 });
+
+const espita = {...base,id:"altoromexico-261988804d07ac",date:"2026-12-25",sourceLocalDate:"2026-12-25",
+  sourceLocalTime:"16:30",sourceTimeZone:"America/Merida",location:"Espita (Yucatán) México",type:"Festejo mixto",
+  breeding:"José Garfias",participants:["Antonio García El Chihuahua","Jussef Hernández Medina","Erik Argáez"]};
+test("Espita: añade los cuatro toros y el novillo anunciados como total, en ambos IDs", () => {
+  for (const id of [espita.id,"mundotoro-678e62d6690f8e"]) {
+    const row = structuredClone({...espita,id});
+    assert.equal(apply([row],day),1);
+    assert.deepEqual(row,{...espita,id,cattleCount:5,fieldSources:{...espita.fieldSources,
+      cattleCount:"https://www.peninsulataurina.com/2026/12/espita-presenta-su-corrida-navidena.html"}});
+    assert.equal(apply([row],day),0);
+  }
+});
+test("Espita: respeta otro cartel, un recuento vigente y duplicados", () => {
+  for (const rows of [[espita,{...espita,id:"otro"}],[{...espita,cattleCount:4}],
+    [{...espita,participants:["Otro"]}],[{...espita,breeding:"Marco Garfias"}],
+    [{...espita,sourceTimeZone:"Asia/Dubai"}],[{...espita,status:"cancelled"}],
+    [{...espita,fieldSources:{cattleCount:"otra fuente"}}]]) {
+    const copy = structuredClone(rows);
+    assert.equal(apply(copy,day),0);
+    assert.deepEqual(copy,rows);
+  }
+});
