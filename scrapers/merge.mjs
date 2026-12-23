@@ -1312,6 +1312,52 @@ export function preserveVerifiedCosioFormat(events, todayKey) {
   return 1;
 }
 
+// Carteles de fin de año: completar únicamente los campos documentados.
+export function fillVerifiedHolidayCardDetails(events, todayKey) {
+  if (!todayKey) return 0;
+  const fieldsFor = (date, ids, place) => {
+    if (date < todayKey) return null;
+    const matches = events.filter(row => ids.includes(row?.id) ||
+      ((row?.sourceLocalDate || row?.date) === date && row?.contentType === "festejo" &&
+        normalizeText(row.location || "") === place));
+    if (matches.length !== 1) return null;
+    const [row] = matches;
+    if (!ids.includes(row.id) || row.date !== date || (row.sourceLocalDate || row.date) !== date ||
+        row.contentType !== "festejo" || row.status !== "confirmed" || row.deferred ||
+        row.sourceTimeZone !== "America/Mexico_City" || normalizeText(row.location || "") !== place) return null;
+    return row;
+  };
+  const setFields = (row, values, source) => {
+    if (!Object.keys(values).length) return 0;
+    Object.assign(row, values);
+    row.fieldSources = {...row.fieldSources, ...Object.fromEntries(Object.keys(values).map(key => [key, source]))};
+    return 1;
+  };
+  let count = 0;
+  const fabrica = fieldsFor("2026-12-26", ["altoromexico-24b277d8421718", "mundotoro-d155640a83a8ef"],
+    "fabrica maria estado de mexico mexico");
+  if (fabrica && ["corrida de toros", "corrida mixta", "festejo mixto"].includes(normalizeText(fabrica.type || "")) &&
+      normalizeText(fabrica.breeding || "") === "la estancia" && Array.isArray(fabrica.participants) &&
+      fabrica.participants.map(normalizeText).sort().join("|") === "emiliano gamero|jesus sosa|juan pablo sanchez") {
+    const values = {};
+    if (normalizeText(fabrica.type) === "corrida de toros") values.type = "Corrida mixta";
+    if (!fabrica.plaza && !fabrica.fieldSources?.plaza &&
+        (!fabrica.venue || normalizeText(fabrica.venue) === "plaza de toros silverio perez")) {
+      values.plaza = "Plaza de Toros Silverio Pérez";
+    }
+    if (fabrica.cattleCount == null && !fabrica.fieldSources?.cattleCount) values.cattleCount = 6;
+    count += setFields(fabrica, values, "https://www.altoromexico.com/?acc=noticiad&id=53137");
+  }
+  const sanMiguel = fieldsFor("2026-12-31", ["altoromexico-13f42975203fbd", "mundotoro-0117779961c7b6"],
+    "san miguel de allende guanajuato mexico");
+  if (sanMiguel && sanMiguel.sourceLocalTime === "17:00" && !sanMiguel.plaza &&
+      !sanMiguel.fieldSources?.plaza && (!sanMiguel.venue || normalizeText(sanMiguel.venue) === "plaza de toros oriente")) {
+    count += setFields(sanMiguel, {plaza: "Plaza de Toros Oriente"},
+      "https://www.santisticket.com.mx/eventos/tradicional-corrida-de-fin-de-anio-173df");
+  }
+  return count;
+}
+
 // Encierro anunciado por Forja Taurina: no es orden de lidia ni cuadrillas.
 export function preserveVerifiedApanDec20Details(events, todayKey) {
   const date = "2026-12-20";
@@ -4488,6 +4534,7 @@ async function main() {
   // Ajuste de presentación de Agenda, no reescritura de los datos de archivo.
   omitKnownCollectiveFromMexicoAgenda(merged);
   applyVerifiedMixedDecember(merged, todayKey);
+  fillVerifiedHolidayCardDetails(merged, getDateKeyInTimeZone(new Date(), "America/Mexico_City"));
 
   await Promise.all([
     fs.writeFile(

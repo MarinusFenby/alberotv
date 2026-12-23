@@ -1,0 +1,55 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { fillVerifiedHolidayCardDetails as apply } from "../scrapers/merge.mjs";
+
+const day = "2026-12-22";
+const base = {date:"2026-12-26", sourceLocalDate:"2026-12-26", sourceLocalTime:"16:30",
+  sourceTimeZone:"America/Mexico_City", type:"Corrida de toros", contentType:"festejo", status:"confirmed",
+  id:"altoromexico-24b277d8421718", location:"Fábrica María (Estado de México) México",
+  participants:["Emiliano Gamero","Juan Pablo Sánchez","Jesús Sosa"], breeding:"La Estancia",
+  fieldSources:{localTime:"fuente de hora"}};
+const san = {...base, date:"2026-12-31", sourceLocalDate:"2026-12-31", sourceLocalTime:"17:00",
+  id:"altoromexico-13f42975203fbd", location:"San Miguel de Allende (Guanajuato) México",
+  participants:["Diego San Román"], breeding:"Rancho Seco"};
+
+test("completa modalidades y campos de Fábrica María en los dos IDs sin tocar cronología", () => {
+  for (const id of [base.id,"mundotoro-d155640a83a8ef"]) for (const sourceLocalTime of ["16:00","16:30"]) {
+    const row = structuredClone({...base,id,sourceLocalTime});
+    const historic = {...structuredClone(base),id:"mundotoro-e9a1ea459ea7f4",date:"2026-11-26", sourceLocalDate:"2026-11-26",sourceLocalTime:null};
+    const before = structuredClone(historic);
+    const rows = [historic,row];
+    assert.equal(apply(rows,day),1);
+    assert.equal(rows.length,2);
+    assert.deepEqual(historic,before);
+    const source = "https://www.altoromexico.com/?acc=noticiad&id=53137";
+    assert.deepEqual(row,{...base,id,sourceLocalTime,type:"Corrida mixta",cattleCount:6,plaza:"Plaza de Toros Silverio Pérez",
+      fieldSources:{...base.fieldSources,type:source,cattleCount:source,plaza:source}});
+    assert.equal(apply(rows,day),0);
+  }
+});
+
+test("recinto de San Miguel sin decidir participantes o lote y sin alterar la hora", () => {
+  for (const id of [san.id,"mundotoro-0117779961c7b6"]) {
+    const row = structuredClone({...san,id});
+    assert.equal(apply([row],day),1);
+    assert.deepEqual(row,{...san,id,plaza:"Plaza de Toros Oriente",fieldSources:{...san.fieldSources,
+      plaza:"https://www.santisticket.com.mx/eventos/tradicional-corrida-de-fin-de-anio-173df"}});
+    assert.equal(apply([row],day),0);
+  }
+});
+
+test("no altera otra fecha, cartel, estado, IDs duplicados, ni recuento o recinto existentes", () => {
+  for (const row of [{...base,date:"2026-11-26"}, {...base,participants:["Otro"]}, {...base,status:"postponed"},
+    {...base,breeding:"Otra ganadería"}, {...san,sourceLocalTime:"16:00"}, {...san,plaza:"Otro recinto"}]) {
+    const before = structuredClone(row);
+    assert.equal(apply([row],day),0);
+    assert.deepEqual(row,before);
+  }
+  const dupe = [structuredClone(base), {...structuredClone(base),id:"otro"}];
+  assert.equal(apply(dupe,day),0);
+  assert.equal(apply([structuredClone(base), structuredClone(san)],"2027-01-01"),0);
+  const row = {...structuredClone(base),plaza:"Otro recinto",cattleCount:4};
+  assert.equal(apply([row],day),1);
+  assert.equal(row.plaza,"Otro recinto");
+  assert.equal(row.cattleCount,4);
+});
