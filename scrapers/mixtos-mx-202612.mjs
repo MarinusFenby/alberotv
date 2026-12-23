@@ -26,6 +26,7 @@ export function applyVerifiedMixedDecember(events, todayKey) {
   }
   return changed + preserveConfirmedMexicoAgendaRows(events, todayKey) + preserveVerifiedChristmasMexico(events, todayKey)
     + preserveVerifiedApizacoVenue(events, todayKey) + preserveVerifiedTlaltenango(events, todayKey) + preserveVerifiedXitejeVenue(events, todayKey)
+    + preserveVerifiedTlaltenangoLivestock(events, todayKey)
     + preserveVerifiedVillaDeReyesVenue(events, todayKey) + preserveVerifiedSeybaplayaVenue(events, todayKey);
 }
 
@@ -205,6 +206,41 @@ export function preserveVerifiedTlaltenango(events, todayKey) {
     changed++;
   }
   return changed;
+}
+
+// Cartel posterior de Casa Toreros: seis ejemplares anunciados, no orden ni reparto.
+const tlaltenangoLivestockSource = "https://www.xn--tupeatv-7za.com/2026/12/casa-toreros-presenta-los-carteles.html?m=0";
+export function preserveVerifiedTlaltenangoLivestock(events, todayKey) {
+  const {date, ids, roster} = tlaltenangoCards[0];
+  const place = "tlaltenango (zacatecas) mexico";
+  if (!todayKey || date < todayKey) return 0;
+  const matches = events.filter(e => ids.includes(e?.id) ||
+    ((e?.sourceLocalDate || e?.date) === date && norm(e?.location) === place));
+  if (matches.length !== 1) return 0;
+  const [e] = matches;
+  const names = Array.isArray(e.participants) ? e.participants.map(norm) : [];
+  if (!ids.includes(e.id) || e.date !== date || (e.sourceLocalDate || e.date) !== date ||
+      norm(e.location) !== place || e.status !== "confirmed" || e.deferred ||
+      e.contentType !== "festejo" || norm(e.type) !== "corrida mixta" ||
+      e.sourceTimeZone !== "America/Mexico_City" || e.sourceLocalTime !== "16:30" ||
+      norm(e.plaza) !== "plaza de toros julian llaguno" ||
+      names.length !== roster.length || !roster.every(name => names.includes(name))) return 0;
+  const announced = norm(e.breeding);
+  const placeholder = ["", "por designar", "ganaderia por designar"].includes(announced);
+  const same = ["pozohondo", "pozo hondo"].includes(announced);
+  if (!same && (!placeholder || e.fieldSources?.breeding)) return 0;
+  const fields = {};
+  if (placeholder) {
+    e.breeding = "Pozohondo";
+    fields.breeding = tlaltenangoLivestockSource;
+  }
+  if (e.cattleCount == null && !e.fieldSources?.cattleCount) {
+    e.cattleCount = 6;
+    fields.cattleCount = tlaltenangoLivestockSource;
+  }
+  if (!Object.keys(fields).length) return 0;
+  e.fieldSources = {...e.fieldSources, ...fields};
+  return 1;
 }
 
 // Recinto comunicado por el Comité Taurino para la corrida navideña existente.
