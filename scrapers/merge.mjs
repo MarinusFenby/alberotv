@@ -1356,6 +1356,18 @@ export function fillVerifiedHolidayCardDetails(events, todayKey) {
     count += setFields(sanMiguel, {plaza: "Plaza de Toros Oriente"},
       "https://www.santisticket.com.mx/eventos/tradicional-corrida-de-fin-de-anio-173df");
   }
+  const tepeapulco = fieldsFor("2027-01-09", ["altoromexico-25220c94a607f9", "tepeapulco-2027-01-09-corrida-mixta"],
+    "tepeapulco hidalgo mexico");
+  if (tepeapulco && tepeapulco.sourceLocalTime === "16:00" &&
+      ["festejo mixto", "corrida mixta"].includes(normalizeText(tepeapulco.type || "")) &&
+      Array.isArray(tepeapulco.participants) &&
+      tepeapulco.participants.map(normalizeText).sort().join("|") ===
+        "guillermo hermoso de mendoza|luis gallardo|uriel moreno el zapata" &&
+      !tepeapulco.plaza && !tepeapulco.fieldSources?.plaza &&
+      (!tepeapulco.venue || ["plaza de toros san marcos", "monumental arena san marcos"].includes(normalizeText(tepeapulco.venue)))) {
+    count += setFields(tepeapulco, {plaza: "Plaza de Toros San Marcos"},
+      "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/");
+  }
   return count;
 }
 
