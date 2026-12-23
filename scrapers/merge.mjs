@@ -1,5 +1,6 @@
 import { projectAireArsouillos2027 } from "./aire-arsouillos-2027.mjs";
 import { projectMagescq2027 } from "./magescq-2027.mjs";
+import { projectPrimaveraEspana2027 } from "./primavera-espana-2027.mjs";
 import { projectMadridHispanidad2027 } from "./madrid-hispanidad-2027.mjs";
 import { restoreVerifiedChristmasCounts } from "./christmas-mx-verified-counts.mjs";
 import { setVerifiedExtremaduraDec20, shouldSkipExtremaduraDec20Raw } from "./extremadura-20261220.mjs";
@@ -4397,6 +4398,7 @@ async function main() {
   mergeStats.added += projectMadridHispanidad2027(merged, todayKey);
   mergeStats.added += projectAireArsouillos2027(merged, todayKey);
   mergeStats.added += projectMagescq2027(merged, todayKey);
+  mergeStats.added += projectPrimaveraEspana2027(merged, todayKey);
   mergeStats.added += projectParlaRecortes(merged, todayKey);
   mergeStats.added += projectVerifiedTimucuy(merged, todayKey);
   sortEvents(merged);
