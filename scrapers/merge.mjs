@@ -1682,7 +1682,10 @@ export function projectVerifiedPeninsulaWinterCards(events, todayKey) {
       "2026/12/peto-anuncia-un-cartel-de-rejones.html"],
     ["peto", "2027-01-03", "17:00", "Peto (Yucatán) México", "Plaza de Toros Rosa Yolanda",
       "Corrida mixta", ["André Lagravere «El Galo»", "Miriam Cabas"], "Quiriceo y Guayabé", 4,
-      "2026/10/anuncian-corrida-mixta-en-peto.html"]
+      "2026/10/anuncian-corrida-mixta-en-peto.html"],
+    ["temax", "2027-01-25", "16:00", "Temax (Yucatán) México", "Plaza de Toros Artesanal",
+      "Corrida de toros", ["André Lagravere «El Galo»", "Alejandro Adame"], "San Salvador", 4,
+      "2026/12/anuncian-corrida-de-banderilleros-en.html"]
   ];
   let added = 0;
   for (const [place, date, hour, location, plaza, type, participants, breeding, cattleCount, path] of cards) {
