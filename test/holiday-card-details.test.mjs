@@ -53,3 +53,31 @@ test("no altera otra fecha, cartel, estado, IDs duplicados, ni recuento o recint
   assert.equal(row.plaza,"Otro recinto");
   assert.equal(row.cattleCount,4);
 });
+
+const tepeapulco = {...base, date:"2027-01-09", sourceLocalDate:"2027-01-09",
+  sourceLocalTime:"16:00", id:"altoromexico-25220c94a607f9", location:"Tepeapulco (Hidalgo) México",
+  participants:["Guillermo Hermoso de Mendoza","Uriel Moreno El Zapata","Luis Gallardo"],
+  type:"Festejo mixto", breeding:"Rancho Seco, Enrique Fraga", cattleCount:6};
+test("San Marcos: completa exclusivamente recinto y fuente en las dos identidades públicas", () => {
+  for (const id of [tepeapulco.id,"tepeapulco-2027-01-09-corrida-mixta"]) {
+    const row = structuredClone({...tepeapulco,id});
+    const other = structuredClone({...tepeapulco,id:"other",date:"2027-01-10",sourceLocalDate:"2027-01-10"});
+    const priorOther = structuredClone(other);
+    assert.equal(apply([row,other],day),1);
+    assert.deepEqual(row,{...tepeapulco,id,plaza:"Plaza de Toros San Marcos",fieldSources:{
+      ...tepeapulco.fieldSources,plaza:"https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/"}});
+    assert.deepEqual(other,priorOther);
+    assert.equal(apply([row,other],day),0);
+  }
+});
+test("San Marcos: no modifica fichas duplicadas, aplazadas, con otro cartel, hora o recinto", () => {
+  for (const rows of [[tepeapulco,{...tepeapulco,id:"otro"}], [{...tepeapulco,deferred:true}],
+    [{...tepeapulco,participants:["Otro"]}], [{...tepeapulco,sourceLocalTime:"17:00"}],
+    [{...tepeapulco,venue:"Otra plaza"}], [{...tepeapulco,plaza:"Otra plaza"}],
+    [{...tepeapulco,fieldSources:{plaza:"otra fuente"}}]]) {
+    const copy = structuredClone(rows);
+    assert.equal(apply(copy,day),0);
+    assert.deepEqual(copy,rows);
+  }
+  assert.equal(apply([structuredClone(tepeapulco)],"2027-01-10"),0);
+});
