@@ -11,6 +11,7 @@ import { projectBayonneAtlantique2027, projectBayonneJuly2027 } from "./bayonne-
 import { projectMalaguetaDates2027 } from "./malagueta-fechas-2027.mjs";
 import { projectParlaRecortes } from "./parla-recortes-20261219.mjs";
 import { projectVerifiedTimucuy } from "./timucuy-20270103.mjs";
+import { projectVerifiedPeruJanuary2027 } from "./peru-enero-2027.mjs";
 import { projectVerifiedAtvDocumentary } from "./documental-atv-20261220.mjs";
 import { projectVerifiedWeekendTV } from "./tv-taurina-20261213.mjs";
 import { projectVerifiedSpring2027 } from "./primavera-carteles-2027.mjs";
@@ -4429,6 +4430,7 @@ async function main() {
   mergeStats.added += projectPrimaveraEspana2027(merged, todayKey);
   mergeStats.added += projectParlaRecortes(merged, todayKey);
   mergeStats.added += projectVerifiedTimucuy(merged, todayKey);
+  mergeStats.added += projectVerifiedPeruJanuary2027(merged, getDateKeyInTimeZone(new Date(), "America/Lima"));
   sortEvents(merged);
 
   const programCount =
