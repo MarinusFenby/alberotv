@@ -14,7 +14,9 @@ test('dos fichas exactas conservan horarios, identidades y el resto del día',()
  const expected={...ti,type:'Corrida mixta',plaza:'Lienzo Charro Sabino Barrera',cattleCount:4};
  const {fieldSources,...actual}=rows[0];assert.deepEqual(actual,expected);
  assert.ok(Object.values(fieldSources).every(x=>x.endsWith('53308')));
- assert.deepEqual(rows[1],{...j,participants:j.participants.slice(0,3)});
+ const {fieldSources:jalpaSources,...jalpa}=rows[1];
+ assert.deepEqual(jalpa,{...j,participants:j.participants.slice(0,3),plaza:'Plaza de Toros José Rodríguez Elías',cattleCount:7});
+ assert.ok(Object.values(jalpaSources).every(x=>x.endsWith('53101')));
  assert.deepEqual(rows[2],control);assert.equal(apply(rows,'2026-12-22'),0);
 });
 test('no editar duplicados, cambios de cartel/horario/ganadería, conflictos ni históricos',()=>{
