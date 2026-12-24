@@ -41,7 +41,7 @@ function preserveConfirmedMexicoAgendaRows(events, todayKey) {
     {date:"2027-01-01",place:"jalpa (zacatecas) mexico",
       ids:["mundotoro-0942a9a058e43f","altoromexico-2ac5efb2387dcc"],time:"16:30",herd:"jose julian llaguno",
       roster:["antonio ferrera","antonio romero","luis david adame","recortadores mexicanos"],guest:true,count:7,
-      source:"https://www.altoromexico.com/index.php?acc=noticiad&id=53101"},
+      placeName:"Plaza de Toros José Rodríguez Elías",source:"https://www.altoromexico.com/index.php?acc=noticiad&id=53101"},
   ];
   let changed=0;
   for(const s of specs) {
@@ -56,10 +56,16 @@ function preserveConfirmedMexicoAgendaRows(events, todayKey) {
         !Array.isArray(names)||(e.cattleCount!=null&&e.cattleCount!==s.count)) continue;
     if(s.guest) {
       if(norm(e.type)!=="corrida de toros"||e.collectiveParticipants!=null||
-         names.length!==4||names[0]!==s.roster[0]||names[1]!==s.roster[1]||
-         !["luis david","luis david adame"].includes(names[2])||names[3]!==s.roster[3]) continue;
-      e.participants=e.participants.slice(0,3);
-      changed++;
+         ![3,4].includes(names.length)||names[0]!==s.roster[0]||names[1]!==s.roster[1]||
+         !["luis david","luis david adame"].includes(names[2])||
+         (names.length===4&&names[3]!==s.roster[3])) continue;
+      const hints={};
+      const guestRemoved=names.length===4;
+      if (guestRemoved) e.participants=e.participants.slice(0,3);
+      if (!e.plaza&&!e.fieldSources?.plaza) { e.plaza=s.placeName; hints.plaza=s.source; }
+      if (e.cattleCount==null&&!e.fieldSources?.cattleCount) { e.cattleCount=s.count; hints.cattleCount=s.source; }
+      if (Object.keys(hints).length) e.fieldSources={...e.fieldSources,...hints};
+      if (guestRemoved||Object.keys(hints).length) changed++;
       continue;
     }
     if(names.length!==4||!s.roster.every(n=>names.includes(n))||
