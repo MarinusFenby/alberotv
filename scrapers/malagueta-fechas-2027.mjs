@@ -1,6 +1,20 @@
 const source = "Plaza de Toros de La Malagueta";
 const sourceUrl = "https://plazatorosmalaga.es/temporada-2027/";
 const location = "Málaga (La Malagueta)";
+const breedingSource = "https://www.latierradeltoro.es/tauroemocion-ganaderias-malaga-2027/226402/";
+const announcedBreeding = {
+  "2027-03-27": "Jandilla",
+  "2027-08-08": "Fermín Bohórquez",
+  // Registered APE name: the short press name is split on "y" by some clients.
+  "2027-08-15": "Herederos de D. Ángel Sánchez Sánchez"
+};
+
+function fillAnnouncedBreeding(row, breeding) {
+  if (!breeding || String(row.breeding ?? "").trim()) return;
+  row.breeding = breeding;
+  row.fieldSources = {...row.fieldSources, breeding: breedingSource};
+}
+
 const dateTypes = [
   ["2027-03-27", "corrida-picassiana", "Corrida de toros", "Corrida de toros Picassiana"],
   ["2027-08-07", "recortes", "Recortes", "Concurso Nacional de Recortadores"],
@@ -29,11 +43,21 @@ export function projectMalaguetaDates2027(events, todayKey) {
   let added = 0;
   for (const [date, slug, type, title] of dateTypes) {
     const id = `malagueta-${date}-${slug}`;
-    if (date < todayKey || events.some(row => row.id === id || (
+    if (date < todayKey) continue;
+    const matches = events.filter(row => row.id === id);
+    if (matches.length) {
+      const row = matches[0];
+      if (matches.length === 1 && (row.sourceLocalDate || row.date) === date &&
+          row.type === type && row.contentType === "festejo" && isSamePlace(row)) {
+        fillAnnouncedBreeding(row, announcedBreeding[date]);
+      }
+      continue;
+    }
+    if (events.some(row => (
       (row.sourceLocalDate || row.date) === date &&
       row.contentType !== "programa" && isSamePlace(row)
     ))) continue;
-    events.push({
+    const row = {
       id, date, time: null, location, plaza: "Plaza de Toros de La Malagueta",
       country: "España", name: title, title, type, contentType: "festejo",
       image: null, breeding: "", participants: [], deferred: false,
@@ -42,7 +66,9 @@ export function projectMalaguetaDates2027(events, todayKey) {
       eventUrl: sourceUrl, sourceUrl, sources: [source],
       sourceDetails: [{name: source, confidence: 96, sourceUrl, fetchedAt: null}],
       fieldSources: {date: sourceUrl, type: sourceUrl}, confidence: 96, status: "confirmed"
-    });
+    };
+    fillAnnouncedBreeding(row, announcedBreeding[date]);
+    events.push(row);
     added++;
   }
   return added;
