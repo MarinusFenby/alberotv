@@ -15,7 +15,11 @@ test("adds the eleven dated Malagueta events without invented fields", () => {
   ]);
   assert.ok(rows.every(row => row.time === null && row.sourceLocalTime === null &&
     row.sourceTimeZone === "Europe/Madrid" && row.participants.length === 0 &&
-    !row.breeding && !row.cattleCount && !row.televised && row.televisionUnconfirmed));
+    !row.cattleCount && !row.televised && row.televisionUnconfirmed));
+  assert.deepEqual(rows.filter(row => row.breeding).map(row => [row.date, row.breeding]), [
+    ["2027-03-27", "Jandilla"], ["2027-08-08", "Fermín Bohórquez"],
+    ["2027-08-15", "Herederos de D. Ángel Sánchez Sánchez"]
+  ]);
   assert.equal(project(rows, "2026-12-18"), 0);
 });
 
@@ -36,4 +40,36 @@ test("does not add expired dates and does not confuse a TV programme with a card
   assert.equal(project(rows, "2027-08-21"), 1);
   assert.equal(project([], "2027-08-22"), 0);
   assert.equal(project([]), 0);
+});
+
+test("fills only the three blank exact fixtures, retaining provenance and all other fields", () => {
+  const fixtures = [];
+  project(fixtures, "2026-12-24");
+  const baseline = structuredClone(fixtures);
+  for (const row of baseline) {
+    row.breeding = "";
+    delete row.fieldSources.breeding;
+  }
+  baseline.unshift({id: "malagueta-2027-02-27-festival-ricardo-ortiz", breeding: "El Freixo"});
+  const before = structuredClone(baseline);
+  assert.equal(project(baseline, "2026-12-24"), 0);
+  assert.deepEqual(baseline.slice(1), fixtures);
+  assert.deepEqual(baseline[0], before[0]);
+  const after = structuredClone(baseline);
+  assert.equal(project(baseline, "2026-12-24"), 0);
+  assert.deepEqual(baseline, after);
+});
+test("does not overwrite a later source assignment or patch a mismatched exact ID", () => {
+  const rows = [];
+  project(rows, "2026-12-24");
+  rows[0].breeding = "Later source entry";
+  rows[2].plaza = "Other venue";
+  rows[2].location = "Other locale";
+  rows[2].country = "Francia";
+  rows[2].breeding = "";
+  rows[4].sourceLocalDate = "2027-08-16";
+  rows[4].breeding = "";
+  const before = structuredClone(rows);
+  assert.equal(project(rows, "2026-12-24"), 0);
+  assert.deepEqual(rows, before);
 });
