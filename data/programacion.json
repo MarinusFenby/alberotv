@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-25T09:20:03.673Z",
+  "generatedAt": "2026-12-25T16:45:51.941Z",
   "degraded": true,
-  "eventCount": 948,
-  "bullfightingEventCount": 792,
+  "eventCount": 949,
+  "bullfightingEventCount": 793,
   "programCount": 156,
   "mergeStats": {
     "historicalCandidates": 1656,
     "historicalPreserved": 828,
     "historicalDuplicatesMerged": 828,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 129,
+    "added": 130,
     "merged": 38,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -33,7 +33,7 @@
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2026-12-25T09:19:24.273Z",
+      "fetchedAt": "2026-12-25T16:45:02.582Z",
       "status": "ok",
       "error": null
     },
@@ -43,33 +43,33 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2026-12-25T09:20:03.764Z"
+      "lastAttemptAt": "2026-12-25T16:45:52.013Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
       "eventCount": 1,
-      "fetchedAt": "2026-12-25T09:20:01.002Z",
+      "fetchedAt": "2026-12-25T16:45:49.513Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2026-12-25T09:19:35.929Z",
+      "fetchedAt": "2026-12-25T16:45:13.147Z",
       "status": "ok",
       "error": null
     },
     "cmm": {
       "label": "CMM",
       "eventCount": 8,
-      "fetchedAt": "2026-12-25T09:19:35.977Z",
+      "fetchedAt": "2026-12-25T16:45:13.185Z",
       "status": "ok",
       "error": null
     },
     "canalExtremadura": {
       "label": "Canal Extremadura",
       "eventCount": 0,
-      "fetchedAt": "2026-12-25T09:19:40.225Z",
+      "fetchedAt": "2026-12-25T16:45:18.677Z",
       "status": "ok",
       "error": null
     },
@@ -35869,7 +35869,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
-          "fetchedAt": "2026-12-25T09:20:01.002Z"
+          "fetchedAt": "2026-12-25T16:45:49.513Z"
         }
       ],
       "fieldSources": {
@@ -37128,11 +37128,13 @@
       "fieldSources": {
         "type": "Al Toro México",
         "localTime": "Al Toro México",
-        "breeding": "https://suertematadortoros.com/blog/2026/12/08/corrida-charro-taurina-en-arandas-el-9-de-enero-de-2027/"
+        "breeding": "https://suertematadortoros.com/blog/2026/12/08/corrida-charro-taurina-en-arandas-el-9-de-enero-de-2027/",
+        "plaza": "https://www.altoromexico.com/index.php?acc=noticiad&id=53282"
       },
       "country": "México",
       "confidence": 94,
-      "status": "confirmed"
+      "status": "confirmed",
+      "plaza": "Plaza de Toros Portátil de la Feria"
     },
     {
       "id": "altoromexico-25220c94a607f9",
@@ -39336,6 +39338,56 @@
         "breeding": "https://feria.tv/agenda/2356/corrida/"
       },
       "country": "Francia",
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "saint-sever-2027-06-27-corrida",
+      "date": "2027-06-27",
+      "time": null,
+      "sourceLocalDate": "2027-06-27",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Paris",
+      "location": "Saint-Sever (Landes) Francia",
+      "country": "Francia",
+      "plaza": "Arènes de Saint-Sever",
+      "name": "Corrida de las fiestas de Saint-Sever",
+      "title": "Corrida de las fiestas de Saint-Sever",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "Luis Algarra Polera",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "eventUrl": "https://toreria.jimdofree.com/",
+      "sourceUrl": "https://toreria.jimdofree.com/",
+      "sources": [
+        "Toreria",
+        "Aplausos"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Toreria",
+          "sourceUrl": "https://toreria.jimdofree.com/",
+          "confidence": 96,
+          "fetchedAt": null
+        },
+        {
+          "name": "Aplausos",
+          "sourceUrl": "https://www.aplausos.es/las-plazas-de-toros-del-sudoeste-frances-calientan-motores/",
+          "confidence": 90,
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://toreria.jimdofree.com/",
+        "plaza": "https://toreria.jimdofree.com/",
+        "type": "https://toreria.jimdofree.com/",
+        "breeding": "https://toreria.jimdofree.com/"
+      },
       "confidence": 96,
       "status": "confirmed"
     },
