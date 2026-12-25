@@ -1,3 +1,4 @@
+import { projectSaintSever2027 } from "./saint-sever-2027.mjs";
 import { projectAireArsouillos2027 } from "./aire-arsouillos-2027.mjs";
 import { projectMagescq2027 } from "./magescq-2027.mjs";
 import { projectPrimaveraEspana2027 } from "./primavera-espana-2027.mjs";
@@ -4429,6 +4430,7 @@ async function main() {
   mergeStats.added += projectBayonneJuly2027(merged, todayKey);
   mergeStats.added += projectMadridHispanidad2027(merged, todayKey);
   mergeStats.added += projectAireArsouillos2027(merged, todayKey);
+  mergeStats.added += projectSaintSever2027(merged, todayKey);
   mergeStats.added += projectMagescq2027(merged, todayKey);
   mergeStats.added += projectPrimaveraEspana2027(merged, todayKey);
   mergeStats.added += projectParlaRecortes(merged, todayKey);
