@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-25T21:49:52.256Z",
+  "generatedAt": "2026-12-26T02:02:55.320Z",
   "degraded": true,
-  "eventCount": 949,
+  "eventCount": 951,
   "bullfightingEventCount": 793,
-  "programCount": 156,
+  "programCount": 158,
   "mergeStats": {
-    "historicalCandidates": 1656,
-    "historicalPreserved": 828,
+    "historicalCandidates": 1664,
+    "historicalPreserved": 836,
     "historicalDuplicatesMerged": 828,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 130,
-    "merged": 38,
+    "added": 124,
+    "merged": 45,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
     "reschedulesApplied": 0,
@@ -19,9 +19,9 @@
   "sources": {
     "elMuletazo": 2,
     "oneToro": 1,
-    "programasTaurinos": 1,
+    "programasTaurinos": 3,
     "canalSur": 0,
-    "cmm": 8,
+    "cmm": 7,
     "canalExtremadura": 0,
     "mundoToro": 13,
     "lasVentas": 12,
@@ -33,7 +33,7 @@
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2026-12-25T21:49:10.436Z",
+      "fetchedAt": "2026-12-26T02:02:04.250Z",
       "status": "ok",
       "error": null
     },
@@ -43,33 +43,33 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2026-12-25T21:49:52.348Z"
+      "lastAttemptAt": "2026-12-26T02:02:55.393Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
-      "eventCount": 1,
-      "fetchedAt": "2026-12-25T21:49:50.046Z",
+      "eventCount": 3,
+      "fetchedAt": "2026-12-26T02:02:53.348Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2026-12-25T21:49:20.419Z",
+      "fetchedAt": "2026-12-26T02:02:15.016Z",
       "status": "ok",
       "error": null
     },
     "cmm": {
       "label": "CMM",
-      "eventCount": 8,
-      "fetchedAt": "2026-12-25T21:49:20.464Z",
+      "eventCount": 7,
+      "fetchedAt": "2026-12-26T02:02:15.055Z",
       "status": "ok",
       "error": null
     },
     "canalExtremadura": {
       "label": "Canal Extremadura",
       "eventCount": 0,
-      "fetchedAt": "2026-12-25T21:49:26.695Z",
+      "fetchedAt": "2026-12-26T02:02:21.035Z",
       "status": "ok",
       "error": null
     },
@@ -35075,7 +35075,7 @@
       "televised": false,
       "televisionUnconfirmed": false,
       "location": "Espita (Yucatán) México",
-      "type": "Festejo mixto",
+      "type": "Corrida de toros",
       "contentType": "festejo",
       "breeding": "José Garfias",
       "participants": [
@@ -35107,7 +35107,7 @@
         }
       ],
       "fieldSources": {
-        "type": "https://www.altoromexico.com/?acc=noticiad&id=53235",
+        "type": "Al Toro México",
         "localTime": "Al Toro México",
         "plaza": "https://www.altoromexico.com/?acc=noticiad&id=53235",
         "cattleCount": "https://www.peninsulataurina.com/2026/12/espita-presenta-su-corrida-navidena.html"
@@ -35130,7 +35130,7 @@
       "televised": false,
       "televisionUnconfirmed": false,
       "location": "Jalpa (Zacatecas) México",
-      "type": "Corrida mixta",
+      "type": "Corrida de toros",
       "contentType": "festejo",
       "breeding": "Monte Caldera",
       "participants": [
@@ -35244,7 +35244,7 @@
       "televised": false,
       "televisionUnconfirmed": false,
       "location": "Uriangato (Guanajuato) México",
-      "type": "Corrida mixta",
+      "type": "Corrida de toros",
       "contentType": "festejo",
       "breeding": "San Miguel de Mimiahuapam",
       "participants": [
@@ -35276,7 +35276,7 @@
         }
       ],
       "fieldSources": {
-        "type": "https://www.altoromexico.com/index.php?acc=noticiad&id=53226",
+        "type": "Al Toro México",
         "localTime": "Al Toro México",
         "plaza": "https://www.altoromexico.com/index.php?acc=noticiad&id=53226"
       },
@@ -35392,7 +35392,7 @@
       "plaza": "Plaza de Toros de Xitejé"
     },
     {
-      "id": "cmm-2026-12-26-0730-2",
+      "id": "cmm-2026-12-26-0730-1",
       "date": "2026-12-26",
       "time": "07:30",
       "channel": "CMM",
@@ -35427,7 +35427,7 @@
       "status": "confirmed"
     },
     {
-      "id": "cmm-2026-12-26-0800-3",
+      "id": "cmm-2026-12-26-0800-2",
       "date": "2026-12-26",
       "time": "08:00",
       "channel": "CMM",
@@ -35544,7 +35544,7 @@
       "sourceLocalEndTime": "13:43"
     },
     {
-      "id": "cmm-2026-12-26-1245-4",
+      "id": "cmm-2026-12-26-1245-3",
       "date": "2026-12-26",
       "time": "12:45",
       "channel": "CMM",
@@ -35771,7 +35771,7 @@
       "sourceLocalEndTime": "01:05"
     },
     {
-      "id": "cmm-2026-12-27-0730-5",
+      "id": "cmm-2026-12-27-0730-4",
       "date": "2026-12-27",
       "time": "07:30",
       "channel": "CMM",
@@ -35806,7 +35806,7 @@
       "status": "confirmed"
     },
     {
-      "id": "cmm-2026-12-27-0800-6",
+      "id": "cmm-2026-12-27-0800-5",
       "date": "2026-12-27",
       "time": "08:00",
       "channel": "CMM",
@@ -35869,7 +35869,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
-          "fetchedAt": "2026-12-25T21:49:50.046Z"
+          "fetchedAt": "2026-12-26T02:02:53.348Z"
         }
       ],
       "fieldSources": {
@@ -36095,7 +36095,54 @@
       "cattleCount": 6
     },
     {
-      "id": "cmm-2026-12-28-0600-7",
+      "id": "toros-para-todos-2026-12-28-0000-andalucia-television",
+      "date": "2026-12-28",
+      "time": "00:00",
+      "channel": "Andalucía Televisión",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Toros para Todos",
+      "title": "Toros para Todos",
+      "image": null,
+      "eventUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "sourceLocalDate": "2026-12-28",
+      "sourceLocalTime": "00:00",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "Andalucía Televisión"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Andalucía Televisión",
+          "confidence": 80,
+          "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+          "fetchedAt": "2026-12-26T02:02:53.348Z"
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Andalucía Televisión",
+        "type": "Andalucía Televisión"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "channels": [
+        "Andalucía Televisión"
+      ],
+      "scheduleSourceUrls": [
+        "https://www.canalsur.es/guia-programacion/andalucia-television-75/"
+      ],
+      "sourceLocalEndDate": "2026-12-28",
+      "sourceLocalEndTime": "00:45"
+    },
+    {
+      "id": "cmm-2026-12-28-0600-6",
       "date": "2026-12-28",
       "time": "06:00",
       "channel": "CMM",
@@ -36130,7 +36177,7 @@
       "status": "confirmed"
     },
     {
-      "id": "cmm-2026-12-28-0620-8",
+      "id": "cmm-2026-12-28-0620-7",
       "date": "2026-12-28",
       "time": "06:20",
       "channel": "CMM",
@@ -36204,6 +36251,53 @@
       "status": "confirmed",
       "sourceLocalEndDate": "2026-12-28",
       "sourceLocalEndTime": "11:20"
+    },
+    {
+      "id": "toros-para-todos-2026-12-28-1300-andalucia-television",
+      "date": "2026-12-28",
+      "time": "13:00",
+      "channel": "Andalucía Televisión",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Toros para Todos",
+      "title": "Toros para Todos",
+      "image": null,
+      "eventUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "sourceLocalDate": "2026-12-28",
+      "sourceLocalTime": "13:00",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "Andalucía Televisión"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Andalucía Televisión",
+          "confidence": 80,
+          "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+          "fetchedAt": "2026-12-26T02:02:53.348Z"
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Andalucía Televisión",
+        "type": "Andalucía Televisión"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "channels": [
+        "Andalucía Televisión"
+      ],
+      "scheduleSourceUrls": [
+        "https://www.canalsur.es/guia-programacion/andalucia-television-75/"
+      ],
+      "sourceLocalEndDate": "2026-12-28",
+      "sourceLocalEndTime": "13:52"
     },
     {
       "id": "mundotoro-0117779961c7b6",
