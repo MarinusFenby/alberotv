@@ -24,7 +24,26 @@ function family(row) {
   return "";
 }
 
-// Only the individually dated August slots; no exact times or dated cattle are announced.
+const closingDate = "2027-08-29";
+const closingId = `bayonne-${closingDate}-corrida`;
+const closingCountSource = "https://torofiesta.com/49495-bayonne-111/";
+
+function fillBayonneClosingCount(events, todayKey) {
+  if (closingDate < todayKey) return;
+  const hits = events.filter(row => row.id === closingId ||
+    ((row.sourceLocalDate || row.date) === closingDate && row.contentType !== "programa" &&
+      isBayonne(row) && family(row) === "corrida"));
+  if (hits.length !== 1) return;
+  const [row] = hits;
+  if (row.id !== closingId || row.date !== closingDate || row.sourceLocalDate !== closingDate ||
+      row.sourceTimeZone !== "Europe/Paris" || !isBayonne(row) || key(row.plaza) !== "arenes de lachepaillet" ||
+      row.type !== "Corrida de toros" || row.contentType !== "festejo" || row.status !== "confirmed" ||
+      row.deferred || row.cattleCount != null || row.fieldSources?.cattleCount) return;
+  row.cattleCount = 6;
+  row.fieldSources = {...row.fieldSources, cattleCount: closingCountSource};
+}
+
+// Individually dated slots; the closing count is confirmed separately.
 export function projectBayonneAtlantique2027(events, todayKey) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(todayKey ?? "")) return 0;
   let added = 0;
@@ -52,6 +71,7 @@ export function projectBayonneAtlantique2027(events, todayKey) {
     });
     added++;
   }
+  fillBayonneClosingCount(events, todayKey);
   return added;
 }
 
