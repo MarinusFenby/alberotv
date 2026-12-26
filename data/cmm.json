@@ -2,17 +2,22 @@
   "source": "CMM",
   "generatedAt": "2026-12-26T15:31:26.149Z",
   "sourceUrl": "https://www.cmmedia.es/programacion/tv",
-  "status": "ok",
+  "status": "stale",
   "eventCount": 7,
   "checkedPages": 1,
-  "discoveredDates": [
-    "2026-12-26",
-    "2026-12-27",
-    "2026-12-28"
+  "discoveredDates": [],
+  "detectedScheduleItems": 0,
+  "errorCount": 2,
+  "errors": [
+    {
+      "url": "https://www.cmmedia.es/programacion/tv",
+      "error": "Fecha de pestaña CMM no concuerda con la fecha local."
+    },
+    {
+      "url": "https://www.cmmedia.es/programacion/tv",
+      "error": "No se pudo reconstruir la secuencia de fechas de la parrilla."
+    }
   ],
-  "detectedScheduleItems": 80,
-  "errorCount": 0,
-  "errors": [],
   "events": [
     {
       "id": "cmm-2026-12-26-0730-1",
@@ -112,5 +117,7 @@
       "description": "",
       "sourceUrl": "https://www.cmmplay.es/live/469"
     }
-  ]
+  ],
+  "lastAttemptAt": "2026-12-26T23:23:34.540Z",
+  "lastSuccessfulAt": "2026-12-26T15:31:26.149Z"
 }
