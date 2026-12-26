@@ -15,7 +15,11 @@ test('Las dos fichas reales conservan su clasificación mixta tras regenerar sin
    else {
      assert.equal(r.type,'Festejo mixto');
      assert.match(r.fieldSources.type,/^https:/);
-     assert.deepEqual({...r,type:raw[i].type,fieldSources:{...r.fieldSources,type:raw[i].fieldSources.type}},raw[i]);
+     const expected = raw[i].id === "altoromexico-57b6a272f8aa8a"
+       ? {...raw[i],plaza:"Plaza de Toros Fermín Espinosa «Armillita»",
+         fieldSources:{...raw[i].fieldSources,plaza:"https://www.altoromexico.com/index.php?acc=noticiad&id=53296"}}
+       : raw[i];
+     assert.deepEqual({...r,type:expected.type,fieldSources:{...r.fieldSources,type:expected.fieldSources.type}},expected);
      assert.equal(rows.filter(x=>x.location===r.location&&x.date===r.date).length,1);
    }
  }

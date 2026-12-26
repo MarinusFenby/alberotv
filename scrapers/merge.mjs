@@ -1566,10 +1566,38 @@ export function projectVerifiedJalostotitlanCarnaval2027(events, todayKey) {
   let added = 0;
   for (const [date, type, breeding, participants] of schedule) {
     const id = `jalostotitlan-${date}-carnaval`;
-    if (date < todayKey || events.some(row => row.id === id || (
+    if (date < todayKey) continue;
+    const scrapedId = {
+      "2027-02-07": "altoromexico-e9aa583c8326b0",
+      "2027-02-08": "altoromexico-57b883dff90052",
+      "2027-02-09": "altoromexico-57b6a272f8aa8a",
+    }[date];
+    const plaza = "Plaza de Toros Fermín Espinosa «Armillita»";
+    const plazaSource = "https://www.altoromexico.com/index.php?acc=noticiad&id=53296";
+    const existing = events.filter(row => row.id === id || row.id === scrapedId || (
       (row.sourceLocalDate || row.date) === date && row.contentType !== "programa" &&
       /\bjalostotitlan\b/.test(normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" ")))
-    ))) continue;
+    ));
+    if (existing.length) {
+      const [row] = existing;
+      const provenBreeding = date === "2027-02-08" ? ["pepe garfias", "jose garfias"] : [normalizeText(breeding)];
+      const normRoster = (names) => names.map(name => {
+        const nameKey = normalizeText(name);
+        return nameKey === "luis david adame" ? "luis david" : nameKey;
+      }).sort().join("|");
+      if (existing.length === 1 && [id, scrapedId].includes(row.id) &&
+          row.date === date && row.sourceLocalDate === date && row.status === "confirmed" && !row.deferred &&
+          row.contentType === "festejo" && normalizeText(row.location || "") === "jalostotitlan jalisco mexico" &&
+          row.sourceTimeZone === "America/Mexico_City" && row.sourceLocalTime === "16:30" &&
+          provenBreeding.includes(normalizeText(row.breeding || "")) &&
+          Array.isArray(row.participants) && normRoster(row.participants) === normRoster(participants) &&
+          !row.plaza && !row.fieldSources?.plaza &&
+          (!row.venue || normalizeText(row.venue) === normalizeText(plaza))) {
+        row.plaza = plaza;
+        row.fieldSources = {...row.fieldSources, plaza: plazaSource};
+      }
+      continue;
+    }
     const fields = { date: sourceUrl, localTime: sourceUrl, breeding: sourceUrl, cattleCount: sourceUrl, participants: sourceUrl, type: sourceUrl };
     const local = { sourceLocalDate: date, sourceLocalTime: "16:30", sourceTimeZone: "America/Mexico_City" };
     const row = normalizeGenericEvent({
