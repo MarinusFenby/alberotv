@@ -104,3 +104,34 @@ test("Espita: respeta otro cartel, un recuento vigente y duplicados", () => {
     assert.deepEqual(copy,rows);
   }
 });
+
+const sanFull = {...san, plaza:"Plaza de Toros Oriente", breeding:"Rancho Seco, La Venta de Romero",
+  participants:["Guillermo Hermoso de Mendoza","Diego San Román","Arturo Gilio jr"],
+  fieldSources:{...san.fieldSources,plaza:"taquilla"}};
+test("San Miguel: dos de rejones y cuatro a pie; solo modalidad y recuento en cada superficie", () => {
+  const instant = new Date("2026-12-31T23:00:00Z");
+  const civil = zone => new Intl.DateTimeFormat("sv-SE",{timeZone:zone}).format(instant);
+  assert.equal(civil("Europe/Madrid"),"2027-01-01");
+  assert.equal(civil("America/Mexico_City"),"2026-12-31");
+  for (const id of [san.id,"mundotoro-0117779961c7b6"]) {
+    const row = structuredClone({...sanFull,id});
+    const rows = [row];
+    assert.equal(apply(rows,civil("America/Mexico_City")),1);
+    const source = "https://www.altoromexico.com/?acc=noticiad&id=53254";
+    assert.deepEqual(row,{...sanFull,id,type:"Corrida mixta",cattleCount:6,
+      fieldSources:{...sanFull.fieldSources,type:source,cattleCount:source}});
+    assert.equal(apply(rows,civil("America/Mexico_City")),0);
+  }
+});
+test("San Miguel: rechaza recuento discrepante, otro cartel, otro día, otra zona y duplicados", () => {
+  for (const rows of [[{...sanFull,cattleCount:5}], [{...sanFull,sourceLocalTime:"16:30"}],
+    [{...sanFull,sourceTimeZone:"Europe/Madrid"}], [{...sanFull,participants:["Diego San Román"]}],
+    [{...sanFull,breeding:"Rancho Seco"}], [{...sanFull,plaza:"Otra plaza"}],
+    [{...sanFull,status:"postponed"}], [{...sanFull,date:"2027-01-01"}],
+    [sanFull,{...sanFull,id:"mundotoro-0117779961c7b6"}]]) {
+    const copy = structuredClone(rows);
+    assert.equal(apply(copy,day),0);
+    assert.deepEqual(copy,rows);
+  }
+  assert.equal(apply([structuredClone(sanFull)],"2027-01-01"),0);
+});

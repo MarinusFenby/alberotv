@@ -1364,6 +1364,22 @@ export function fillVerifiedHolidayCardDetails(events, todayKey) {
     count += setFields(sanMiguel, {plaza: "Plaza de Toros Oriente"},
       "https://www.santisticket.com.mx/eventos/tradicional-corrida-de-fin-de-anio-173df");
   }
+  // El día de la plaza se pasa desde America/Mexico_City, no desde Madrid.
+  if (sanMiguel && sanMiguel.sourceLocalTime === "17:00" &&
+      normalizeText(sanMiguel.plaza || "") === "plaza de toros oriente" &&
+      (!sanMiguel.venue || normalizeText(sanMiguel.venue) === "plaza de toros oriente") &&
+      normalizeText(sanMiguel.breeding || "") === "rancho seco la venta de romero" &&
+      Array.isArray(sanMiguel.participants) &&
+      ["arturo gilio jr|diego san roman|guillermo hermoso de mendoza",
+       "arturo gilio|diego san roman|guillermo hermoso de mendoza"].includes(
+         sanMiguel.participants.map(normalizeText).sort().join("|")) &&
+      ["corrida de toros", "corrida mixta"].includes(normalizeText(sanMiguel.type || "")) &&
+      (sanMiguel.cattleCount == null || sanMiguel.cattleCount === 6)) {
+    const values = {};
+    if (normalizeText(sanMiguel.type) === "corrida de toros") values.type = "Corrida mixta";
+    if (sanMiguel.cattleCount == null && !sanMiguel.fieldSources?.cattleCount) values.cattleCount = 6;
+    count += setFields(sanMiguel, values, "https://www.altoromexico.com/?acc=noticiad&id=53254");
+  }
   const tepeapulco = fieldsFor("2027-01-09", ["altoromexico-25220c94a607f9", "tepeapulco-2027-01-09-corrida-mixta"],
     "tepeapulco hidalgo mexico");
   if (tepeapulco && tepeapulco.sourceLocalTime === "16:00" &&
