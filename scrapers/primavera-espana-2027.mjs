@@ -21,6 +21,17 @@ const cards = [
     source: "Lances de Futuro (confirmación de José María Garzón)",
     sourceUrl: "https://www.aplausos.es/morante-miranda-y-aguado-cartel-definitivo-del-domingo-de-resurreccion/",
     timeSource: null
+  },
+  {
+    id: "utrera-2027-02-27-rejones",
+    city: "utrera", date: "2027-02-27", time: null,
+    location: "Utrera (Sevilla)", plaza: "Plaza de Toros de Utrera",
+    title: "Corrida de rejones · Día de Andalucía", type: "Corrida de rejones",
+    breeding: "Benítez Cubero, Pallarés", participants: ["Andy Cartagena", "Diego Ventura", "Lea Vicens"],
+    source: "Toros y Espectáculos Hermanos Durán",
+    sourceUrl: "https://lavozdeltoro.es/noticias/utrera-anuncia-una-corrida-de-rejones-con-tres-figuras",
+    plazaSource: "https://www.utreradigital.com/web/corrida-de-rejones-el-proximo-27-de-febrero-en-utrera/",
+    timeSource: null
   }
 ];
 
@@ -33,8 +44,10 @@ function coversSameCard(row, card) {
   const cityMatches = place === card.city || place.startsWith(card.city + " ");
   // A different town in the province of Sevilla is not the city itself.
   if (!cityMatches && !(card.city === "sevilla" && /\b(?:real maestranza|maestranza de sevilla)\b/.test(arena)) &&
-      !(card.city === "pozoblanco" && arena === "plaza de toros de los llanos")) return false;
+      !(card.city === "pozoblanco" && arena === "plaza de toros de los llanos") &&
+      !(card.city === "utrera" && arena === "plaza de toros de utrera")) return false;
   const type = normalize(row.type);
+  if (card.city === "utrera") return true; // No dé de alta una segunda ficha con hora aún desconocida.
   if (type && !/\bcorrida\b/.test(type) && type !== "festejo mixto") return false;
   // A future source may change the time, cartel or status: keep its row as canonical.
   return true;
@@ -53,7 +66,7 @@ export function projectPrimaveraEspana2027(events, todayKey) {
       televised: false,televisionUnconfirmed: true,channel: "Sin TV",
       sourceUrl,eventUrl: sourceUrl,sources: [source],
       sourceDetails: [{name:source,sourceUrl,confidence:96,fetchedAt:null}],
-      fieldSources: {date:sourceUrl,plaza:sourceUrl,type:sourceUrl,breeding:sourceUrl,participants:sourceUrl,
+      fieldSources: {date:sourceUrl,plaza:card.plazaSource || sourceUrl,type:sourceUrl,breeding:sourceUrl,participants:sourceUrl,
         ...(timeSource ? {localTime:timeSource} : {})},
       confidence:96,status:"confirmed"
     });
