@@ -49,6 +49,24 @@ const expected = [
     "participants": [],
     "plaza": "Plaza de Toros Monumental Don Antonio",
     "source": "https://www.ennayarit.com/eventos/novillada-don-antonio-tepic-2027-01-17/"
+  },
+  {
+    "id": "altoromexico-4b6c47bc143ee6",
+    "date": "2027-01-20",
+    "hour": "16:30",
+    "zone": "America/Merida",
+    "location": "Dzitas (Yucatán) México",
+    "type": "Festival",
+    "breeding": "El Salado, Moreno Reyes, José Garfias",
+    "count": 4,
+    "participants": [
+      "André Gonçalves",
+      "Ernesto Javier Calita",
+      "Julio Ventura Venturita",
+      "José Gustavo El Menona"
+    ],
+    "plaza": "Plaza de toros de tablado de Dzitás",
+    "source": "https://www.peninsulataurina.com/2026/12/anuncian-festival-mixto-en-dzitas.html"
   }
 ];
 
@@ -57,9 +75,9 @@ const rows = expected.map(({id,date,hour,zone,location,type,breeding,count,parti
   ({id,date,sourceLocalDate:date,sourceLocalTime:hour,sourceTimeZone:zone,location,type,breeding,
     cattleCount:count,participants,contentType:"festejo",country:"México",status:"confirmed",
     fieldSources:{type:"Al Toro México"}}));
-test("Ahuacatlán, Motul y Tepic: solo se completan las plazas",()=>{
+test("Ahuacatlán, Motul, Tepic y Dzitás: solo se completan las plazas",()=>{
   const copy=structuredClone(rows);
-  assert.equal(apply(copy,date),3);
+  assert.equal(apply(copy,date),4);
   assert.deepEqual(copy,rows.map((r,i)=>({...r,plaza:expected[i].plaza,
     fieldSources:{...r.fieldSources,plaza:expected[i].source}})));
   assert.equal(apply(copy,date),0);
@@ -72,5 +90,15 @@ test("No se sobreescriben plazas ni se cambia un cartel incierto o duplicado",()
     assert.equal(apply([row],date),0);assert.deepEqual(row,before);
   }
   assert.equal(apply([structuredClone(rows[0]),{...rows[0],id:"manual",sourceLocalTime:null}],date),0);
-  assert.equal(apply(structuredClone(rows),"2027-01-18"),0);
+  assert.equal(apply(structuredClone(rows),"2027-01-21"),0);
+});
+
+test("Dzitás no se reclasifica ni se da de alta si la ficha no existe",()=>{
+ const check=structuredClone(rows[3]);
+ assert.equal(apply([],date),0);
+ const other={...check,type:"Corrida mixta"};
+ assert.equal(apply([other],date),0);
+ assert.equal(apply([check],date),1);
+ assert.equal(check.type,"Festival");
+ assert.equal(check.breeding,rows[3].breeding);
 });

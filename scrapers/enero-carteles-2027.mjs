@@ -185,6 +185,24 @@ const confirmedJanuaryVenues = [
     "participants": [],
     "plaza": "Plaza de Toros Monumental Don Antonio",
     "source": "https://www.ennayarit.com/eventos/novillada-don-antonio-tepic-2027-01-17/"
+  },
+  {
+    "id": "altoromexico-4b6c47bc143ee6",
+    "date": "2027-01-20",
+    "hour": "16:30",
+    "zone": "America/Merida",
+    "location": "Dzitas (Yucatán) México",
+    "type": "Festival",
+    "breeding": "El Salado, Moreno Reyes, José Garfias",
+    "count": 4,
+    "participants": [
+      "André Gonçalves",
+      "Ernesto Javier Calita",
+      "Julio Ventura Venturita",
+      "José Gustavo El Menona"
+    ],
+    "plaza": "Plaza de toros de tablado de Dzitás",
+    "source": "https://www.peninsulataurina.com/2026/12/anuncian-festival-mixto-en-dzitas.html"
   }
 ];
 
