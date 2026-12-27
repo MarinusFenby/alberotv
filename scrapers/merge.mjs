@@ -33,7 +33,7 @@ import { sourceHealth as describeSourceHealth } from "./source-health.mjs";
 import { projectFabricaMariaCorrection } from "./fabrica-maria-override.mjs";
 import { applyEmilianoZapataCount } from "./emiliano-zapata-count-override.mjs";
 import { applyVerifiedValparaisoCartel } from "./valparaiso-20261212-override.mjs";
-import { applyVerifiedJanuaryCartels } from "./enero-carteles-2027.mjs";
+import { applyVerifiedJanuaryCartels, fillMeridaNewYearVenue } from "./enero-carteles-2027.mjs";
 import { fillAutlanVenue2027, refineApizacoJan1Subtype } from "./autlan-apizaco-2027.mjs";
 import { projectGuadalajara } from "./guadalajara-20261220-override.mjs";
 
@@ -4407,6 +4407,7 @@ async function main() {
   if (Object.values(applyVerifiedJanuaryCartels(merged)).includes("needs_review")) {
     console.warn("Algún cartel verificado de enero requiere revisión; se conserva el dato de la fuente.");
   }
+  fillMeridaNewYearVenue(merged, todayKey);
   mergeStats.added += projectVerifiedGranaYOro(merged, todayKey);
   setVerifiedExtremaduraDec20(merged, todayKey);
   mergeStats.added += projectVerifiedCmmDec19And20(merged, todayKey);
