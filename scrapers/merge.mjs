@@ -33,7 +33,7 @@ import { sourceHealth as describeSourceHealth } from "./source-health.mjs";
 import { projectFabricaMariaCorrection } from "./fabrica-maria-override.mjs";
 import { applyEmilianoZapataCount } from "./emiliano-zapata-count-override.mjs";
 import { applyVerifiedValparaisoCartel } from "./valparaiso-20261212-override.mjs";
-import { applyVerifiedJanuaryCartels, fillMeridaNewYearVenue } from "./enero-carteles-2027.mjs";
+import { applyVerifiedJanuaryCartels, fillMeridaNewYearVenue, fillTiziminPocbocVenues } from "./enero-carteles-2027.mjs";
 import { fillAutlanVenue2027, refineApizacoJan1Subtype } from "./autlan-apizaco-2027.mjs";
 import { projectGuadalajara } from "./guadalajara-20261220-override.mjs";
 
@@ -4623,6 +4623,7 @@ async function main() {
   omitKnownCollectiveFromMexicoAgenda(merged);
   applyVerifiedMixedDecember(merged, todayKey);
   refineApizacoJan1Subtype(merged, todayKey);
+  fillTiziminPocbocVenues(merged, getDateKeyInTimeZone(new Date(), "America/Merida"));
   fillVerifiedHolidayCardDetails(merged, getDateKeyInTimeZone(new Date(), "America/Mexico_City"));
 
   await Promise.all([
