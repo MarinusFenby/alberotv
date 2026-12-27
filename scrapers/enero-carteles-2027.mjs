@@ -114,7 +114,7 @@ function fillJanuaryVenues(events, todayKey, facts, zone) {
     if (hits.length !== 1) continue;
     const [r] = hits;
     if (r.id !== fact.id || r.date !== fact.date || r.sourceLocalDate !== fact.date ||
-        r.sourceLocalTime !== fact.hour || r.sourceTimeZone !== zone ||
+        r.sourceLocalTime !== fact.hour || r.sourceTimeZone !== (fact.zone ?? zone) ||
         r.country !== "México" || r.location !== fact.location || r.type !== fact.type ||
         r.contentType !== "festejo" || r.status !== "confirmed" || r.deferred ||
         r.cattleCount !== (fact.count ?? 4) || r.breeding !== fact.breeding || !same(r.participants, fact.participants) ||
@@ -134,4 +134,60 @@ export function fillTiziminPocbocVenues(events, todayKey) {
 
 export function fillMoroleonVenues(events, todayKey) {
   return fillJanuaryVenues(events, todayKey, moroleonVenues, "America/Mexico_City");
+}
+
+// Las plazas no cambian la modalidad del cartel ni completan finalistas no anunciados.
+const confirmedJanuaryVenues = [
+  {
+    "id": "altoromexico-798a335a629d22",
+    "date": "2027-01-02",
+    "hour": "16:00",
+    "zone": "America/Mazatlan",
+    "location": "Ahuacatlán (Nayarit) México",
+    "type": "Festival",
+    "breeding": "San Marcos",
+    "count": 5,
+    "participants": [
+      "Mauro Lizardo",
+      "Gustavo García Solito",
+      "Juan Bohórquez Juanillo",
+      "Juan Antonio Hernández",
+      "Jaime Rivera"
+    ],
+    "plaza": "Plaza de Toros El Recuerdo",
+    "source": "https://meridiano.mx/2026/12/21/desde-el-palco-de-la-autoridad-8/"
+  },
+  {
+    "id": "altoromexico-e1b66344886d77",
+    "date": "2027-01-17",
+    "hour": "16:30",
+    "zone": "America/Merida",
+    "location": "Motul (Yucatán) México",
+    "type": "Festejo taurino",
+    "breeding": "Rancho Seco",
+    "count": 4,
+    "participants": [
+      "Pablo Hermoso de Mendoza",
+      "Alejandro Adame"
+    ],
+    "plaza": "Plaza de Toros Monumental Avilés",
+    "source": "https://tusboletos.mx/evento/gran-gala-charro-taurina-motul"
+  },
+  {
+    "id": "altoromexico-6ed6e313c898a1",
+    "date": "2027-01-17",
+    "hour": "16:30",
+    "zone": "America/Mazatlan",
+    "location": "Tepic (Nayarit) México",
+    "type": "Novillada",
+    "breeding": "Pablo Moreno",
+    "count": 4,
+    "participants": [],
+    "plaza": "Plaza de Toros Monumental Don Antonio",
+    "source": "https://www.ennayarit.com/eventos/novillada-don-antonio-tepic-2027-01-17/"
+  }
+];
+
+export function fillConfirmedJanuaryVenues(events, todayKey) {
+  return fillJanuaryVenues(events, todayKey, confirmedJanuaryVenues);
 }
