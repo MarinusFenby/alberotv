@@ -34,6 +34,7 @@ import { projectFabricaMariaCorrection } from "./fabrica-maria-override.mjs";
 import { applyEmilianoZapataCount } from "./emiliano-zapata-count-override.mjs";
 import { applyVerifiedValparaisoCartel } from "./valparaiso-20261212-override.mjs";
 import { applyVerifiedJanuaryCartels } from "./enero-carteles-2027.mjs";
+import { fillAutlanVenue2027, refineApizacoJan1Subtype } from "./autlan-apizaco-2027.mjs";
 import { projectGuadalajara } from "./guadalajara-20261220-override.mjs";
 
 
@@ -4402,6 +4403,7 @@ async function main() {
   if (applyVerifiedValparaisoCartel(merged) === "needs_review") {
     console.warn("El cartel de Valparaíso del 12 de diciembre requiere revisión; se deja según la fuente.");
   }
+  fillAutlanVenue2027(merged, todayKey);
   if (Object.values(applyVerifiedJanuaryCartels(merged)).includes("needs_review")) {
     console.warn("Algún cartel verificado de enero requiere revisión; se conserva el dato de la fuente.");
   }
@@ -4619,6 +4621,7 @@ async function main() {
   // Ajuste de presentación de Agenda, no reescritura de los datos de archivo.
   omitKnownCollectiveFromMexicoAgenda(merged);
   applyVerifiedMixedDecember(merged, todayKey);
+  refineApizacoJan1Subtype(merged, todayKey);
   fillVerifiedHolidayCardDetails(merged, getDateKeyInTimeZone(new Date(), "America/Mexico_City"));
 
   await Promise.all([
