@@ -5,6 +5,12 @@ const illescas = {
   countSource: "https://elestoconazo.es/wp-content/uploads/2026/12/HZLRffVW0AA13rf.jpeg",
   title: "Feria del Milagro"
 };
+const illescasReplacement = {
+  announced: "2026-12-26",
+  id: "illescas-2027-03-13-corrida",
+  source: "https://www.maxitoro.com/actualidad/cesar-jimenez-reaparece-en-illescas-13-marzo-sustituyendo-roca-rey-559",
+  participants: ["Alejandro Talavante", "Juan Ortega", "César Jiménez"]
+};
 const villaseca = {
   key: "villaseca-de-la-sagra", city: "Villaseca de la Sagra", location: "Villaseca de la Sagra (Toledo)", venue: "Plaza de Toros La Sagra",
   country: "España", zone: "Europe/Madrid", source: "Ayuntamiento de Villaseca de la Sagra",
@@ -84,6 +90,27 @@ export function projectVerifiedSpring2027(events, todayKey) {
   for (const [group, date, time, suffix, type, breeding, count, participants] of schedule) {
     if (date < todayKey) continue;
     const id = `${group.key}-${date}-${suffix}`;
+    const isIllescasReplacement = id === illescasReplacement.id && todayKey >= illescasReplacement.announced;
+    const issuedParticipants = isIllescasReplacement ? illescasReplacement.participants : participants;
+    if (isIllescasReplacement) {
+      // Only replace the original three names, with the dated promoter's notice.
+      const hits = events.filter(row => row.id === id || (row.sourceLocalDate || row.date) === date &&
+        row.contentType === "festejo" && samePlace(row, group) &&
+        (!(row.sourceLocalTime || row.time) || (row.sourceLocalTime || row.time) === time));
+      const [row] = hits;
+      if (hits.length === 1 && row.id === id && row.date === date && row.sourceLocalDate === date &&
+          row.sourceLocalTime === time && row.sourceTimeZone === group.zone && row.country === group.country &&
+          row.location === group.location && (row.plaza || row.venue) === group.venue &&
+          (!row.venue || row.venue === group.venue) && row.type === type && row.breeding === breeding &&
+          row.cattleCount === count && row.status === "confirmed" && !row.deferred &&
+          row.contentType === "festejo" && row.sourceUrl === group.url &&
+          (!row.fieldSources?.participants || row.fieldSources.participants === group.url) &&
+          Array.isArray(row.participants) && row.participants.length === participants.length &&
+          participants.every((name, i) => row.participants[i] === name)) {
+        row.participants = [...issuedParticipants];
+        row.fieldSources = {...row.fieldSources, participants: illescasReplacement.source};
+      }
+    }
     const issuedBreeding = normalizeVerifiedBreedingLabel(breeding, id);
     if (issuedBreeding !== breeding) {
       const exact = events.filter(row => row.id === id);
@@ -97,10 +124,10 @@ export function projectVerifiedSpring2027(events, todayKey) {
         }
       }
     }
-    const participantSource = (suffix === "concurso" && group.contestParticipantsSource) || group.participantsSource;
+    const participantSource = (isIllescasReplacement && illescasReplacement.source) || (suffix === "concurso" && group.contestParticipantsSource) || group.participantsSource;
     // Enrich only the exact, still-empty official fair card. Never overwrite
     // an existing lineup or modify another session on place/date alone.
-    if (participantSource && participants.length) {
+    if (participantSource && participants.length && !isIllescasReplacement) {
       const exact = events.filter(row => row.id === id);
       if (exact.length) {
         const [row] = exact;
@@ -126,7 +153,7 @@ export function projectVerifiedSpring2027(events, todayKey) {
       id, date, time, channel: "Sin TV", deferred: false, televised: false, televisionUnconfirmed: true,
       location: group.location, venue: group.venue, type,
       ...(suffix === "concurso" ? { category: corrida } : {}),
-      contentType: "festejo", breeding: issuedBreeding, participants: [...participants],
+      contentType: "festejo", breeding: issuedBreeding, participants: [...issuedParticipants],
       name: title, title, image: null, eventUrl: group.url, sourceUrl: group.url,
       sourceLocalDate: date, sourceLocalTime: time, sourceTimeZone: group.zone,
       ...(count == null ? {} : { cattleCount: count }),
