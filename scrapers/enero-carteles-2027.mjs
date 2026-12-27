@@ -90,11 +90,23 @@ const yucatanVenues = [
     source: "https://www.peninsulataurina.com/2026/10/pocboc-suma-otra-corrida-sus-fiestas.html" }
 ];
 
-// The venue references identify three cards; Pocboc January 6 is a separate booking.
-export function fillTiziminPocbocVenues(events, todayKey) {
+const moroleonNotice = "https://altoromexico.com/index.php?acc=noticiad&id=53340";
+const moroleonVenues = [
+  ["altoromexico-d3c6a2f40d4914", "2027-01-14", "Enrique Fraga", 6,
+    ["Leo Valadez", "Jesús Enrique Colombo", "Francisco Martínez"]],
+  ["altoromexico-5a95aae4dc6ed5", "2027-01-15", "Tequisquiapan", 6,
+    ["Emilio de Justo", "Jorge Sotelo", "Arturo Gilio"]],
+  ["altoromexico-ed884327f6ce31", "2027-01-16", "Fernando de la Mora", 8,
+    ["Antonio Ferrera", "Diego Silveti", "David de Miranda", "Diego San Román"]],
+].map(([id,date,breeding,count,participants]) => ({
+  id,date,breeding,count,participants,hour:"16:30",location:"Moroleón (Guanajuato) México",
+  type:"Corrida de toros",plaza:"Plaza de Toros Alma Barragán",source:moroleonNotice
+}));
+
+function fillJanuaryVenues(events, todayKey, facts, zone) {
   if (!todayKey) return 0;
   let changed = 0;
-  for (const fact of yucatanVenues) {
+  for (const fact of facts) {
     if (fact.date < todayKey) continue;
     const hits = events.filter(r => r?.id === fact.id || (r?.contentType === "festejo" &&
       r.location === fact.location && (r.sourceLocalDate || r.date) === fact.date &&
@@ -102,14 +114,24 @@ export function fillTiziminPocbocVenues(events, todayKey) {
     if (hits.length !== 1) continue;
     const [r] = hits;
     if (r.id !== fact.id || r.date !== fact.date || r.sourceLocalDate !== fact.date ||
-        r.sourceLocalTime !== fact.hour || r.sourceTimeZone !== "America/Merida" ||
+        r.sourceLocalTime !== fact.hour || r.sourceTimeZone !== zone ||
         r.country !== "México" || r.location !== fact.location || r.type !== fact.type ||
         r.contentType !== "festejo" || r.status !== "confirmed" || r.deferred ||
-        r.cattleCount !== 4 || r.breeding !== fact.breeding || !same(r.participants, fact.participants) ||
+        r.cattleCount !== (fact.count ?? 4) || r.breeding !== fact.breeding || !same(r.participants, fact.participants) ||
         r.plaza || r.fieldSources?.plaza || (r.venue && r.venue !== fact.plaza)) continue;
     r.plaza = fact.plaza;
     r.fieldSources = {...r.fieldSources, plaza: fact.source};
     changed++;
   }
   return changed;
+}
+
+
+// Pocboc January 6 is a separate booking, not inferred from January 5.
+export function fillTiziminPocbocVenues(events, todayKey) {
+  return fillJanuaryVenues(events, todayKey, yucatanVenues, "America/Merida");
+}
+
+export function fillMoroleonVenues(events, todayKey) {
+  return fillJanuaryVenues(events, todayKey, moroleonVenues, "America/Mexico_City");
 }
