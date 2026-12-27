@@ -73,3 +73,43 @@ export function fillMeridaNewYearVenue(events, todayKey) {
   r.fieldSources = {...r.fieldSources,plaza:merida.source};
   return 1;
 }
+
+const tiziminNotice = "https://www.peninsulataurina.com/2026/11/conozca-los-carteles-de-la-feria-de.html";
+const yucatanVenues = [
+  { id: "altoromexico-1be6d32444219a", date: "2027-01-03", hour: "16:00",
+    location: "Tizimín (Yucatán) México", type: "Festejo mixto", breeding: "La Estancia",
+    participants: ["Pablo Hermoso de Mendoza", "Leo Valadez"],
+    plaza: "Plaza de toros artesanal de Tizimín", source: tiziminNotice },
+  { id: "altoromexico-16a406962c5f70", date: "2027-01-17", hour: "16:00",
+    location: "Tizimín (Yucatán) México", type: "Festejo mixto", breeding: "San Martín de Porres",
+    participants: ["Hernán Ondarza", "Uriel Moreno El Zapata", "Paco Rocha", "Antonio García El Chihuahua"],
+    plaza: "Plaza de toros artesanal de Tizimín", source: tiziminNotice },
+  { id: "altoromexico-1a8ba7a4ecb976", date: "2027-01-05", hour: "16:30",
+    location: "Pocboc (Campeche) México", type: "Corrida de toros", breeding: "Quiriceo",
+    participants: ["Israel Téllez", "Juan Pedro Herrera"], plaza: "Plaza de toros artesanal de Pocboc",
+    source: "https://www.peninsulataurina.com/2026/10/pocboc-suma-otra-corrida-sus-fiestas.html" }
+];
+
+// The venue references identify three cards; Pocboc January 6 is a separate booking.
+export function fillTiziminPocbocVenues(events, todayKey) {
+  if (!todayKey) return 0;
+  let changed = 0;
+  for (const fact of yucatanVenues) {
+    if (fact.date < todayKey) continue;
+    const hits = events.filter(r => r?.id === fact.id || (r?.contentType === "festejo" &&
+      r.location === fact.location && (r.sourceLocalDate || r.date) === fact.date &&
+      (!r.sourceLocalTime || r.sourceLocalTime === fact.hour)));
+    if (hits.length !== 1) continue;
+    const [r] = hits;
+    if (r.id !== fact.id || r.date !== fact.date || r.sourceLocalDate !== fact.date ||
+        r.sourceLocalTime !== fact.hour || r.sourceTimeZone !== "America/Merida" ||
+        r.country !== "México" || r.location !== fact.location || r.type !== fact.type ||
+        r.contentType !== "festejo" || r.status !== "confirmed" || r.deferred ||
+        r.cattleCount !== 4 || r.breeding !== fact.breeding || !same(r.participants, fact.participants) ||
+        r.plaza || r.fieldSources?.plaza || (r.venue && r.venue !== fact.plaza)) continue;
+    r.plaza = fact.plaza;
+    r.fieldSources = {...r.fieldSources, plaza: fact.source};
+    changed++;
+  }
+  return changed;
+}
