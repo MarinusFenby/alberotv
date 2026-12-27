@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T02:43:50.758Z",
+  "generatedAt": "2026-12-27T09:49:46.120Z",
   "degraded": true,
   "eventCount": 951,
   "bullfightingEventCount": 793,
@@ -33,7 +33,7 @@
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2026-12-27T02:43:09.199Z",
+      "fetchedAt": "2026-12-27T09:48:54.384Z",
       "status": "ok",
       "error": null
     },
@@ -43,19 +43,19 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2026-12-27T02:43:51.194Z"
+      "lastAttemptAt": "2026-12-27T09:49:46.192Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
       "eventCount": 3,
-      "fetchedAt": "2026-12-27T02:43:47.652Z",
+      "fetchedAt": "2026-12-27T09:49:43.821Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2026-12-27T02:43:21.286Z",
+      "fetchedAt": "2026-12-27T09:49:05.994Z",
       "status": "ok",
       "error": null
     },
@@ -71,7 +71,7 @@
     "canalExtremadura": {
       "label": "Canal Extremadura",
       "eventCount": 0,
-      "fetchedAt": "2026-12-27T02:43:25.966Z",
+      "fetchedAt": "2026-12-27T09:49:12.751Z",
       "status": "ok",
       "error": null
     },
@@ -35686,13 +35686,14 @@
       "televised": false,
       "televisionUnconfirmed": false,
       "location": "Fábrica María (Estado de México) México",
-      "type": "Corrida mixta",
+      "type": "Corrida de toros",
       "contentType": "festejo",
       "breeding": "La Estancia",
       "participants": [
         "Emiliano Gamero",
         "Juan Pablo Sánchez",
-        "Jesús Sosa"
+        "Jesús Sosa",
+        "Forcados Amadores de México"
       ],
       "name": "Fábrica María (Estado de México) México",
       "title": null,
@@ -35718,7 +35719,7 @@
         }
       ],
       "fieldSources": {
-        "type": "https://www.altoromexico.com/?acc=noticiad&id=53137",
+        "type": "Al Toro México",
         "localTime": "Al Toro México",
         "plaza": "https://www.altoromexico.com/?acc=noticiad&id=53137",
         "cattleCount": "https://www.altoromexico.com/?acc=noticiad&id=53137"
@@ -35872,7 +35873,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
-          "fetchedAt": "2026-12-27T02:43:47.652Z"
+          "fetchedAt": "2026-12-27T09:49:43.821Z"
         }
       ],
       "fieldSources": {
@@ -36126,7 +36127,7 @@
           "name": "Andalucía Televisión",
           "confidence": 80,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
-          "fetchedAt": "2026-12-27T02:43:47.652Z"
+          "fetchedAt": "2026-12-27T09:49:43.821Z"
         }
       ],
       "fieldSources": {
@@ -36284,7 +36285,7 @@
           "name": "Andalucía Televisión",
           "confidence": 80,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
-          "fetchedAt": "2026-12-27T02:43:47.652Z"
+          "fetchedAt": "2026-12-27T09:49:43.821Z"
         }
       ],
       "fieldSources": {
@@ -36366,7 +36367,7 @@
       "televised": false,
       "televisionUnconfirmed": false,
       "location": "Apizaco (Tlaxcala) México",
-      "type": "Novillada",
+      "type": "Novillada con picadores",
       "contentType": "festejo",
       "breeding": "García Méndez",
       "participants": [
@@ -36396,7 +36397,7 @@
         }
       ],
       "fieldSources": {
-        "type": "Al Toro México",
+        "type": "https://www.latierradeltoro.es/daniel-luque-y-olga-casado-anunciados-en-los-festejos-de-navidad-y-ano-nuevo-en-apizaco/225990/",
         "localTime": "Al Toro México",
         "plaza": "https://www.altoromexico.com/index.php?acc=noticiad&id=53253"
       },
@@ -36646,11 +36647,13 @@
       "fieldSources": {
         "type": "Al Toro México",
         "localTime": "Al Toro México",
-        "participants": "https://www.altoromexico.com/?acc=noticiad&id=53274"
+        "participants": "https://www.altoromexico.com/?acc=noticiad&id=53274",
+        "plaza": "https://www.altoromexico.com/?acc=noticiad&id=53274"
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
+      "status": "confirmed",
+      "plaza": "Plaza de Toros Monumental de Mérida"
     },
     {
       "id": "peto-2027-01-01-cartel",
@@ -36940,11 +36943,13 @@
       ],
       "fieldSources": {
         "type": "Al Toro México",
-        "localTime": "Al Toro México"
+        "localTime": "Al Toro México",
+        "plaza": "https://altoromexico.com/?acc=noticiad&id=53201"
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
+      "status": "confirmed",
+      "plaza": "Plaza de Toros Alberto Balderas"
     },
     {
       "id": "peto-2027-01-03-cartel",
@@ -37882,11 +37887,13 @@
       ],
       "fieldSources": {
         "type": "Al Toro México",
-        "localTime": "Al Toro México"
+        "localTime": "Al Toro México",
+        "plaza": "https://altoromexico.com/?acc=noticiad&id=53201"
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
+      "status": "confirmed",
+      "plaza": "Plaza de Toros Alberto Balderas"
     },
     {
       "id": "altoromexico-1bc40fdd771bf1",
@@ -37928,11 +37935,13 @@
       ],
       "fieldSources": {
         "type": "Al Toro México",
-        "localTime": "Al Toro México"
+        "localTime": "Al Toro México",
+        "plaza": "https://altoromexico.com/?acc=noticiad&id=53201"
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
+      "status": "confirmed",
+      "plaza": "Plaza de Toros Alberto Balderas"
     },
     {
       "id": "altoromexico-e9aa583c8326b0",
@@ -38022,11 +38031,13 @@
       ],
       "fieldSources": {
         "type": "Al Toro México",
-        "localTime": "Al Toro México"
+        "localTime": "Al Toro México",
+        "plaza": "https://altoromexico.com/?acc=noticiad&id=53201"
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
+      "status": "confirmed",
+      "plaza": "Plaza de Toros Alberto Balderas"
     },
     {
       "id": "altoromexico-57b883dff90052",
@@ -38116,11 +38127,13 @@
       ],
       "fieldSources": {
         "type": "Al Toro México",
-        "localTime": "Al Toro México"
+        "localTime": "Al Toro México",
+        "plaza": "https://altoromexico.com/?acc=noticiad&id=53201"
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
+      "status": "confirmed",
+      "plaza": "Plaza de Toros Alberto Balderas"
     },
     {
       "id": "altoromexico-57b6a272f8aa8a",
