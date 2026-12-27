@@ -11,13 +11,14 @@ export function projectVerifiedTimucuy(events, todayKey) {
   const title = "Novillada mixta · Feria de Reyes de Timucuy";
   events.push({
     id,date,time,name:title,title, location:"Timucuy (Yucatán) México", venue:"Plaza de toros de tablado",
+    plaza:"Plaza de toros tradicional de tablado de Timucuy",
     country:"México", channel:"Sin TV", deferred:false, televised:false, televisionUnconfirmed:true,
     type:"Novillada mixta", category:"Novillada", contentType:"festejo",
     participants:["Julio Ventura","José Gustavo El Menona"], breeding:"Santa María (Chocholá)",
     cattleCount:3, sourceDescription:"Tres ejemplares anunciados. Julio Ventura (novillero) y José Gustavo El Menona (becerrista).",
     image:null,eventUrl:url,sourceUrl:url,sourceLocalDate:date,sourceLocalTime:time,sourceTimeZone:"America/Merida",
     sources:[source],sourceDetails:[{name:source,sourceUrl:url,confidence:92,fetchedAt:null}],
-    fieldSources:{date:url,localTime:url,type:url,breeding:url,cattleCount:url,participants:url},confidence:94,status:"confirmed"
+    fieldSources:{date:url,localTime:url,type:url,breeding:url,cattleCount:url,participants:url,plaza:url},confidence:94,status:"confirmed"
   });
   return 1;
 }

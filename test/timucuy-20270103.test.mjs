@@ -8,6 +8,9 @@ test("no mezcla Timucuy con Tizimín y conserva fecha civil y tres ejemplares",(
  assert.equal(rows[0],tizimin);
  const e=rows[1]; assert.deepEqual([e.sourceLocalDate,e.sourceLocalTime,e.sourceTimeZone,e.cattleCount,e.breeding],["2027-01-03","20:00","America/Merida",3,"Santa María (Chocholá)"]);
  assert.equal(new Date(e.sourceLocalDate+"T"+e.sourceLocalTime+":00-06:00").toISOString(),"2027-01-04T02:00:00.000Z");
+ assert.equal(e.venue,"Plaza de toros de tablado");
+ assert.equal(e.plaza,"Plaza de toros tradicional de tablado de Timucuy");
+ assert.equal(e.fieldSources.plaza,e.sourceUrl);
  assert.match(e.sourceDescription,/Tres ejemplares/);
  assert.equal(project(rows,"2026-12-10"),0);
 });
