@@ -89,3 +89,33 @@ test("Céret: cuatro sesiones oficiales, horas locales y ningún cartel o dato s
   assert.deepEqual(duplicate[0],independent);
   assert.equal(duplicate.filter(e=>e.sourceLocalDate==="2027-07-17").length,2);
 });
+
+test("Illescas, 13 de marzo: solo cartel y fuente; preserva los rejones del 14", () => {
+  const events = cards(), before = structuredClone(events);
+  assert.deepEqual(before[0].participants, ["Alejandro Talavante","Juan Ortega","Roca Rey"]);
+  const source = "https://www.maxitoro.com/actualidad/cesar-jimenez-reaparece-en-illescas-13-marzo-sustituyendo-roca-rey-559";
+  assert.equal(add(events,"2026-12-27"),0);
+  assert.deepEqual(events[0],{...before[0],participants:["Alejandro Talavante","Juan Ortega","César Jiménez"],
+    fieldSources:{...before[0].fieldSources,participants:source}});
+  assert.deepEqual(events.slice(1),before.slice(1));
+  assert.equal(add(events,"2026-12-27"),0);
+  const regen = []; add(regen,"2026-12-27");
+  assert.deepEqual(regen,events);
+});
+
+test("Illescas: no sobrescribe otra fuente, cartel o doble identidad", () => {
+  const original = cards()[0];
+  const variations = [{participants:["Otro","Juan Ortega","Roca Rey"]},{breeding:"Otro hierro"},
+    {fieldSources:{...original.fieldSources,participants:"Otra fuente"}},{status:"postponed"},
+    {sourceLocalTime:"18:00"},{sourceLocalTime:null},{plaza:"Otro recinto"},{deferred:true}];
+  for (const diff of variations) {
+    const row = {...structuredClone(original),...diff}, before=structuredClone(row);
+    const list=[row]; add(list,"2026-12-27");
+    assert.deepEqual(row,before);
+    assert.equal(list.filter(r=>r.id===original.id).length,1);
+  }
+  const both=[structuredClone(original),{...structuredClone(original),id:"otro"}];
+  const before=structuredClone(both);
+  add(both,"2026-12-27");
+  assert.deepEqual(both.slice(0,2),before);
+});
