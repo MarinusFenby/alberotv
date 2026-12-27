@@ -58,3 +58,18 @@ export function applyVerifiedJanuaryCartels(events) {
     })
   };
 }
+
+export function fillMeridaNewYearVenue(events, todayKey) {
+  if (!todayKey || merida.date < todayKey) return 0;
+  const hits = events.filter(r => r?.id === merida.id || (r?.contentType === "festejo" &&
+    (r.sourceLocalDate || r.date) === merida.date && r.location === merida.location));
+  if (hits.length !== 1) return 0;
+  const [r] = hits;
+  const venue = "Plaza de Toros Monumental de Mérida";
+  if (r.id !== merida.id || !matches(r,merida) || r.deferred || r.breeding !== "José Barba" ||
+      !same(r.participants,merida.participants) || r.plaza || r.fieldSources?.plaza ||
+      (r.venue && r.venue !== venue)) return 0;
+  r.plaza = venue;
+  r.fieldSources = {...r.fieldSources,plaza:merida.source};
+  return 1;
+}
