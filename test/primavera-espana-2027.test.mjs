@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { projectPrimaveraEspana2027 as apply } from "../scrapers/primavera-espana-2027.mjs";
 const day = "2026-12-23";
 
-test("publica dos carteles confirmados sin inventar hora, televisión ni recuento", () => {
+test("publica tres carteles confirmados sin inventar hora, televisión ni recuento", () => {
   const rows = [];
-  assert.equal(apply(rows,day),2);
+  assert.equal(apply(rows,day),3);
   const [po,se] = rows;
   assert.deepEqual([po.date,po.time,po.plaza,po.type,po.breeding,po.participants],
     ["2027-03-20","18:00","Plaza de Toros de Los Llanos","Corrida mixta","Zacarías Moreno",["Juan Ortega","Pablo Aguado","Manuel Quintana"]]);
@@ -23,14 +23,45 @@ test("publica dos carteles confirmados sin inventar hora, televisión ni recuent
 test("no duplica ni sobrescribe una ficha que aporta la fuente, incluso cancelada", () => {
   const existing = {id:"src",date:"2027-03-28",location:"Sevilla (Sevilla)",type:"Corrida de toros",status:"cancelled"};
   const rows = [existing];
-  assert.equal(apply(rows,day),1);
+  assert.equal(apply(rows,day),2);
   assert.equal(rows[0],existing);
   assert.equal(rows[0].status,"cancelled");
 });
 test("no confunde otras plazas o clases ni repone fechas pasadas", () => {
   const rows = [{date:"2027-03-28",location:"Utrera (Sevilla)",type:"Corrida de toros"},
     {date:"2027-03-20",location:"Pozoblanco (Córdoba)",type:"Novillada sin picadores"}];
-  assert.equal(apply(rows,day),2);
+  assert.equal(apply(rows,day),3);
   assert.equal(apply([],"2027-03-29"),0);
   assert.equal(apply([],null),0);
+});
+
+test("Utrera: anuncia las dos ganaderías, sin reparto, hora o televisión confirmada", () => {
+  const events = []; apply(events,day);
+  const event = events.find(r=>r.id==="utrera-2027-02-27-rejones");
+  assert.deepEqual([event.sourceLocalDate,event.sourceLocalTime,event.plaza,event.type,event.breeding,event.participants],
+    ["2027-02-27",null,"Plaza de Toros de Utrera","Corrida de rejones","Benítez Cubero, Pallarés",
+      ["Andy Cartagena","Diego Ventura","Lea Vicens"]]);
+  assert.equal(event.televised,false);
+  assert.equal(event.televisionUnconfirmed,true);
+  assert.equal(event.fieldSources.localTime,undefined);
+  assert.equal(event.cattleCount,undefined);
+  assert.equal(event.image,null);
+});
+
+test("Utrera: no duplica el cartel bajo rejones, otra hora o cancelación de la fuente", () => {
+  for (const diff of [
+    {type:"Rejones",sourceLocalTime:"17:30"},
+    {status:"cancelled",type:"Corrida de rejones"},
+    {location:"",venue:"Plaza de Toros de Utrera",type:"Rejones"},
+    {type:null}
+  ]) {
+    const row={id:"otro-utrera",date:"2027-02-27",location:"Utrera (Sevilla)",country:"España",
+      contentType:"festejo", ...diff};
+    const before=structuredClone(row), rows=[row];
+    assert.equal(apply(rows,day),2);
+    assert.deepEqual(row,before);
+    assert.equal(rows.some(r=>r.id==="utrera-2027-02-27-rejones"),false);
+  }
+  const different = {id:"utrera-tv",date:"2027-02-27",location:"Utrera",contentType:"programa"};
+  assert.equal(apply([different],day),3);
 });
