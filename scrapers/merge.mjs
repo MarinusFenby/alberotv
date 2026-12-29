@@ -1766,21 +1766,31 @@ export function projectVerifiedPeninsulaWinterCards(events, todayKey) {
     ["peto", "2027-01-03", "17:00", "Peto (Yucatán) México", "Plaza de Toros Rosa Yolanda",
       "Corrida mixta", ["André Lagravere «El Galo»", "Miriam Cabas"], "Quiriceo y Guayabé", 4,
       "2026/10/anuncian-corrida-mixta-en-peto.html"],
+    ["valladolid-yucatan", "2027-01-16", "17:30", "Valladolid (Yucatán) México", "Plaza de Toros La Esperanza",
+      "Corrida mixta", ["Pablo Hermoso de Mendoza", "Gerardo Rivera"], "José Garfias", 4,
+      "2026/12/pablo-hermoso-regresa-valladolid.html", "Corrida charra"],
     ["temax", "2027-01-25", "16:00", "Temax (Yucatán) México", "Plaza de Toros Artesanal",
       "Corrida de toros", ["André Lagravere «El Galo»", "Alejandro Adame"], "San Salvador", 4,
       "2026/12/anuncian-corrida-de-banderilleros-en.html"]
   ];
   let added = 0;
-  for (const [place, date, hour, location, plaza, type, participants, breeding, cattleCount, path] of cards) {
+  for (const [place, date, hour, location, plaza, type, participants, breeding, cattleCount, path, title] of cards) {
     const id = `${place}-${date}-cartel`;
     const sourceUrl = `https://www.peninsulataurina.com/${path}`;
+    const samePlace = row => {
+      const rowPlace = normalizeText([row.location, row.city, row.plaza, row.name, row.title].filter(Boolean).join(" "));
+      if (place !== "valladolid-yucatan") return rowPlace.split(/[^a-z]+/).includes(place);
+      const country = normalizeText(row.country);
+      return /\bvalladolid\b/.test(rowPlace) &&
+        (country ? /^(?:mexico|mx)$/.test(country) : /\b(?:yucatan|mexico|la esperanza)\b/.test(rowPlace));
+    };
     if (date < todayKey || events.some(row => row.id === id || (
       row.contentType !== "programa" && (row.sourceLocalDate || row.date) === date &&
-      normalizeText([row.location, row.plaza, row.name, row.title].filter(Boolean).join(" ")).split(/[^a-z]+/).includes(place)
+      samePlace(row)
     ))) continue;
     const local = { sourceLocalDate: date, sourceLocalTime: hour, sourceTimeZone: "America/Merida" };
     const normalized = normalizeGenericEvent({
-      id, date, time: null, location, plaza,
+      id, date, time: null, location, plaza, ...(title ? {title} : {}),
       country: "México", type, participants, breeding, cattleCount, ...local, sourceUrl,
       channel: "Sin TV", televised: false, televisionUnconfirmed: true,
       fieldSources: { date: sourceUrl, participants: sourceUrl, breeding: sourceUrl,
