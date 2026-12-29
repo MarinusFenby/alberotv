@@ -1698,24 +1698,53 @@ export function projectVerifiedAntaIzcuchaca(events, todayKey) {
 
 // The raw Cartelería location contributes to the existing ID. Correct display, not the input.
 export function correctVerifiedSantaMariaTranspontina(events) {
-  const id = "altoromexico-9f517006b78e96";
-  const matches = events.filter(row => row.id === id);
+  const ids = new Set(["altoromexico-9f517006b78e96", "altoromexico-d72fc63ddf1020"]);
+  const placePattern = /\bsanta maria (?:transportina|transpotina|transpontina)\b/;
+  const matches = events.filter(row => ids.has(row.id) || (
+    (row.sourceLocalDate || row.date) === "2027-01-01" && row.contentType !== "programa" &&
+    placePattern.test(normalizeText(row.location))
+  ));
   if (matches.length !== 1) return false;
-  const row = matches[0];
-  if ((row.sourceLocalDate || row.date) !== "2027-01-01" ||
-      !/\bsanta maria (?:transportina|transpontina)\b/.test(normalizeText(row.location)) ||
-      normalizeText(row.breeding) !== "de santiago" ||
-      ["axel lopez", "emiliano martinez", "adrian brand", "fernando brand"]
-        .some(name => !(row.participants || []).some(person => normalizeText(person) === name))) return false;
+  const [row] = matches;
+  const names = ["axel lopez", "emiliano martinez", "adrian brand", "fernando brand"];
+  if (!ids.has(row.id) || (row.sourceLocalDate || row.date) !== "2027-01-01" ||
+      row.sourceLocalTime !== "17:00" || row.deferred ||
+      (row.status && row.status !== "confirmed") ||
+      !placePattern.test(normalizeText(row.location)) ||
+      normalizeText(row.breeding) !== "de santiago" || row.participants?.length !== names.length ||
+      names.some(name => !row.participants.some(person => normalizeText(person) === name))) return false;
   const location = "Santa María Transpontina (Jalisco) México";
   const plaza = "Plaza de Toros José González «Carnicerito»";
-  const name = /\bsanta maria transportina\b/.test(normalizeText(row.name)) ? location : row.name;
-  if (row.location === location && row.plaza === plaza && row.name === name) return false;
-  Object.assign(row, { location, plaza, ...(name ? {name} : {}), fieldSources: {
+  const name = placePattern.test(normalizeText(row.name)) ? location : row.name;
+  const addPlaza = !row.plaza && !row.venue && !row.fieldSources?.plaza;
+  if (row.location === location && !addPlaza && row.name === name) return false;
+  Object.assign(row, { location, ...(name ? {name} : {}), ...(addPlaza ? {plaza} : {}), fieldSources: {
     ...row.fieldSources,
     location: "https://iieg.gob.mx/ns/wp-content/uploads/2024/08/Encarnaci%C3%B3n-de-D%C3%ADaz.pdf#page=8",
-    plaza: "https://altoromexico.com/?acc=noticiad&id=53250"
+    ...(addPlaza ? {plaza:"https://altoromexico.com/?acc=noticiad&id=53250"} : {})
   } });
+  return true;
+}
+
+export function fillVerifiedLerdoJan1Venue(events, todayKey) {
+  const date = "2027-01-01";
+  const id = "altoromexico-2858e8423b949a";
+  const place = normalizeText("Ciudad Lerdo (Durango) México");
+  if (!todayKey || todayKey > date) return false;
+  const matches = events.filter(row => row.id === id || (
+    (row.sourceLocalDate || row.date) === date && row.contentType !== "programa" &&
+    normalizeText(row.location) === place
+  ));
+  if (matches.length !== 1) return false;
+  const [row] = matches;
+  const names = ["emilio ricaud", "julio romero", "antolin jimenez", "angel gabriel", "joaquin manzur"];
+  if (row.id !== id || row.sourceLocalDate !== date || row.sourceLocalTime !== "17:00" ||
+      normalizeText(row.location) !== place || row.type !== "Novillada" ||
+      row.contentType !== "festejo" || row.status !== "confirmed" || row.deferred ||
+      row.plaza || row.venue || row.fieldSources?.plaza || row.participants?.length !== names.length ||
+      names.some(name => !row.participants.some(person => normalizeText(person) === name))) return false;
+  row.plaza = "Plaza de Toros Alberto Balderas";
+  row.fieldSources = {...row.fieldSources,plaza:"https://www.altoromexico.com/index.php?acc=noticiad&id=53236"};
   return true;
 }
 
@@ -4435,6 +4464,7 @@ async function main() {
     merged, getDateKeyInTimeZone(new Date(), "America/Mexico_City")
   );
   correctVerifiedSantaMariaTranspontina(merged);
+  fillVerifiedLerdoJan1Venue(merged, todayKey);
   restoreVerifiedChristmasCounts(merged, todayKey);
   mergeStats.added += projectVerifiedJalostotitlanCarnaval2027(merged, todayKey);
   mergeStats.added += projectVerifiedWinterSummer2027(merged, todayKey);
