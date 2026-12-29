@@ -35,6 +35,7 @@ import { projectFabricaMariaCorrection } from "./fabrica-maria-override.mjs";
 import { applyEmilianoZapataCount } from "./emiliano-zapata-count-override.mjs";
 import { applyVerifiedValparaisoCartel } from "./valparaiso-20261212-override.mjs";
 import { applyVerifiedJanuaryCartels, fillMeridaNewYearVenue, fillTiziminPocbocVenues, fillMoroleonVenues, fillConfirmedJanuaryVenues } from "./enero-carteles-2027.mjs";
+import { restoreVerifiedJanuaryAliasCards } from "./enero-fichas-alias-2027.mjs";
 import { fillAutlanVenue2027, refineApizacoJan1Subtype } from "./autlan-apizaco-2027.mjs";
 import { projectGuadalajara } from "./guadalajara-20261220-override.mjs";
 
@@ -4662,6 +4663,9 @@ async function main() {
   );
 
   // Ajuste de presentación de Agenda, no reescritura de los datos de archivo.
+  restoreVerifiedJanuaryAliasCards(merged, Object.fromEntries(
+    ["America/Monterrey", "America/Mexico_City", "America/Merida"].map(zone =>
+      [zone, getDateKeyInTimeZone(new Date(), zone)])));
   omitKnownCollectiveFromMexicoAgenda(merged);
   applyVerifiedMixedDecember(merged, todayKey);
   refineApizacoJan1Subtype(merged, todayKey);

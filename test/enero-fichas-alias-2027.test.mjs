@@ -1,0 +1,145 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {restoreVerifiedJanuaryAliasCards as restore} from "../scrapers/enero-fichas-alias-2027.mjs";
+
+// Campos públicos del refresh del 29/12 que eligió el alias de Mundotoro.
+const snapshot = [
+  {
+    "id": "mundotoro-163a32336d570b",
+    "sourceLocalDate": "2027-01-01",
+    "sourceLocalTime": "17:00",
+    "sourceTimeZone": "America/Mexico_City",
+    "location": "Apizaco (Tlaxcala) México",
+    "country": "México",
+    "type": "Novillada",
+    "breeding": "García Méndez",
+    "participants": [
+      "Andrés García",
+      "Olga Casado",
+      "Juan Pablo Ibarra"
+    ],
+    "contentType": "festejo",
+    "status": "confirmed",
+    "deferred": false,
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  },
+  {
+    "id": "mundotoro-a5f369931cc259",
+    "sourceLocalDate": "2027-01-01",
+    "sourceLocalTime": "17:00",
+    "sourceTimeZone": "America/Monterrey",
+    "location": "Ciudad Lerdo (Durango) México",
+    "country": "México",
+    "type": "Novillada",
+    "breeding": "San Antonio de Triana",
+    "participants": [
+      "Emilio Ricaud",
+      "Julio Romero",
+      "Antolín Jiménez",
+      "Ángel Gabriel",
+      "Joaquín Manzur"
+    ],
+    "contentType": "festejo",
+    "status": "confirmed",
+    "deferred": false,
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  },
+  {
+    "id": "mundotoro-9ed4195f390f86",
+    "sourceLocalDate": "2027-01-01",
+    "sourceLocalTime": "16:30",
+    "sourceTimeZone": "America/Merida",
+    "location": "Mérida (Yucatán) México",
+    "country": "México",
+    "type": "Rejones",
+    "breeding": "José Barba",
+    "participants": [
+      "Emiliano Gamero",
+      "Cuauhtémoc Ayala",
+      "Guillermo Hermoso de Mendoza",
+      "Forcados del Aposento de Chamusca"
+    ],
+    "contentType": "festejo",
+    "status": "confirmed",
+    "deferred": false,
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  },
+  {
+    "id": "mundotoro-ab636f6770b57d",
+    "sourceLocalDate": "2027-01-03",
+    "sourceLocalTime": "16:00",
+    "sourceTimeZone": "America/Merida",
+    "location": "Tizimín (Yucatán) México",
+    "country": "México",
+    "type": "Corrida de toros",
+    "breeding": "por designar",
+    "participants": [
+      "Pablo Hermoso de Mendoza",
+      "Leo Valadez"
+    ],
+    "contentType": "festejo",
+    "status": "confirmed",
+    "deferred": false,
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  }
+];
+const today = Object.fromEntries(snapshot.map(r => [r.sourceTimeZone,"2026-12-29"]));
+const by = (rows,id) => rows.find(r => r.id.endsWith(id));
+test("repara las cuatro fichas del refresh sin crear IDs ni modificar horarios", () => {
+  const rows = structuredClone(snapshot);
+  const old = structuredClone(rows);
+  assert.equal(restore(rows,today),4);
+  const apizaco=by(rows,"163a32336d570b"), lerdo=by(rows,"a5f369931cc259");
+  const merida=by(rows,"9ed4195f390f86"), tizimin=by(rows,"ab636f6770b57d");
+  assert.deepEqual([apizaco.plaza,apizaco.type,apizaco.cattleCount],
+    ["Plaza de Toros Monumental Rodolfo Rodríguez El Pana","Novillada con picadores",6]);
+  assert.equal(lerdo.plaza,"Plaza de Toros Alberto Balderas");
+  assert.equal(lerdo.cattleCount,undefined);
+  assert.equal(lerdo.breeding,"San Antonio de Triana");
+  assert.equal(merida.participants.length,3);
+  assert.equal(merida.plaza,"Plaza de Toros Monumental de Mérida");
+  assert.equal(merida.cattleCount,6);
+  assert.deepEqual([tizimin.breeding,tizimin.cattleCount,tizimin.type,tizimin.plaza],
+    ["La Estancia",4,"Festejo mixto","Plaza de toros artesanal de Tizimín"]);
+  assert.deepEqual(rows.map(r=>[r.id,r.sourceLocalDate,r.sourceLocalTime,r.sourceTimeZone]),
+    old.map(r=>[r.id,r.sourceLocalDate,r.sourceLocalTime,r.sourceTimeZone]));
+  assert.equal(restore(rows,today),0);
+});
+test("no sobrescribe cambios, no elige duplicados y no toca otros días", () => {
+  const a=by(snapshot,"ab636f6770b57d"), l=by(snapshot,"a5f369931cc259");
+  const m=by(snapshot,"9ed4195f390f86");
+  const negatives=[
+    [{...a,breeding:"Otro hierro"}],
+    [{...a,sourceLocalDate:"2027-01-17"}],
+    [{...a,status:"cancelled"}],
+    [{...l,plaza:"Otro recinto"}],
+    [{...m,participants:[...m.participants,"Otro rejoneador"]}],
+    [a,{...a,id:"altoromexico-1be6d32444219a"}],
+  ];
+  for (const original of negatives) {
+    const rows=structuredClone(original);
+    assert.equal(restore(rows,today),0);
+    assert.deepEqual(rows,original);
+  }
+  assert.equal(restore(structuredClone(snapshot),Object.fromEntries(snapshot.map(r=>[r.sourceTimeZone,"2027-01-04"]))),0);
+});
+test("la variante canónica responde igual y conserva los recuentos en conflicto", () => {
+  const rows=structuredClone(snapshot);
+  by(rows,"9ed4195f390f86").id="altoromexico-6280f0be567990";
+  by(rows,"6280f0be567990").cattleCount=5;
+  assert.equal(restore(rows,today),4);
+  assert.equal(by(rows,"6280f0be567990").cattleCount,5);
+  assert.equal(by(rows,"6280f0be567990").participants.length,3);
+});
