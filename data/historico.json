@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-29T18:13:50.870Z",
-  "throughDate": "2026-12-29",
-  "eventCount": 857,
+  "generatedAt": "2026-12-29T23:55:52.788Z",
+  "throughDate": "2026-12-30",
+  "eventCount": 858,
   "events": [
     {
       "id": "cmm-2026-07-25-1245-1",
@@ -36168,6 +36168,41 @@
       ],
       "sourceLocalEndDate": "2026-12-28",
       "sourceLocalEndTime": "13:52"
+    },
+    {
+      "id": "cmm-2026-12-29-0600-1",
+      "date": "2026-12-29",
+      "time": "06:00",
+      "channel": "CMM",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "NUESTRO CAMPO BRAVO (2009)",
+      "title": "NUESTRO CAMPO BRAVO (2009)",
+      "image": null,
+      "eventUrl": "https://www.cmmplay.es/live/469",
+      "sourceUrl": "https://www.cmmplay.es/live/469",
+      "sources": [
+        "CMM"
+      ],
+      "sourceDetails": [
+        {
+          "name": "CMM",
+          "confidence": 98,
+          "sourceUrl": "https://www.cmmplay.es/live/469",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "type": "CMM"
+      },
+      "confidence": 100,
+      "status": "confirmed"
     }
   ]
 }
