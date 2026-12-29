@@ -1,18 +1,17 @@
 {
   "scraperVersion": "2026-12-10-v7-canal-sur-epg",
   "source": "Programas taurinos",
-  "updatedAt": "2026-12-28T19:45:54.007Z",
+  "updatedAt": "2026-12-29T02:46:03.483Z",
   "timeZone": "Europe/Madrid",
   "checked": 4,
-  "programsPresent": 1,
-  "programsWithTime": 1,
-  "emissionsFound": 2,
+  "programsPresent": 0,
+  "programsWithTime": 0,
+  "emissionsFound": 0,
   "diagnostics": [
     {
       "channel": "Canal Sur",
       "url": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
       "coverageDays": [
-        "2026-12-28",
         "2026-12-29",
         "2026-12-30"
       ],
@@ -25,7 +24,6 @@
       "channel": "Canal Sur Andalucía",
       "url": "https://www.canalsur.es/guia-programacion/canal-sur-andalucia-80/",
       "coverageDays": [
-        "2026-12-28",
         "2026-12-29",
         "2026-12-30"
       ],
@@ -38,20 +36,18 @@
       "channel": "Andalucía Televisión",
       "url": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
       "coverageDays": [
-        "2026-12-28",
         "2026-12-29",
         "2026-12-30"
       ],
       "observedDistributorSlot": false,
       "conflictedIds": [],
       "status": "observed",
-      "emissionsFound": 2
+      "emissionsFound": 0
     },
     {
       "channel": "Canal Sur 2 Accesible",
       "url": "https://www.canalsur.es/guia-programacion/canal-sur-2-accesible-81/",
       "coverageDays": [
-        "2026-12-28",
         "2026-12-29",
         "2026-12-30"
       ],
@@ -61,64 +57,5 @@
       "emissionsFound": 0
     }
   ],
-  "events": [
-    {
-      "id": "toros-para-todos-2026-12-28-0000-andalucia-television",
-      "title": "Toros para Todos",
-      "name": "Toros para Todos",
-      "date": "2026-12-28",
-      "time": "00:00",
-      "channel": "Andalucía Televisión",
-      "location": "Televisión",
-      "participants": [],
-      "contentType": "programa",
-      "type": "Programa taurino",
-      "sourceLocalDate": "2026-12-28",
-      "sourceLocalTime": "00:00",
-      "sourceLocalEndDate": "2026-12-28",
-      "sourceLocalEndTime": "00:45",
-      "sourceTimeZone": "Europe/Madrid",
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "status": "confirmed",
-      "source": "Andalucía Televisión",
-      "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
-      "eventUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
-      "channels": [
-        "Andalucía Televisión"
-      ],
-      "scheduleSourceUrls": [
-        "https://www.canalsur.es/guia-programacion/andalucia-television-75/"
-      ]
-    },
-    {
-      "id": "toros-para-todos-2026-12-28-1300-andalucia-television",
-      "title": "Toros para Todos",
-      "name": "Toros para Todos",
-      "date": "2026-12-28",
-      "time": "13:00",
-      "channel": "Andalucía Televisión",
-      "location": "Televisión",
-      "participants": [],
-      "contentType": "programa",
-      "type": "Programa taurino",
-      "sourceLocalDate": "2026-12-28",
-      "sourceLocalTime": "13:00",
-      "sourceLocalEndDate": "2026-12-28",
-      "sourceLocalEndTime": "13:52",
-      "sourceTimeZone": "Europe/Madrid",
-      "televised": true,
-      "televisionUnconfirmed": false,
-      "status": "confirmed",
-      "source": "Andalucía Televisión",
-      "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
-      "eventUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
-      "channels": [
-        "Andalucía Televisión"
-      ],
-      "scheduleSourceUrls": [
-        "https://www.canalsur.es/guia-programacion/andalucia-television-75/"
-      ]
-    }
-  ]
+  "events": []
 }
