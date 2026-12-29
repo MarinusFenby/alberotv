@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-29T10:25:54.860Z",
+  "generatedAt": "2026-12-29T18:13:50.866Z",
   "degraded": true,
-  "eventCount": 965,
-  "bullfightingEventCount": 794,
-  "programCount": 171,
+  "eventCount": 974,
+  "bullfightingEventCount": 805,
+  "programCount": 169,
   "mergeStats": {
     "historicalCandidates": 1714,
     "historicalPreserved": 857,
     "historicalDuplicatesMerged": 857,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 117,
-    "merged": 28,
+    "added": 126,
+    "merged": 37,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
     "reschedulesApplied": 0,
@@ -21,19 +21,19 @@
     "oneToro": 1,
     "programasTaurinos": 0,
     "canalSur": 0,
-    "cmm": 13,
+    "cmm": 11,
     "canalExtremadura": 0,
-    "mundoToro": 3,
+    "mundoToro": 19,
     "lasVentas": 12,
     "vaDeToros": 21,
     "aplausos": 0,
-    "alToroMexico": 32
+    "alToroMexico": 33
   },
   "sourceHealth": {
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2026-12-29T10:25:16.126Z",
+      "fetchedAt": "2026-12-29T18:13:05.365Z",
       "status": "ok",
       "error": null
     },
@@ -43,26 +43,26 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2026-12-29T10:25:55.068Z"
+      "lastAttemptAt": "2026-12-29T18:13:50.966Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
       "eventCount": 0,
-      "fetchedAt": "2026-12-29T10:25:52.996Z",
+      "fetchedAt": "2026-12-29T18:13:48.155Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2026-12-29T10:25:26.527Z",
+      "fetchedAt": "2026-12-29T18:13:17.255Z",
       "status": "ok",
       "error": null
     },
     "cmm": {
       "label": "CMM",
-      "eventCount": 13,
-      "fetchedAt": "2026-12-29T10:25:26.566Z",
+      "eventCount": 11,
+      "fetchedAt": "2026-12-29T18:13:17.304Z",
       "status": "ok",
       "error": null
     },
@@ -75,8 +75,8 @@
     },
     "mundoToro": {
       "label": "Mundotoro",
-      "eventCount": 3,
-      "fetchedAt": "2026-12-29T10:25:35.674Z",
+      "eventCount": 19,
+      "fetchedAt": "2026-12-29T18:13:28.780Z",
       "status": "ok",
       "error": null
     },
@@ -117,8 +117,8 @@
     },
     "alToroMexico": {
       "label": "Al Toro México",
-      "eventCount": 32,
-      "fetchedAt": "2026-12-29T10:25:37.576Z",
+      "eventCount": 33,
+      "fetchedAt": "2026-12-29T18:13:31.020Z",
       "status": "ok",
       "error": null
     }
@@ -36461,13 +36461,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-29T10:25:35.674Z"
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -36556,7 +36556,7 @@
       "status": "confirmed"
     },
     {
-      "id": "altoromexico-8f69c5c39f4501",
+      "id": "mundotoro-163a32336d570b",
       "date": "2027-01-01",
       "time": null,
       "channel": "Sin TV",
@@ -36564,7 +36564,7 @@
       "televised": false,
       "televisionUnconfirmed": false,
       "location": "Apizaco (Tlaxcala) México",
-      "type": "Novillada con picadores",
+      "type": "Novillada",
       "contentType": "festejo",
       "breeding": "García Méndez",
       "participants": [
@@ -36577,34 +36577,37 @@
       "image": null,
       "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
       "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-      "sourceLocalDate": "2027-01-01",
-      "sourceLocalTime": "17:00",
-      "sourceTimeZone": "America/Mexico_City",
-      "cattleCount": 6,
-      "sourceDescription": "Novillada de Año Nuevo",
       "sources": [
+        "Mundotoro",
         "Al Toro México"
       ],
       "sourceDetails": [
         {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        },
+        {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
-        "type": "https://www.latierradeltoro.es/daniel-luque-y-olga-casado-anunciados-en-los-festejos-de-navidad-y-ano-nuevo-en-apizaco/225990/",
-        "localTime": "Al Toro México",
-        "plaza": "https://www.altoromexico.com/index.php?acc=noticiad&id=53253"
+        "type": "Al Toro México",
+        "localTime": "Al Toro México"
       },
       "country": "México",
-      "confidence": 95,
+      "confidence": 97,
       "status": "confirmed",
-      "plaza": "Plaza de Toros Monumental Rodolfo Rodríguez El Pana"
+      "sourceLocalDate": "2027-01-01",
+      "sourceLocalTime": "17:00",
+      "sourceTimeZone": "America/Mexico_City"
     },
     {
-      "id": "altoromexico-2858e8423b949a",
+      "id": "mundotoro-a5f369931cc259",
       "date": "2027-01-01",
       "time": null,
       "channel": "Sin TV",
@@ -36627,20 +36630,22 @@
       "image": null,
       "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
       "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-      "sourceLocalDate": "2027-01-01",
-      "sourceLocalTime": "17:00",
-      "sourceTimeZone": "America/Monterrey",
-      "cattleCount": 5,
-      "sourceDescription": "Novillada de Año Nuevo",
       "sources": [
+        "Mundotoro",
         "Al Toro México"
       ],
       "sourceDetails": [
         {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        },
+        {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -36648,8 +36653,11 @@
         "localTime": "Al Toro México"
       },
       "country": "México",
-      "confidence": 95,
-      "status": "confirmed"
+      "confidence": 97,
+      "status": "confirmed",
+      "sourceLocalDate": "2027-01-01",
+      "sourceLocalTime": "17:00",
+      "sourceTimeZone": "America/Monterrey"
     },
     {
       "id": "velille-2027-01-01-corrida",
@@ -36703,7 +36711,7 @@
       }
     },
     {
-      "id": "altoromexico-5c796a5e144cce",
+      "id": "mundotoro-4ca0fa1b778885",
       "date": "2027-01-01",
       "time": null,
       "channel": "Sin TV",
@@ -36713,7 +36721,7 @@
       "location": "Durango (Durango) México",
       "type": "Corrida de toros",
       "contentType": "festejo",
-      "breeding": "",
+      "breeding": "por designar",
       "participants": [
         "Fermín Espinosa Armillita IV",
         "Eduardo Neyra",
@@ -36724,20 +36732,22 @@
       "image": null,
       "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
       "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-      "sourceLocalDate": "2027-01-01",
-      "sourceLocalTime": "16:30",
-      "sourceTimeZone": "America/Monterrey",
-      "cattleCount": 5,
-      "sourceDescription": "Corrida de Año Nuevo",
       "sources": [
+        "Mundotoro",
         "Al Toro México"
       ],
       "sourceDetails": [
         {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        },
+        {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -36745,8 +36755,11 @@
         "localTime": "Al Toro México"
       },
       "country": "México",
-      "confidence": 94,
-      "status": "confirmed"
+      "confidence": 97,
+      "status": "confirmed",
+      "sourceLocalDate": "2027-01-01",
+      "sourceLocalTime": "16:30",
+      "sourceTimeZone": "America/Monterrey"
     },
     {
       "id": "mundotoro-0942a9a058e43f",
@@ -36779,13 +36792,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2026-12-29T10:25:35.674Z"
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -36804,7 +36817,7 @@
       "cattleCount": 7
     },
     {
-      "id": "altoromexico-6280f0be567990",
+      "id": "mundotoro-9ed4195f390f86",
       "date": "2027-01-01",
       "time": null,
       "channel": "Sin TV",
@@ -36818,39 +36831,42 @@
       "participants": [
         "Emiliano Gamero",
         "Cuauhtémoc Ayala",
-        "Guillermo Hermoso de Mendoza"
+        "Guillermo Hermoso de Mendoza",
+        "Forcados del Aposento de Chamusca"
       ],
       "name": "Mérida (Yucatán) México",
       "title": null,
       "image": null,
       "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
       "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-      "sourceLocalDate": "2027-01-01",
-      "sourceLocalTime": "16:30",
-      "sourceTimeZone": "America/Merida",
-      "cattleCount": 6,
-      "sourceDescription": "Corrida de año nuevo (rejones)",
       "sources": [
+        "Mundotoro",
         "Al Toro México"
       ],
       "sourceDetails": [
         {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        },
+        {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
         "type": "Al Toro México",
-        "localTime": "Al Toro México",
-        "participants": "https://www.altoromexico.com/?acc=noticiad&id=53274",
-        "plaza": "https://www.altoromexico.com/?acc=noticiad&id=53274"
+        "localTime": "Al Toro México"
       },
       "country": "México",
-      "confidence": 95,
+      "confidence": 97,
       "status": "confirmed",
-      "plaza": "Plaza de Toros Monumental de Mérida"
+      "sourceLocalDate": "2027-01-01",
+      "sourceLocalTime": "16:30",
+      "sourceTimeZone": "America/Merida"
     },
     {
       "id": "peto-2027-01-01-cartel",
@@ -36909,7 +36925,7 @@
       "deferred": false,
       "televised": false,
       "televisionUnconfirmed": false,
-      "location": "Santa María Transpotina (Jalisco) México",
+      "location": "Santa María Transpontina (Jalisco) México",
       "type": "Novillada",
       "contentType": "festejo",
       "breeding": "De Santiago",
@@ -36919,7 +36935,7 @@
         "Adrián Brand",
         "Fernando Brand"
       ],
-      "name": "Santa María Transpotina (Jalisco) México",
+      "name": "Santa María Transpontina (Jalisco) México",
       "title": null,
       "image": null,
       "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
@@ -36937,16 +36953,19 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
         "type": "Al Toro México",
-        "localTime": "Al Toro México"
+        "localTime": "Al Toro México",
+        "location": "https://iieg.gob.mx/ns/wp-content/uploads/2024/08/Encarnaci%C3%B3n-de-D%C3%ADaz.pdf#page=8",
+        "plaza": "https://altoromexico.com/?acc=noticiad&id=53250"
       },
       "country": "México",
       "confidence": 95,
-      "status": "confirmed"
+      "status": "confirmed",
+      "plaza": "Plaza de Toros José González «Carnicerito»"
     },
     {
       "id": "cmm-2027-01-02-0730-7",
@@ -37090,7 +37109,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -37311,7 +37330,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -37323,6 +37342,46 @@
       "confidence": 95,
       "status": "confirmed",
       "plaza": "Plaza de Toros Alberto Balderas"
+    },
+    {
+      "id": "mundotoro-cf2c0bad3eadbb",
+      "date": "2027-01-03",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "Autlán de la Grana (Jalisco) México",
+      "type": "Novillada",
+      "contentType": "festejo",
+      "breeding": "Fernando Lomelí",
+      "participants": [
+        "Alejandro Fernández",
+        "Axel López",
+        "Morales Ramos Espartaco"
+      ],
+      "name": "Autlán de la Grana (Jalisco) México",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.mundotoro.com/carteles-taurinos",
+      "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+      "sources": [
+        "Mundotoro"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Mundotoro"
+      },
+      "country": "México",
+      "confidence": 89,
+      "status": "probable"
     },
     {
       "id": "peto-2027-01-03-cartel",
@@ -37375,7 +37434,7 @@
       "status": "confirmed"
     },
     {
-      "id": "altoromexico-1be6d32444219a",
+      "id": "mundotoro-ab636f6770b57d",
       "date": "2027-01-03",
       "time": null,
       "channel": "Sin TV",
@@ -37383,9 +37442,9 @@
       "televised": false,
       "televisionUnconfirmed": false,
       "location": "Tizimín (Yucatán) México",
-      "type": "Festejo mixto",
+      "type": "Corrida de toros",
       "contentType": "festejo",
-      "breeding": "La Estancia",
+      "breeding": "por designar",
       "participants": [
         "Pablo Hermoso de Mendoza",
         "Leo Valadez"
@@ -37395,35 +37454,37 @@
       "image": null,
       "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
       "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-      "sourceLocalDate": "2027-01-03",
-      "sourceLocalTime": "16:00",
-      "sourceTimeZone": "America/Merida",
-      "cattleCount": 4,
-      "sourceDescription": "Primera corrida de feria",
       "sources": [
+        "Mundotoro",
         "Al Toro México"
       ],
       "sourceDetails": [
         {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        },
+        {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
-        "type": "https://www.peninsulataurina.com/2026/11/conozca-los-carteles-de-la-feria-de.html",
-        "localTime": "Al Toro México",
-        "breeding": "https://www.peninsulataurina.com/2026/12/la-estancia-lidiara-en-la-feria-de.html",
-        "plaza": "https://www.peninsulataurina.com/2026/11/conozca-los-carteles-de-la-feria-de.html"
+        "type": "Al Toro México",
+        "localTime": "Al Toro México"
       },
       "country": "México",
-      "confidence": 94,
+      "confidence": 97,
       "status": "confirmed",
-      "plaza": "Plaza de toros artesanal de Tizimín"
+      "sourceLocalDate": "2027-01-03",
+      "sourceLocalTime": "16:00",
+      "sourceTimeZone": "America/Merida"
     },
     {
-      "id": "altoromexico-ccb4ef1ed54fa2",
+      "id": "mundotoro-88faf72ffc7ba8",
       "date": "2027-01-03",
       "time": null,
       "channel": "Sin TV",
@@ -37433,7 +37494,7 @@
       "location": "Tlaltenango (Zacatecas) México",
       "type": "Corrida de toros",
       "contentType": "festejo",
-      "breeding": "",
+      "breeding": "por designar",
       "participants": [
         "Emilio de Frutos",
         "Ángel Jiménez",
@@ -37447,104 +37508,118 @@
       "image": null,
       "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
       "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-      "sourceLocalDate": "2027-01-03",
-      "sourceLocalTime": "16:30",
-      "sourceTimeZone": "America/Mexico_City",
-      "cattleCount": 6,
-      "sourceDescription": "Corrida del Pueblo",
       "sources": [
+        "Mundotoro",
         "Al Toro México"
       ],
       "sourceDetails": [
         {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        },
+        {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
         "type": "Al Toro México",
-        "localTime": "Al Toro México",
-        "plaza": "https://www.altoromexico.com/index.php?acc=noticiad&id=53101"
+        "localTime": "Al Toro México"
       },
       "country": "México",
-      "confidence": 94,
+      "confidence": 97,
       "status": "confirmed",
-      "plaza": "Plaza de Toros Julián Llaguno"
+      "sourceLocalDate": "2027-01-03",
+      "sourceLocalTime": "16:30",
+      "sourceTimeZone": "America/Mexico_City"
     },
     {
-      "id": "cmm-2027-01-04-0600-12",
+      "id": "mundotoro-c9d1bd0acac283",
       "date": "2027-01-04",
-      "time": "06:00",
-      "channel": "CMM",
+      "time": null,
+      "channel": "Sin TV",
       "deferred": false,
-      "televised": true,
+      "televised": false,
       "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "NUESTRO CAMPO BRAVO (2009)",
-      "title": "NUESTRO CAMPO BRAVO (2009)",
+      "location": "Monumental de Manizales (Caldas) Colombia",
+      "type": "Novillada",
+      "contentType": "festejo",
+      "breeding": "Salento",
+      "participants": [
+        "Christian Restrepo",
+        "Héctor Gutiérrez",
+        "Luis Miguel Castrillón",
+        "Olga Casado"
+      ],
+      "name": "Monumental de Manizales (Caldas) Colombia",
+      "title": null,
       "image": null,
-      "eventUrl": "https://www.cmmplay.es/live/469",
-      "sourceUrl": "https://www.cmmplay.es/live/469",
+      "eventUrl": "https://www.mundotoro.com/carteles-taurinos",
+      "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
       "sources": [
-        "CMM"
+        "Mundotoro"
       ],
       "sourceDetails": [
         {
-          "name": "CMM",
-          "confidence": 98,
-          "sourceUrl": "https://www.cmmplay.es/live/469",
-          "fetchedAt": null
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
         }
       ],
       "fieldSources": {
-        "type": "CMM"
+        "type": "Mundotoro"
       },
-      "confidence": 100,
-      "status": "confirmed"
+      "country": "Colombia",
+      "confidence": 89,
+      "status": "probable"
     },
     {
-      "id": "cmm-2027-01-04-0620-13",
-      "date": "2027-01-04",
-      "time": "06:20",
-      "channel": "CMM",
+      "id": "mundotoro-1dae410034bcf3",
+      "date": "2027-01-05",
+      "time": null,
+      "channel": "Sin TV",
       "deferred": false,
-      "televised": true,
+      "televised": false,
       "televisionUnconfirmed": false,
-      "location": "Televisión",
-      "type": "Programa taurino",
-      "contentType": "programa",
-      "breeding": "",
-      "participants": [],
-      "name": "NUESTRO CAMPO BRAVO (2009)",
-      "title": "NUESTRO CAMPO BRAVO (2009)",
+      "location": "Monumental de Manizales (Caldas) Colombia",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Mondoñedo",
+      "participants": [
+        "Cristóbal Pardo Jr",
+        "David Galván",
+        "Román"
+      ],
+      "name": "Monumental de Manizales (Caldas) Colombia",
+      "title": null,
       "image": null,
-      "eventUrl": "https://www.cmmplay.es/live/469",
-      "sourceUrl": "https://www.cmmplay.es/live/469",
+      "eventUrl": "https://www.mundotoro.com/carteles-taurinos",
+      "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
       "sources": [
-        "CMM"
+        "Mundotoro"
       ],
       "sourceDetails": [
         {
-          "name": "CMM",
-          "confidence": 98,
-          "sourceUrl": "https://www.cmmplay.es/live/469",
-          "fetchedAt": null
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
         }
       ],
       "fieldSources": {
-        "type": "CMM"
+        "type": "Mundotoro"
       },
-      "confidence": 100,
-      "status": "confirmed"
+      "country": "Colombia",
+      "confidence": 89,
+      "status": "probable"
     },
     {
-      "id": "altoromexico-1a8ba7a4ecb976",
+      "id": "mundotoro-5a1ad74fb69ae7",
       "date": "2027-01-05",
       "time": null,
       "channel": "Sin TV",
@@ -37564,34 +37639,77 @@
       "image": null,
       "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
       "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-      "sourceLocalDate": "2027-01-05",
-      "sourceLocalTime": "16:30",
-      "sourceTimeZone": "America/Merida",
-      "cattleCount": 4,
-      "sourceDescription": "Corrida de feria",
       "sources": [
+        "Mundotoro",
         "Al Toro México"
       ],
       "sourceDetails": [
         {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        },
+        {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
         "type": "Al Toro México",
-        "localTime": "Al Toro México",
-        "plaza": "https://www.peninsulataurina.com/2026/10/pocboc-suma-otra-corrida-sus-fiestas.html"
+        "localTime": "Al Toro México"
       },
       "country": "México",
-      "confidence": 95,
+      "confidence": 97,
       "status": "confirmed",
-      "plaza": "Plaza de toros artesanal de Pocboc"
+      "sourceLocalDate": "2027-01-05",
+      "sourceLocalTime": "16:30",
+      "sourceTimeZone": "America/Merida"
     },
     {
-      "id": "altoromexico-3746c32345d2d7",
+      "id": "mundotoro-5c5cfccfe4caff",
+      "date": "2027-01-06",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "Monumental de Manizales (Caldas) Colombia",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Las Ventas del Espíritu Santo",
+      "participants": [
+        "Juan de Castilla",
+        "Tomás Rufo",
+        "Víctor Hernández"
+      ],
+      "name": "Monumental de Manizales (Caldas) Colombia",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.mundotoro.com/carteles-taurinos",
+      "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+      "sources": [
+        "Mundotoro"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Mundotoro"
+      },
+      "country": "Colombia",
+      "confidence": 89,
+      "status": "probable"
+    },
+    {
+      "id": "mundotoro-99682c67ee6a60",
       "date": "2027-01-06",
       "time": null,
       "channel": "Sin TV",
@@ -37611,20 +37729,22 @@
       "image": null,
       "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
       "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-      "sourceLocalDate": "2027-01-06",
-      "sourceLocalTime": "18:00",
-      "sourceTimeZone": "America/Merida",
-      "cattleCount": 4,
-      "sourceDescription": "Corrida de feria",
       "sources": [
+        "Mundotoro",
         "Al Toro México"
       ],
       "sourceDetails": [
         {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        },
+        {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -37632,8 +37752,51 @@
         "localTime": "Al Toro México"
       },
       "country": "México",
-      "confidence": 95,
-      "status": "confirmed"
+      "confidence": 97,
+      "status": "confirmed",
+      "sourceLocalDate": "2027-01-06",
+      "sourceLocalTime": "18:00",
+      "sourceTimeZone": "America/Merida"
+    },
+    {
+      "id": "mundotoro-88a7539a7124b7",
+      "date": "2027-01-07",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "Monumental de Manizales (Caldas) Colombia",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Santa Bárbara",
+      "participants": [
+        "Antonio Ferrera",
+        "José Arcila",
+        "Marco Pérez"
+      ],
+      "name": "Monumental de Manizales (Caldas) Colombia",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.mundotoro.com/carteles-taurinos",
+      "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+      "sources": [
+        "Mundotoro"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Mundotoro"
+      },
+      "country": "Colombia",
+      "confidence": 89,
+      "status": "probable"
     },
     {
       "id": "altoromexico-2ae0d7d28fdb26",
@@ -37673,7 +37836,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -37688,7 +37851,47 @@
       "plaza": "Plaza de Toros Portátil de la Feria"
     },
     {
-      "id": "altoromexico-25220c94a607f9",
+      "id": "mundotoro-3aed7e2c475580",
+      "date": "2027-01-09",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "Monumental de Manizales (Caldas) Colombia",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Juan Bernardo Caicedo",
+      "participants": [
+        "Daniel Luque",
+        "David de Miranda",
+        "Luis Bolívar"
+      ],
+      "name": "Monumental de Manizales (Caldas) Colombia",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.mundotoro.com/carteles-taurinos",
+      "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+      "sources": [
+        "Mundotoro"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Mundotoro"
+      },
+      "country": "Colombia",
+      "confidence": 89,
+      "status": "probable"
+    },
+    {
+      "id": "mundotoro-50bc29cdd4be37",
       "date": "2027-01-09",
       "time": null,
       "channel": "Sin TV",
@@ -37696,7 +37899,7 @@
       "televised": false,
       "televisionUnconfirmed": false,
       "location": "Tepeapulco (Hidalgo) México",
-      "type": "Festejo mixto",
+      "type": "Corrida de toros",
       "contentType": "festejo",
       "breeding": "Rancho Seco, Enrique Fraga",
       "participants": [
@@ -37709,31 +37912,74 @@
       "image": null,
       "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
       "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-      "sourceLocalDate": "2027-01-09",
-      "sourceLocalTime": "16:00",
-      "sourceTimeZone": "America/Mexico_City",
-      "cattleCount": 6,
-      "sourceDescription": "Corrida de feria",
       "sources": [
+        "Mundotoro",
         "Al Toro México"
       ],
       "sourceDetails": [
         {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        },
+        {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
-        "type": "https://www.xn--tupeatv-7za.com/2026/12/presentan-cartel-taurino-en-tepeapulco.html",
-        "localTime": "Al Toro México",
-        "plaza": "https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/"
+        "type": "Al Toro México",
+        "localTime": "Al Toro México"
       },
       "country": "México",
-      "confidence": 95,
+      "confidence": 97,
       "status": "confirmed",
-      "plaza": "Plaza de Toros San Marcos"
+      "sourceLocalDate": "2027-01-09",
+      "sourceLocalTime": "16:00",
+      "sourceTimeZone": "America/Mexico_City"
+    },
+    {
+      "id": "mundotoro-7b1b5bf4cc311d",
+      "date": "2027-01-10",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "Monumental de Manizales (Caldas) Colombia",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "Ernesto Gutiérrez",
+      "participants": [
+        "Juan de Castilla",
+        "Juan Ortega",
+        "Sebastián Castella"
+      ],
+      "name": "Monumental de Manizales (Caldas) Colombia",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.mundotoro.com/carteles-taurinos",
+      "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+      "sources": [
+        "Mundotoro"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-29T18:13:28.780Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Mundotoro"
+      },
+      "country": "Colombia",
+      "confidence": 89,
+      "status": "probable"
     },
     {
       "id": "altoromexico-d3c6a2f40d4914",
@@ -37770,7 +38016,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -37818,7 +38064,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -37830,6 +38076,56 @@
       "confidence": 95,
       "status": "confirmed",
       "plaza": "Plaza de Toros Alma Barragán"
+    },
+    {
+      "id": "valladolid-yucatan-2027-01-16-cartel",
+      "date": "2027-01-16",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "location": "Valladolid (Yucatán) México",
+      "type": "Festejo mixto",
+      "contentType": "festejo",
+      "breeding": "José Garfias",
+      "participants": [
+        "Pablo Hermoso de Mendoza",
+        "Gerardo Rivera"
+      ],
+      "name": "Corrida charra",
+      "title": "Corrida charra",
+      "image": null,
+      "eventUrl": "https://www.peninsulataurina.com/2026/12/pablo-hermoso-regresa-valladolid.html",
+      "sourceUrl": "https://www.peninsulataurina.com/2026/12/pablo-hermoso-regresa-valladolid.html",
+      "sourceLocalDate": "2027-01-16",
+      "sourceLocalTime": "17:30",
+      "sourceTimeZone": "America/Merida",
+      "cattleCount": 4,
+      "plaza": "Plaza de Toros La Esperanza",
+      "sources": [
+        "Península Taurina"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Península Taurina",
+          "confidence": 80,
+          "sourceUrl": "https://www.peninsulataurina.com/2026/12/pablo-hermoso-regresa-valladolid.html",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://www.peninsulataurina.com/2026/12/pablo-hermoso-regresa-valladolid.html",
+        "participants": "https://www.peninsulataurina.com/2026/12/pablo-hermoso-regresa-valladolid.html",
+        "breeding": "https://www.peninsulataurina.com/2026/12/pablo-hermoso-regresa-valladolid.html",
+        "cattleCount": "https://www.peninsulataurina.com/2026/12/pablo-hermoso-regresa-valladolid.html",
+        "type": "https://www.peninsulataurina.com/2026/12/pablo-hermoso-regresa-valladolid.html",
+        "localTime": "https://www.peninsulataurina.com/2026/12/pablo-hermoso-regresa-valladolid.html",
+        "plaza": "https://www.peninsulataurina.com/2026/12/pablo-hermoso-regresa-valladolid.html"
+      },
+      "country": "México",
+      "confidence": 95,
+      "status": "confirmed"
     },
     {
       "id": "altoromexico-ed884327f6ce31",
@@ -37867,7 +38163,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -37914,7 +38210,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -37926,6 +38222,52 @@
       "confidence": 95,
       "status": "confirmed",
       "plaza": "Plaza de Toros Monumental Avilés"
+    },
+    {
+      "id": "altoromexico-d81c1302f3b8c2",
+      "date": "2027-01-17",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "Rincón de Romos (Aguascalientes) México",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "De Guadiana",
+      "participants": [
+        "Fermín Espinosa Armillita IV",
+        "Diego Sánchez",
+        "Leo Valadez"
+      ],
+      "name": "Rincón de Romos (Aguascalientes) México",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceLocalDate": "2027-01-17",
+      "sourceLocalTime": "17:00",
+      "sourceTimeZone": "America/Mexico_City",
+      "cattleCount": 6,
+      "sourceDescription": "Corrida del Señor de las Angustias",
+      "sources": [
+        "Al Toro México"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Al Toro México",
+          "confidence": 92,
+          "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Al Toro México",
+        "localTime": "Al Toro México"
+      },
+      "country": "México",
+      "confidence": 95,
+      "status": "confirmed"
     },
     {
       "id": "altoromexico-6ed6e313c898a1",
@@ -37958,7 +38300,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -38007,7 +38349,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -38056,7 +38398,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -38104,7 +38446,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -38150,7 +38492,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -38297,7 +38639,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -38343,7 +38685,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -38391,7 +38733,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -38439,7 +38781,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -38487,7 +38829,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -38535,7 +38877,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -38583,7 +38925,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -38631,7 +38973,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2026-12-29T10:25:37.576Z"
+          "fetchedAt": "2026-12-29T18:13:31.020Z"
         }
       ],
       "fieldSources": {
@@ -39017,6 +39359,49 @@
         "venue": "https://torofiesta.com/49479-magescq-17/",
         "breeding": "https://torofiesta.com/49479-magescq-17/",
         "cattleCount": "https://torofiesta.com/49479-magescq-17/"
+      },
+      "confidence": 96,
+      "status": "confirmed"
+    },
+    {
+      "id": "lorca-2027-03-27-corrida",
+      "date": "2027-03-27",
+      "time": null,
+      "sourceLocalDate": "2027-03-27",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "location": "Lorca (Murcia)",
+      "plaza": "Coso de Sutullena",
+      "country": "España",
+      "title": "Corrida de Sábado de Gloria",
+      "name": "Corrida de Sábado de Gloria",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "Adolfo Martín",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "eventUrl": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082",
+      "sourceUrl": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082",
+      "sources": [
+        "Comunicado del Ayuntamiento de Lorca"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Comunicado del Ayuntamiento de Lorca",
+          "sourceUrl": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082",
+          "confidence": 96,
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082",
+        "plaza": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082",
+        "type": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082",
+        "breeding": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082"
       },
       "confidence": 96,
       "status": "confirmed"
@@ -41111,6 +41496,48 @@
         "type": "https://www.sudouest.fr/pyrenees-atlantiques/bayonne/pays-basque-bayonne-conserve-sept-spectacles-mais-modifie-les-dates-de-sa-saison-taurine-31961215.php"
       },
       "confidence": 95,
+      "status": "confirmed"
+    },
+    {
+      "id": "lorca-2027-09-19-corrida",
+      "date": "2027-09-19",
+      "time": null,
+      "sourceLocalDate": "2027-09-19",
+      "sourceLocalTime": null,
+      "sourceTimeZone": "Europe/Madrid",
+      "location": "Lorca (Murcia)",
+      "plaza": "Coso de Sutullena",
+      "country": "España",
+      "title": "Corrida de la Feria de Lorca",
+      "name": "Corrida de la Feria de Lorca",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "image": null,
+      "breeding": "",
+      "participants": [],
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": true,
+      "channel": "Sin TV",
+      "eventUrl": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082",
+      "sourceUrl": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082",
+      "sources": [
+        "Comunicado del Ayuntamiento de Lorca"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Comunicado del Ayuntamiento de Lorca",
+          "sourceUrl": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082",
+          "confidence": 96,
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "date": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082",
+        "plaza": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082",
+        "type": "https://www.torosnoticiasmurcia.com/wordpress/?p=99082"
+      },
+      "confidence": 96,
       "status": "confirmed"
     },
     {
