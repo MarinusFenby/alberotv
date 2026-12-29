@@ -3,6 +3,7 @@ import { fillArandasVenue } from "./arandas-2027-venue.mjs";
 import { projectSaintSever2027 } from "./saint-sever-2027.mjs";
 import { projectAireArsouillos2027 } from "./aire-arsouillos-2027.mjs";
 import { projectLorcaFechas2027 } from "./lorca-fechas-2027.mjs";
+import { projectSanlucarFechas2027 } from "./sanlucar-fechas-2027.mjs";
 import { projectMagescq2027 } from "./magescq-2027.mjs";
 import { projectPrimaveraEspana2027 } from "./primavera-espana-2027.mjs";
 import { projectMadridHispanidad2027 } from "./madrid-hispanidad-2027.mjs";
@@ -4522,6 +4523,7 @@ async function main() {
   mergeStats.added += projectMadridHispanidad2027(merged, todayKey);
   mergeStats.added += projectAireArsouillos2027(merged, todayKey);
   mergeStats.added += projectLorcaFechas2027(merged, todayKey);
+  mergeStats.added += projectSanlucarFechas2027(merged, todayKey);
   mergeStats.added += projectSaintSever2027(merged, todayKey);
   fillArandasVenue(merged, todayKey);
   applyVerifiedMixedJanuary(merged, todayKey);
