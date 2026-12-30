@@ -235,3 +235,173 @@ test("no sustituye la plaza contrastada ni reclasifica una gala distinta", () =>
   assert.equal(rows[0].plaza,"Otra plaza");
   assert.deepEqual(rows.slice(1).map(r=>r.type),["Corrida de toros","Festejo taurino"]);
 });
+
+const leon = [
+  {
+    "id": "altoromexico-154fcf9caa3a1d",
+    "sourceLocalDate": "2027-01-30",
+    "sourceLocalTime": "17:00",
+    "sourceTimeZone": "America/Mexico_City",
+    "location": "León (Guanajuato) México",
+    "country": "México",
+    "type": "Corrida de toros",
+    "participants": [
+      "Emilio de Justo",
+      "Juan Ortega",
+      "Juan Pablo Sánchez",
+      "Leo Valadez"
+    ],
+    "breeding": "Santín",
+    "cattleCount": 8,
+    "status": "confirmed",
+    "deferred": false,
+    "contentType": "festejo",
+    "sourceDescription": "Primera corrida de feria",
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  },
+  {
+    "id": "altoromexico-ee61c646678980",
+    "sourceLocalDate": "2027-02-06",
+    "sourceLocalTime": "17:00",
+    "sourceTimeZone": "America/Mexico_City",
+    "location": "León (Guanajuato) México",
+    "country": "México",
+    "type": "Corrida de toros",
+    "participants": [
+      "Daniel Luque",
+      "Isaac Fonseca",
+      "Arturo Gilio"
+    ],
+    "breeding": "Julián Hamdan",
+    "cattleCount": 6,
+    "status": "confirmed",
+    "deferred": false,
+    "contentType": "festejo",
+    "sourceDescription": "Segunda corrida de feria",
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  },
+  {
+    "id": "altoromexico-0f92aedb521896",
+    "sourceLocalDate": "2027-02-13",
+    "sourceLocalTime": "17:00",
+    "sourceTimeZone": "America/Mexico_City",
+    "location": "León (Guanajuato) México",
+    "country": "México",
+    "type": "Corrida de toros",
+    "participants": [
+      "Antonio Ferrera",
+      "David de Miranda",
+      "Luis David",
+      "Jairo López"
+    ],
+    "breeding": "De la Mora",
+    "cattleCount": 8,
+    "status": "confirmed",
+    "deferred": false,
+    "contentType": "festejo",
+    "sourceDescription": "Tercera corrida de feria",
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  },
+  {
+    "id": "altoromexico-f8f37213829250",
+    "sourceLocalDate": "2027-02-20",
+    "sourceLocalTime": "17:00",
+    "sourceTimeZone": "America/Mexico_City",
+    "location": "León (Guanajuato) México",
+    "country": "México",
+    "type": "Corrida de toros",
+    "participants": [
+      "Guillermo Hermoso de Mendoza",
+      "Diego Silveti",
+      "Diego San Román"
+    ],
+    "breeding": "Marrón",
+    "cattleCount": 6,
+    "status": "confirmed",
+    "deferred": false,
+    "contentType": "festejo",
+    "sourceDescription": "Cuarta corrida de feria",
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  },
+  {
+    "id": "altoromexico-5d51e7cd0daf53",
+    "sourceLocalDate": "2027-02-27",
+    "sourceLocalTime": "17:00",
+    "sourceTimeZone": "America/Mexico_City",
+    "location": "León (Guanajuato) México",
+    "country": "México",
+    "type": "Novillada",
+    "participants": [
+      "Andrés García",
+      "Olga Casado",
+      "Ignacio Garibay hijo"
+    ],
+    "breeding": "Don Pepe",
+    "cattleCount": 6,
+    "status": "confirmed",
+    "deferred": false,
+    "contentType": "festejo",
+    "sourceDescription": "Novillada de feria",
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  },
+  {
+    "id": "altoromexico-e857ef69f7e78d",
+    "sourceLocalDate": "2027-05-29",
+    "sourceLocalTime": "17:00",
+    "sourceTimeZone": "America/Mexico_City",
+    "location": "León (Guanajuato) México",
+    "country": "México",
+    "type": "Corrida de toros",
+    "participants": [
+      "Emiliano Gamero",
+      "Ginés Marín",
+      "André Lagravere El Galo"
+    ],
+    "breeding": "La Soledad",
+    "cattleCount": 6,
+    "status": "confirmed",
+    "deferred": false,
+    "contentType": "festejo",
+    "sourceDescription": "Corrida de la Vírgen de la Luz",
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  }
+];
+
+test("León: conserva seis IDs, corrige la hora del 13 y distingue dos carteles mixtos", () => {
+  const rows = structuredClone(leon);
+  assert.equal(restore(rows,today),6);
+  assert.deepEqual(rows.map(r=>r.id),leon.map(r=>r.id));
+  assert.deepEqual(rows.map(r=>r.sourceLocalTime),["17:00","17:00","15:00","17:00","17:00","17:00"]);
+  assert.deepEqual(rows.map(r=>r.type),["Corrida de toros","Corrida de toros","Corrida de toros","Festejo mixto","Novillada","Festejo mixto"]);
+  assert.deepEqual(rows.map(r=>r.cattleCount),[8,6,8,6,6,6]);
+  assert.ok(rows.every(r=>r.plaza==="Plaza de Toros La Luz"));
+  assert.equal(restore(rows,today),0);
+});
+
+test("León: no cambia un horario editorial independiente ni elige una ficha de dos", () => {
+  const row=structuredClone(leon[2]);
+  const duplicate={...row,id:"otra",sourceLocalTime:"15:00"};
+  const rows=[row,duplicate];
+  assert.equal(restore(rows,today),0);
+  row.fieldSources.localTime="cartel municipal posterior";
+  assert.equal(restore([row],today),1);
+  assert.equal(row.sourceLocalTime,"17:00");
+});
