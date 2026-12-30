@@ -26,6 +26,26 @@ const cards = [
     source:"https://www.peninsulataurina.com/2026/11/conozca-los-carteles-de-la-feria-de.html",
     countSource:"https://www.peninsulataurina.com/2026/12/la-estancia-lidiara-en-la-feria-de.html",
     fillBreeding:true},
+  {ids:["altoromexico-1a8ba7a4ecb976","mundotoro-5a1ad74fb69ae7"],
+    date:"2027-01-05", hour:"16:30", zone:"America/Merida", place:"Pocboc (Campeche) México",
+    kinds:["Corrida de toros"], participants:["Israel Téllez","Juan Pedro Herrera"],
+    venue:"Plaza de toros artesanal de Pocboc", breeding:"Quiriceo", count:4,
+    source:"https://www.peninsulataurina.com/2026/10/pocboc-suma-otra-corrida-sus-fiestas.html"},
+  {ids:["altoromexico-25220c94a607f9","tepeapulco-2027-01-09-corrida-mixta","mundotoro-50bc29cdd4be37"],
+    date:"2027-01-09", hour:"16:00", zone:"America/Mexico_City", place:"Tepeapulco (Hidalgo) México",
+    kinds:["Corrida de toros","Festejo mixto","Corrida mixta"],
+    participants:["Guillermo Hermoso de Mendoza","Uriel Moreno El Zapata","Luis Gallardo"],
+    venue:"Plaza de Toros San Marcos", kind:"Festejo mixto", breeding:"Rancho Seco, Enrique Fraga",
+    alternateBreeding:["Rancho Seco y Enrique Fraga"], count:6,
+    source:"https://ticketpoint.mx/evento/tepeapulco-gran-corrida-de-toros-2027/",
+    kindSource:"https://www.toriles.com/detalle.php?IDregistro=9603",
+    countSource:"https://www.toriles.com/detalle.php?IDregistro=9603"},
+  {ids:["altoromexico-5666167356f196","valladolid-yucatan-2027-01-16-cartel"],
+    date:"2027-01-16", hour:"17:30", zone:"America/Merida", place:"Valladolid (Yucatán) México",
+    kinds:["Festejo taurino","Festejo mixto","Corrida mixta"], kind:"Festejo mixto",
+    genericDescription:"Gala Charro-Taurina", participants:["Pablo Hermoso de Mendoza","Gerardo Rivera"],
+    venue:"Plaza de Toros La Esperanza", title:"Corrida charra", breeding:"José Garfias", count:4,
+    source:"https://www.peninsulataurina.com/2026/12/pablo-hermoso-regresa-valladolid.html"},
 ];
 const roster = values => values.map(key).sort().join("|");
 const isEmpty = (v) => !String(v ?? "").trim();
@@ -47,9 +67,12 @@ export function restoreVerifiedJanuaryAliasCards(events, todayByZone) {
         row.deferred || !card.kinds.includes(row.type) || !Array.isArray(row.participants)) continue;
     const individuals = row.participants.filter(p => !(card.omitted ?? []).map(key).includes(key(p)));
     if (roster(individuals) !== roster(card.participants)) continue;
+    if (card.genericDescription && row.type === "Festejo taurino" &&
+        key(row.sourceDescription) !== key(card.genericDescription)) continue;
     const breeding = key(row.breeding);
     const emptyBreeding = !breeding || breeding === "por designar" || breeding === "por definir";
-    if (card.breeding && breeding !== key(card.breeding) && !(card.fillBreeding && emptyBreeding)) continue;
+    if (card.breeding && ![card.breeding, ...(card.alternateBreeding ?? [])].map(key).includes(breeding) &&
+        !(card.fillBreeding && emptyBreeding)) continue;
     const fields = {};
     const sources = {};
     if (individuals.length !== row.participants.length) {
@@ -65,6 +88,10 @@ export function restoreVerifiedJanuaryAliasCards(events, todayByZone) {
         [undefined, "Al Toro México", "Mundotoro"].includes(row.fieldSources?.type)) {
       fields.type = card.kind;
       sources.type = card.kindSource ?? card.source;
+    }
+    if (card.title && isEmpty(row.title) && !row.fieldSources?.title) {
+      fields.title = card.title;
+      sources.title = card.source;
     }
     if (card.count && row.cattleCount == null && !row.fieldSources?.cattleCount) {
       fields.cattleCount = card.count;
