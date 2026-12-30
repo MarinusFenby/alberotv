@@ -1,7 +1,24 @@
 const key = (v) => String(v ?? "").normalize("NFD").replace(/\p{M}/gu, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
+const leonPoster = "https://torosyfaenas.com.mx/wp-content/uploads/2026/12/descarga-1-2.webp";
+const leonCards = [
+  ["154fcf9caa3a1d","2027-01-30","Santín",8,["Emilio de Justo","Juan Ortega","Juan Pablo Sánchez","Leo Valadez"]],
+  ["ee61c646678980","2027-02-06","Julián Hamdan",6,["Daniel Luque","Isaac Fonseca","Arturo Gilio"]],
+  ["0f92aedb521896","2027-02-13","De la Mora",8,["Antonio Ferrera","David de Miranda","Luis David","Jairo López"],null,"15:00"],
+  ["f8f37213829250","2027-02-20","Marrón",6,["Guillermo Hermoso de Mendoza","Diego Silveti","Diego San Román"],"Festejo mixto"],
+  ["5d51e7cd0daf53","2027-02-27","Don Pepe",6,["Andrés García","Olga Casado","Ignacio Garibay hijo"], "Novillada"],
+  ["e857ef69f7e78d","2027-05-29","La Soledad",6,["Emiliano Gamero","Ginés Marín","André Lagravere El Galo"],"Festejo mixto"],
+].map(([id,date,breeding,count,participants,kind,confirmedHour]) => ({
+  ids:[`altoromexico-${id}`], date, hour:"17:00", confirmedHour, zone:"America/Mexico_City",
+  place:"León (Guanajuato) México", venue:"Plaza de Toros La Luz",
+  kinds:kind === "Novillada" ? ["Novillada"] : ["Corrida de toros","Festejo mixto"],
+  kind:kind === "Novillada" ? undefined : kind,
+  breeding, count, participants, source:leonPoster
+}));
+
 const cards = [
+  ...leonCards,
   {ids:["altoromexico-2858e8423b949a","mundotoro-a5f369931cc259"],
     date:"2027-01-01", hour:"17:00", zone:"America/Monterrey", place:"Ciudad Lerdo (Durango) México",
     kinds:["Novillada"], participants:["Emilio Ricaud","Julio Romero","Antolín Jiménez","Ángel Gabriel","Joaquín Manzur"],
@@ -55,13 +72,14 @@ export function restoreVerifiedJanuaryAliasCards(events, todayByZone) {
   for (const card of cards) {
     const day = todayByZone?.[card.zone];
     if (!day || card.date < day) continue;
+    const hours = [card.hour, ...(card.confirmedHour ? [card.confirmedHour] : [])];
     const matches = events.filter(row => card.ids.includes(row.id) || (
       row.contentType === "festejo" && key(row.location) === key(card.place) &&
-      (row.sourceLocalDate || row.date) === card.date && row.sourceLocalTime === card.hour
+      (row.sourceLocalDate || row.date) === card.date && hours.includes(row.sourceLocalTime)
     ));
     if (matches.length !== 1) continue;
     const [row] = matches;
-    if (!card.ids.includes(row.id) || row.sourceLocalDate !== card.date || row.sourceLocalTime !== card.hour ||
+    if (!card.ids.includes(row.id) || row.sourceLocalDate !== card.date || !hours.includes(row.sourceLocalTime) ||
         row.sourceTimeZone !== card.zone || key(row.location) !== key(card.place) ||
         key(row.country) !== "mexico" || row.contentType !== "festejo" || row.status !== "confirmed" ||
         row.deferred || !card.kinds.includes(row.type) || !Array.isArray(row.participants)) continue;
@@ -92,6 +110,11 @@ export function restoreVerifiedJanuaryAliasCards(events, todayByZone) {
     if (card.title && isEmpty(row.title) && !row.fieldSources?.title) {
       fields.title = card.title;
       sources.title = card.source;
+    }
+    if (card.confirmedHour && row.sourceLocalTime !== card.confirmedHour && row.time == null &&
+        [undefined, "Al Toro México", "Mundotoro"].includes(row.fieldSources?.localTime)) {
+      fields.sourceLocalTime = card.confirmedHour;
+      sources.localTime = card.source;
     }
     if (card.count && row.cattleCount == null && !row.fieldSources?.cattleCount) {
       fields.cattleCount = card.count;
