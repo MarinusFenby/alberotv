@@ -63,6 +63,11 @@ const cards = [
     genericDescription:"Gala Charro-Taurina", participants:["Pablo Hermoso de Mendoza","Gerardo Rivera"],
     venue:"Plaza de Toros La Esperanza", title:"Corrida charra", breeding:"José Garfias", count:4,
     source:"https://www.peninsulataurina.com/2026/12/pablo-hermoso-regresa-valladolid.html"},
+  {ids:["altoromexico-d81c1302f3b8c2"],
+    date:"2027-01-17", hour:"17:00", zone:"America/Mexico_City", place:"Rincón de Romos (Aguascalientes) México",
+    kinds:["Corrida de toros"], participants:["Fermín Espinosa Armillita IV","Diego Sánchez","Leo Valadez"],
+    venue:"Lienzo Charro de Rincón de Romos", breeding:"De Guadiana", requiredCount:6,
+    source:"https://suertematadortoros.com/wp-content/uploads/2026/12/cartelrincon.jpeg"},
 ];
 const roster = values => values.map(key).sort().join("|");
 const isEmpty = (v) => !String(v ?? "").trim();
@@ -87,6 +92,7 @@ export function restoreVerifiedJanuaryAliasCards(events, todayByZone) {
     if (roster(individuals) !== roster(card.participants)) continue;
     if (card.genericDescription && row.type === "Festejo taurino" &&
         key(row.sourceDescription) !== key(card.genericDescription)) continue;
+    if (card.requiredCount != null && row.cattleCount !== card.requiredCount) continue;
     const breeding = key(row.breeding);
     const emptyBreeding = !breeding || breeding === "por designar" || breeding === "por definir";
     if (card.breeding && ![card.breeding, ...(card.alternateBreeding ?? [])].map(key).includes(breeding) &&
