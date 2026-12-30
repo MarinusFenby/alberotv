@@ -143,3 +143,95 @@ test("la variante canónica responde igual y conserva los recuentos en conflicto
   assert.equal(by(rows,"6280f0be567990").cattleCount,5);
   assert.equal(by(rows,"6280f0be567990").participants.length,3);
 });
+
+const refreshed = [
+  {
+    "id": "mundotoro-5a1ad74fb69ae7",
+    "sourceLocalDate": "2027-01-05",
+    "sourceLocalTime": "16:30",
+    "sourceTimeZone": "America/Merida",
+    "location": "Pocboc (Campeche) México",
+    "country": "México",
+    "type": "Corrida de toros",
+    "participants": [
+      "Israel Téllez",
+      "Juan Pedro Herrera"
+    ],
+    "breeding": "Quiriceo",
+    "status": "confirmed",
+    "deferred": false,
+    "contentType": "festejo",
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  },
+  {
+    "id": "mundotoro-50bc29cdd4be37",
+    "sourceLocalDate": "2027-01-09",
+    "sourceLocalTime": "16:00",
+    "sourceTimeZone": "America/Mexico_City",
+    "location": "Tepeapulco (Hidalgo) México",
+    "country": "México",
+    "type": "Corrida de toros",
+    "participants": [
+      "Guillermo Hermoso de Mendoza",
+      "Uriel Moreno El Zapata",
+      "Luis Gallardo"
+    ],
+    "breeding": "Rancho Seco, Enrique Fraga",
+    "status": "confirmed",
+    "deferred": false,
+    "contentType": "festejo",
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  },
+  {
+    "id": "altoromexico-5666167356f196",
+    "sourceLocalDate": "2027-01-16",
+    "sourceLocalTime": "17:30",
+    "sourceTimeZone": "America/Merida",
+    "location": "Valladolid (Yucatán) México",
+    "country": "México",
+    "type": "Festejo taurino",
+    "participants": [
+      "Pablo Hermoso de Mendoza",
+      "Gerardo Rivera"
+    ],
+    "breeding": "José Garfias",
+    "cattleCount": 4,
+    "status": "confirmed",
+    "deferred": false,
+    "contentType": "festejo",
+    "sourceDescription": "Gala Charro-Taurina",
+    "fieldSources": {
+      "type": "Al Toro México",
+      "localTime": "Al Toro México"
+    }
+  }
+];
+
+test("Pocboc, Tepeapulco y Valladolid: repone solo datos confirmados sin cambiar IDs", () => {
+  const rows = structuredClone(refreshed);
+  assert.equal(restore(rows,today),3);
+  assert.deepEqual(rows.map(({plaza,type,cattleCount,title}) => [plaza,type,cattleCount,title]),[
+    ["Plaza de toros artesanal de Pocboc","Corrida de toros",4,undefined],
+    ["Plaza de Toros San Marcos","Festejo mixto",6,undefined],
+    ["Plaza de Toros La Esperanza","Festejo mixto",4,"Corrida charra"],
+  ]);
+  assert.deepEqual(rows.map(({id,sourceLocalTime})=>[id,sourceLocalTime]),
+    refreshed.map(({id,sourceLocalTime})=>[id,sourceLocalTime]));
+  assert.equal(restore(rows,today),0);
+});
+
+test("no sustituye la plaza contrastada ni reclasifica una gala distinta", () => {
+  const rows = structuredClone(refreshed);
+  rows[0].plaza = "Otra plaza";
+  rows[1].participants = ["Otro cartel"];
+  rows[2].sourceDescription = "Otro espectáculo";
+  assert.equal(restore(rows,today),1);
+  assert.equal(rows[0].plaza,"Otra plaza");
+  assert.deepEqual(rows.slice(1).map(r=>r.type),["Corrida de toros","Festejo taurino"]);
+});
