@@ -63,3 +63,24 @@ test("Tlaltenango: no sobrescribe otra evidencia ni aplica a un duplicado, fecha
   assert.equal(row.cattleCount,5);
   assert.equal(row.fieldSources.cattleCount,"otro cartel");
 });
+
+test("Corrida del Pueblo: conserva recinto y seis anunciados al cambiar la fuente ganadora", () => {
+  for (const id of [jan.id,"mundotoro-88faf72ffc7ba8"]) {
+    const row = {...structuredClone(jan), id, cattleCount:undefined, breeding:"por designar",
+      sourceLocalDate:"2027-01-03"};
+    const original = structuredClone(row);
+    assert.equal(apply([row], "2026-12-31"),1);
+    assert.deepEqual(row,{...original,plaza:"Plaza de Toros Julián Llaguno",cattleCount:6,
+      fieldSources:{...base.fieldSources,plaza:"https://www.altoromexico.com/index.php?acc=noticiad&id=53101",
+        cattleCount:"https://www.altoromexico.com/index.php?acc=carteleria"}});
+    assert.equal(apply([row], "2026-12-31"),0);
+    const changed = {...original, cattleCount:5};
+    assert.equal(apply([changed], "2026-12-31"),1);
+    assert.equal(changed.cattleCount,5);
+    assert.equal(apply([original,{...original,id:"duplicado"}], "2026-12-31"),0);
+    assert.equal(apply([{...original,venue:"Otro recinto"}], "2026-12-31"),0);
+    const otherTime = {...original, sourceLocalTime:"17:00"};
+    assert.equal(apply([otherTime], "2026-12-31"),1);
+    assert.equal(otherTime.cattleCount,undefined);
+  }
+});
