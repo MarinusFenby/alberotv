@@ -22,7 +22,8 @@ const cards = [
   {ids:["altoromexico-2858e8423b949a","mundotoro-a5f369931cc259"],
     date:"2027-01-01", hour:"17:00", zone:"America/Monterrey", place:"Ciudad Lerdo (Durango) México",
     kinds:["Novillada"], participants:["Emilio Ricaud","Julio Romero","Antolín Jiménez","Ángel Gabriel","Joaquín Manzur"],
-    venue:"Plaza de Toros Alberto Balderas", source:"https://www.altoromexico.com/index.php?acc=noticiad&id=53236"},
+    venue:"Plaza de Toros Alberto Balderas", count:5, countBreeding:"San Antonio de Triana",
+    countSource:"https://torosenelmundo.com/2026/11/30/el-cartel-de-ano-nuevo-para-ciudad-lerdo/", source:"https://www.altoromexico.com/index.php?acc=noticiad&id=53236"},
   {ids:["altoromexico-8f69c5c39f4501","mundotoro-163a32336d570b"],
     date:"2027-01-01", hour:"17:00", zone:"America/Mexico_City", place:"Apizaco (Tlaxcala) México",
     kinds:["Novillada","Novillada con picadores"], participants:["Andrés García","Olga Casado","Juan Pablo Ibarra"],
@@ -83,6 +84,17 @@ const cards = [
     kinds:["Festejo mixto"], participants:["Christian Ortega","Mauro Lizardo","Ernesto Javier Calita","Julio Ventura Venturita"],
     venue:"Plaza de Toros La Esperanza", breeding:"Medina Ibarra", requiredCount:4,
     source:"https://suertematadortoros.com/blog/2026/12/29/presentan-cuatro-carteles-internacionales-para-la-feria-de-valladolid-2027/"},
+  {ids:["altoromexico-67ea6f1dce47d9"],
+    date:"2027-01-22", hour:"17:00", zone:"America/Mexico_City", place:"El Grullo (Jalisco) México",
+    kinds:["Corrida de toros","Festejo mixto"], kind:"Festejo mixto",
+    participants:["Emiliano Gamero","Óscar Rodríguez El Sevillano","Manolo Muñoz"],
+    venue:"Plaza de Toros El Relicario", breeding:"Cerro Viejo", requiredCount:6,
+    source:"https://www.altoromexico.com/index.php?acc=noticiad&id=53083"},
+  {ids:["altoromexico-a83fc5d61411ee"],
+    date:"2027-01-31", hour:"16:30", zone:"America/Mexico_City", place:"Villa Hidalgo (Jalisco) México",
+    kinds:["Corrida de toros"], participants:["José Mauricio","Fermín Espinosa Armillita IV","Diego Sánchez"],
+    venue:"Plaza de Toros Rafael Rodríguez", breeding:"Torreón de Cañas", requiredCount:6,
+    source:"https://altoromexico.com/index.php?acc=noticiad&id=53194"},
 ];
 const roster = values => values.map(key).sort().join("|");
 const isEmpty = (v) => !String(v ?? "").trim();
@@ -137,7 +149,8 @@ export function restoreVerifiedJanuaryAliasCards(events, todayByZone) {
       fields.sourceLocalTime = card.confirmedHour;
       sources.localTime = card.source;
     }
-    if (card.count && row.cattleCount == null && !row.fieldSources?.cattleCount) {
+    if (card.count && row.cattleCount == null && !row.fieldSources?.cattleCount &&
+        (!card.countBreeding || (breeding === key(card.countBreeding) && key(fields.plaza ?? row.plaza) === key(card.venue)))) {
       fields.cattleCount = card.count;
       sources.cattleCount = card.countSource ?? card.source;
     }
