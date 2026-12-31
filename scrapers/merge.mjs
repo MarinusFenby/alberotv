@@ -565,6 +565,29 @@ const VERIFIED_GRANA_Y_ORO_SALAMANCA = [
   }))
 ];
 
+const VERIFIED_GRANA_Y_ORO_JAN_2027 = [
+  {
+    id:"cyltv-la7-grana-y-oro-2027-01-02-1248", title:"Grana y Oro", date:"2027-01-02", time:"12:48",
+    source:"CyLTV", type:"Programa taurino", contentType:"programa", location:"Televisión", channel:"La 7 CyL",
+    sourceLocalDate:"2027-01-02", sourceLocalTime:"12:48", sourceTimeZone:"Europe/Madrid",
+    sourceLocalEndDate:"2027-01-02", sourceLocalEndTime:"13:43", status:"confirmed", televised:true,
+    breeding:"", participants:[], sourceUrl:"https://www.cyltv.es/GuiaTV",
+    eventUrl:"https://www.cyltvplay.es/player/d3badef6-d229-4a27-9609-03df3d17ca3/la7/la7"
+  },
+  ...[["2027-01-02","15:25","16:30"], ["2027-01-03","21:25","22:30"], ["2027-01-04","10:30","11:20"]].map(([date,time,end]) => ({
+    id:`cyltv-la8-salamanca-grana-y-oro-${date}-${time.replace(":", "")}`,
+    title:"Grana y Oro", date, time, source:"CyLTV", type:"Programa taurino", contentType:"programa",
+    location:"Televisión", channel:"La 8 Salamanca", sourceLocalDate:date, sourceLocalTime:time,
+    sourceTimeZone:"Europe/Madrid", sourceLocalEndDate:date, sourceLocalEndTime:end, status:"confirmed",
+    televised:true, breeding:"", participants:[], sourceUrl:"https://www.cyltv.es/GuiaTV/La8/La8Salamanca",
+    eventUrl:"https://www.cyltvplay.es/player/4b93450f-34f7-4301-9dc1-d43b076f117/la8sa/la-8-salamanca"
+  }))
+];
+
+export function projectVerifiedJanuary2027GranaYOro(events, todayKey) {
+  return projectGranaYOroSlots(events, todayKey, VERIFIED_GRANA_Y_ORO_JAN_2027);
+}
+
 // Horas y cierres de la guía fechada de CMM; no se proyecta una recurrencia.
 const VERIFIED_CMM_DEC19_20 = [
   ["2026-12-19", "07:30", "08:00", "NUESTRO CAMPO BRAVO (2008)", 30],
@@ -4456,6 +4479,7 @@ async function main() {
   mergeStats.added += projectVerifiedChristmasWeekendTV(merged, todayKey);
   // Preserve the published evening pass before projecting the midnight repeat.
   mergeStats.added += projectVerifiedGranaYOroSalamanca(merged, todayKey);
+  mergeStats.added += projectVerifiedJanuary2027GranaYOro(merged, todayKey);
   mergeStats.added += projectVerifiedLurinCartels(merged, todayKey);
   mergeStats.added += projectVerifiedDolarCartel(merged, todayKey);
   mergeStats.added += projectVerifiedMalaguetaTribute(merged, todayKey);
