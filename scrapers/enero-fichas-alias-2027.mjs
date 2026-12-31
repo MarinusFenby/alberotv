@@ -68,6 +68,21 @@ const cards = [
     kinds:["Corrida de toros"], participants:["Fermín Espinosa Armillita IV","Diego Sánchez","Leo Valadez"],
     venue:"Lienzo Charro de Rincón de Romos", breeding:"De Guadiana", requiredCount:6,
     source:"https://suertematadortoros.com/wp-content/uploads/2026/12/cartelrincon.jpeg"},
+  {ids:["altoromexico-dd7ff03a362860"],
+    date:"2027-01-24", hour:"17:00", zone:"America/Merida", place:"Valladolid (Yucatán) México",
+    kinds:["Rejones"], participants:["Rafael Ayala","André Gonçalves"],
+    venue:"Plaza de Toros La Esperanza", breeding:"José Garfias", requiredCount:4,
+    source:"https://suertematadortoros.com/blog/2026/12/29/presentan-cuatro-carteles-internacionales-para-la-feria-de-valladolid-2027/"},
+  {ids:["altoromexico-5cc18747e2c93d"],
+    date:"2027-01-31", hour:"17:00", zone:"America/Merida", place:"Valladolid (Yucatán) México",
+    kinds:["Corrida de toros"], participants:["Antonio Ferrera","Ernesto Javier Calita"],
+    venue:"Plaza de Toros La Esperanza", breeding:"Rancho Seco", requiredCount:4,
+    source:"https://suertematadortoros.com/blog/2026/12/29/presentan-cuatro-carteles-internacionales-para-la-feria-de-valladolid-2027/"},
+  {ids:["altoromexico-1b9a3b174b1f5c"],
+    date:"2027-02-02", hour:"17:30", zone:"America/Merida", place:"Valladolid (Yucatán) México",
+    kinds:["Festejo mixto"], participants:["Christian Ortega","Mauro Lizardo","Ernesto Javier Calita","Julio Ventura Venturita"],
+    venue:"Plaza de Toros La Esperanza", breeding:"Medina Ibarra", requiredCount:4,
+    source:"https://suertematadortoros.com/blog/2026/12/29/presentan-cuatro-carteles-internacionales-para-la-feria-de-valladolid-2027/"},
 ];
 const roster = values => values.map(key).sort().join("|");
 const isEmpty = (v) => !String(v ?? "").trim();
