@@ -37,7 +37,7 @@ import { applyEmilianoZapataCount } from "./emiliano-zapata-count-override.mjs";
 import { applyVerifiedValparaisoCartel } from "./valparaiso-20261212-override.mjs";
 import { applyVerifiedJanuaryCartels, fillMeridaNewYearVenue, fillTiziminPocbocVenues, fillMoroleonVenues, fillConfirmedJanuaryVenues } from "./enero-carteles-2027.mjs";
 import { restoreVerifiedJanuaryAliasCards } from "./enero-fichas-alias-2027.mjs";
-import { fillAutlanVenue2027, refineApizacoJan1Subtype } from "./autlan-apizaco-2027.mjs";
+import { fillAutlanVenue2027, refineApizacoJan1Subtype, removeAutlanJan3Duplicate } from "./autlan-apizaco-2027.mjs";
 import { projectGuadalajara } from "./guadalajara-20261220-override.mjs";
 
 
@@ -4531,6 +4531,7 @@ async function main() {
   preserveVerifiedApanDec20Details(merged, todayKey);
   mergeStats.verifiedAlmendralejoDuplicateRemoved = removeVerifiedAlmendralejoDuplicate(merged);
   if (removeVerifiedMeridaGuadalupanaDuplicate(merged, todayKey)) mergeStats.verifiedMeridaGuadalupanaDuplicateRemoved = 1;
+  if (removeAutlanJan3Duplicate(merged, todayKey)) mergeStats.verifiedAutlanJan3DuplicateRemoved = 1;
   // Mantén el aviso verificado si Cartelería aún remite a la fecha anterior.
   const guadalajara = projectGuadalajara(merged);
   if (guadalajara.status === "applied") {

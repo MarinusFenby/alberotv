@@ -48,3 +48,29 @@ export function refineApizacoJan1Subtype(events, todayKey) {
   row.fieldSources = {...row.fieldSources,type:apizacoSource};
   return 1;
 }
+
+// Corona + Corona anunció una sola novillada para esta fecha:
+// https://www.altoromexico.com/index.php?acc=noticiad&id=53306
+// Los dos nombres de ciudad y el apodo solo son equivalentes en este par.
+export function removeAutlanJan3Duplicate(events, todayKey) {
+  const [id,date,breeding,participants] = autlan[0];
+  if (!todayKey || date < todayKey) return false;
+  const good = existing(events.filter(event => event.id === id),id,date,"Autlán (Jalisco) México",breeding,participants);
+  const plaza = "plaza de toros alberto balderas";
+  if (!good || good.type !== "Novillada" || key(good.plaza) !== plaza ||
+      good.cancelled || good.postponed || (good.venue && key(good.venue) !== plaza)) return false;
+  const candidates = events.filter(event => event.id === "mundotoro-cf2c0bad3eadbb");
+  if (candidates.length !== 1) return false;
+  const [duplicate] = candidates;
+  if (duplicate.date !== date || (duplicate.sourceLocalDate && duplicate.sourceLocalDate !== date) ||
+      duplicate.country !== "México" || key(duplicate.location) !== "autlan de la grana jalisco mexico" ||
+      duplicate.contentType !== "festejo" || duplicate.type !== "Novillada" ||
+      duplicate.status !== "probable" || duplicate.deferred || duplicate.cancelled || duplicate.postponed ||
+      duplicate.time || duplicate.sourceLocalTime || duplicate.plaza || duplicate.venue ||
+      duplicate.cattleCount != null || key(duplicate.breeding) !== key(breeding) ||
+      roster(duplicate.participants) !== roster(["Alejandro Fernández","Axel López","Morales Ramos Espartaco"]) ||
+      duplicate.sources?.length !== 1 || duplicate.sources[0] !== "Mundotoro" ||
+      duplicate.sourceUrl !== "https://www.mundotoro.com/carteles-taurinos") return false;
+  events.splice(events.indexOf(duplicate),1);
+  return true;
+}
