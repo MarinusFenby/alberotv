@@ -123,3 +123,41 @@ export function projectFrenchSpringDates2027(events, todayKey) {
   }
   return added;
 }
+
+const condrette = {
+  place: 'Mugron "Arènes de Condrette" (Landes) Francia',
+  date: "2027-03-29", plaza: "Arènes de Condrette",
+  source: "https://lavozdeltoro.es/noticias/mugron-desvela-los-carteles-de-su-doble-jornada-novilleril-para-marzo-de-2027-con-el-debut-en-francia-de-ignacio-perez-tabernero"
+};
+const louisThiers = {
+  place: "Saint-Martin-de-Crau (Arènes Louis Thiers) Francia",
+  date: "2027-04-10", plaza: "Arènes municipales Louis Thiers",
+  source: "https://torosagenda.com/plaza/saint-martin-de-crau"
+};
+const venues = [
+  ["mugron-2027-03-29-sin-picadores", condrette, "Novillada sin picadores", "11:00"],
+  ["mugron-2027-03-29-con-picadores", condrette, "Novillada con picadores", "16:30"],
+  ["saint-martin-de-crau-2027-04-10-novillada", louisThiers, "Novillada con picadores", "11:00"],
+  ["saint-martin-de-crau-2027-04-10-corrida", louisThiers, "Corrida de toros", "16:30"]
+];
+
+// Estructura el recinto ya documentado en los cuatro carteles exactos.
+export function fillVerifiedFrenchSpringVenues(events, todayKey) {
+  if (!todayKey) return 0;
+  let filled = 0;
+  for (const [id, venue, type, time] of venues) {
+    if (venue.date < todayKey) continue;
+    const rows = events.filter(row => row.id === id);
+    const [row] = rows;
+    if (rows.length !== 1 || row.contentType !== "festejo" || row.status !== "confirmed" ||
+        row.deferred || row.cancelled || row.postponed || row.country !== "Francia" ||
+        row.date !== venue.date || row.sourceLocalDate !== venue.date ||
+        row.sourceTimeZone !== "Europe/Paris" || row.sourceLocalTime !== time ||
+        key(row.location) !== key(venue.place) || row.type !== type ||
+        row.plaza || row.venue || row.venueName || Object.hasOwn(row.fieldSources ?? {}, "plaza")) continue;
+    row.plaza = venue.plaza;
+    row.fieldSources = {...row.fieldSources, plaza: venue.source};
+    filled++;
+  }
+  return filled;
+}

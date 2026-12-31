@@ -9,7 +9,7 @@ import { projectPrimaveraEspana2027 } from "./primavera-espana-2027.mjs";
 import { projectMadridHispanidad2027 } from "./madrid-hispanidad-2027.mjs";
 import { restoreVerifiedChristmasCounts } from "./christmas-mx-verified-counts.mjs";
 import { setVerifiedExtremaduraDec20, shouldSkipExtremaduraDec20Raw } from "./extremadura-20261220.mjs";
-import { projectFrenchSpringDates2027 } from "./francia-primavera-fechas-2027.mjs";
+import { projectFrenchSpringDates2027, fillVerifiedFrenchSpringVenues } from "./francia-primavera-fechas-2027.mjs";
 import { applyVerifiedMixedDecember } from "./mixtos-mx-202612.mjs";
 import { omitKnownCollectiveFromMexicoAgenda } from "./mexico-agenda-participant-roles.mjs";
 import { projectBayonneAtlantique2027, projectBayonneJuly2027 } from "./bayonne-atlantique-2027.mjs";
@@ -4542,6 +4542,7 @@ async function main() {
   }
   mergeStats.added += projectVerifiedSpring2027(merged, todayKey);
   mergeStats.added += projectFrenchSpringDates2027(merged, todayKey);
+  mergeStats.verifiedFrenchSpringVenuesFilled = fillVerifiedFrenchSpringVenues(merged, todayKey);
   mergeStats.added += projectMalaguetaDates2027(merged, todayKey);
   mergeStats.added += projectBayonneAtlantique2027(merged, todayKey);
   mergeStats.added += projectBayonneJuly2027(merged, todayKey);
