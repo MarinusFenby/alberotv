@@ -118,7 +118,8 @@ function fillJanuaryVenues(events, todayKey, facts, zone) {
         r.country !== "México" || r.location !== fact.location || r.type !== fact.type ||
         r.contentType !== "festejo" || r.status !== "confirmed" || r.deferred ||
         r.cattleCount !== (fact.count ?? 4) || r.breeding !== fact.breeding || !same(r.participants, fact.participants) ||
-        r.plaza || r.fieldSources?.plaza || (r.venue && r.venue !== fact.plaza)) continue;
+        r.plaza || r.fieldSources?.plaza || (r.venue && r.venue !== fact.plaza) ||
+        (r.venueName && r.venueName !== fact.plaza) || r.cancelled || r.postponed) continue;
     r.plaza = fact.plaza;
     r.fieldSources = {...r.fieldSources, plaza: fact.source};
     changed++;
@@ -137,7 +138,16 @@ export function fillMoroleonVenues(events, todayKey) {
 }
 
 // Las plazas no cambian la modalidad del cartel ni completan finalistas no anunciados.
-const confirmedJanuaryVenues = [
+const monterreyNotice = "https://suertematadortoros.com/blog/2026/12/31/la-monumental-lorenzo-garza-de-monterrey-inicia-el-2027-con-dos-carteles-de-lujo-de-talla-internacional/";
+const confirmedEarly2027Venues = [
+  {id:"altoromexico-79c75c86b70ad0",date:"2027-01-29",hour:"20:30",zone:"America/Monterrey",
+    location:"Monterrey (Nuevo León) México",type:"Corrida de toros",breeding:"Los Encinos",count:8,
+    participants:["Emilio de Justo","Diego Silveti","Juan Ortega","Isaac Fonseca"],
+    plaza:"Plaza Monumental Lorenzo Garza",source:monterreyNotice},
+  {id:"altoromexico-95b6d93175722d",date:"2027-02-28",hour:"16:30",zone:"America/Monterrey",
+    location:"Monterrey (Nuevo León) México",type:"Festejo mixto",breeding:"Tequisquiapan, Caparica",count:8,
+    participants:["Daniel Luque","Luis David","Diego San Román","Olga Casado"],
+    plaza:"Plaza Monumental Lorenzo Garza",source:monterreyNotice},
   {
     "id": "altoromexico-798a335a629d22",
     "date": "2027-01-02",
@@ -207,5 +217,5 @@ const confirmedJanuaryVenues = [
 ];
 
 export function fillConfirmedJanuaryVenues(events, todayKey) {
-  return fillJanuaryVenues(events, todayKey, confirmedJanuaryVenues);
+  return fillJanuaryVenues(events, todayKey, confirmedEarly2027Venues);
 }
