@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { projectPrimaveraEspana2027 as apply } from "../scrapers/primavera-espana-2027.mjs";
-const day = "2026-12-23";
+const day = "2027-01-25";
 
 test("publica cuatro carteles confirmados sin inventar hora, televisión ni recuento", () => {
   const rows = [];
@@ -79,4 +79,22 @@ test("Marbella: un espada, seis ganaderías, hora y recinto del cartel", () => {
   const fresh=[existing]; apply(fresh,day);
   assert.equal(fresh.filter(x=>x.plaza==="Plaza de Toros de Marbella").length,1);
   assert.equal(fresh[0],existing);
+});
+
+test("San Sebastián: dos novilladas sin picadores, sin inventar cartel o número de reses", () => {
+  const rows=[];
+  apply(rows,"2027-01-01");
+  const p=rows.filter(x=>x.id.startsWith("la-puebla-del-rio-"));
+  assert.deepEqual(p.map(x=>[x.date,x.sourceLocalTime,x.plaza,x.type]),
+    [["2027-01-23","16:30","Plaza de toros portátil","Novillada sin picadores"],
+     ["2027-01-24","16:30","Plaza de toros portátil","Novillada sin picadores"]]);
+  assert.ok(p.every(x=>x.breeding === "" && x.participants.length === 0 && x.cattleCount === undefined
+    && x.fieldSources.breeding === undefined && x.fieldSources.participants === undefined && x.televisionUnconfirmed));
+  const encierro={id:"distinto",date:"2027-01-23",location:"La Puebla del Río (Sevilla)",type:"Encierro"};
+  const existing={...p[1],id:"poster",status:"cancelled"};
+  const check=[encierro,existing];
+  apply(check,"2027-01-01");
+  assert.equal(check.filter(x=>x.id.startsWith("la-puebla-del-rio-")).length,1);
+  assert.equal(check[0],encierro);
+  assert.equal(check[1],existing);
 });

@@ -1,7 +1,17 @@
 const normalize = value => String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
+const pueblaSpecs = "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=ifV2mnj0U1rb349viwAwGcxfS5jJBfhOdfAcyp8yzfcNKrMR%2BQbKQ8shXkUtFfeUIA5J3xlGmELO%2B0vb9n/yJvXH5hF%2BtNHMg9EJDAUVng5JOVDbGCDM%2BMigrvuVS7Rv";
+
 const cards = [
+  ...["2027-01-23","2027-01-24"].map(date=>({
+    id: `la-puebla-del-rio-${date}-novillada-sin-picadores`,
+    city:"la puebla del rio", date, time:"16:30", location:"La Puebla del Río (Sevilla)",
+    plaza:"Plaza de toros portátil", title:"Novillada de San Sebastián", type:"Novillada sin picadores",
+    breeding:"", participants:[], source:"Ayuntamiento de La Puebla del Río",
+    sourceUrl:pueblaSpecs, timeSource:pueblaSpecs
+  })),
+
   {
     id: "pozoblanco-2027-03-20-corrida-mixta",
     city: "pozoblanco", date: "2027-03-20", time: "18:00",
@@ -59,6 +69,9 @@ function coversSameCard(row, card) {
       !(card.city === "utrera" && arena === "plaza de toros de utrera") &&
       !(card.city === "marbella" && arena === "plaza de toros de marbella")) return false;
   const type = normalize(row.type);
+  if (card.city === "la puebla del rio") {
+    return !type || (type.includes("novillada") && !(/con picadores/.test(type)) && !(/encierro|festival/.test(type)));
+  }
   if (card.city === "utrera") return true; // No dé de alta una segunda ficha con hora aún desconocida.
   if (type && !/\bcorrida\b/.test(type) && type !== "festejo mixto") return false;
   // A future source may change the time, cartel or status: keep its row as canonical.
@@ -78,7 +91,8 @@ export function projectPrimaveraEspana2027(events, todayKey) {
       televised: false,televisionUnconfirmed: true,channel: "Sin TV",
       sourceUrl,eventUrl: sourceUrl,sources: [source],
       sourceDetails: [{name:source,sourceUrl,confidence:96,fetchedAt:null}],
-      fieldSources: {date:sourceUrl,plaza:card.plazaSource || sourceUrl,type:sourceUrl,breeding:sourceUrl,participants:sourceUrl,
+      fieldSources: {date:sourceUrl,plaza:card.plazaSource || sourceUrl,type:sourceUrl,
+        ...(breeding ? {breeding:sourceUrl} : {}), ...(participants.length ? {participants:sourceUrl} : {}),
         ...(timeSource ? {localTime:timeSource} : {}), ...(card.cattleCount ? {cattleCount:sourceUrl} : {})},
       confidence:96,status:"confirmed"
     });
