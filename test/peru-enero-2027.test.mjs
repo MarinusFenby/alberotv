@@ -2,13 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { projectVerifiedPeruJanuary2027 as project } from "../scrapers/peru-enero-2027.mjs";
 
-test("adds only the exact two poster fixtures with source-local dates and times", () => {
+test("adds only the exact three poster fixtures with source-local dates and times", () => {
   const rows = [];
-  assert.equal(project(rows, "2026-12-24"), 2);
-  const [v, p] = rows;
+  assert.equal(project(rows, "2026-12-24"), 3);
+  const [v, p, a] = rows;
   assert.deepEqual(rows.map(e => [e.id, e.sourceLocalDate, e.sourceLocalTime, e.sourceTimeZone]), [
     ["velille-2027-01-01-corrida", "2027-01-01", "14:00", "America/Lima"],
-    ["patapampa-2027-01-29-corrida", "2027-01-29", "12:00", "America/Lima"]
+    ["patapampa-2027-01-29-corrida", "2027-01-29", "12:00", "America/Lima"],
+    ["atiquipa-2027-01-01-corrida", "2027-01-01", "15:00", "America/Lima"]
   ]);
   assert.equal(v.plaza, "Plaza de Toros Zenón Montes Montes");
   assert.deepEqual(v.breeding.split(", "), ["Santa Cruz de Costuro", "Guillermo Manrique", "Cóndorsenja", "Kajanuya", "Divina Trinidad", "Victorino Romero"]);
@@ -21,6 +22,12 @@ test("adds only the exact two poster fixtures with source-local dates and times"
   assert.match(p.sourceDescription, /dos de Cuba Romero/);
   assert.equal(Object.hasOwn(p, "plaza"), false);
   assert.ok(rows.every(e => e.image === null && !e.televised && e.televisionUnconfirmed && !e.result));
+  assert.deepEqual(a.participants, ["Gustavo Zúñiga", "Kuntur Alfaro"]);
+  assert.equal(a.breeding, "El Salar, Hermanos Navarrete, Comunidad Campesina de Atiquipa");
+  assert.equal(a.cattleCount, 4);
+  assert.equal(a.type, "Corrida de toros");
+  assert.deepEqual(a.sources, ["Perú Taurino"]);
+  assert.equal(Object.hasOwn(a, "plaza"), false);
   const once = structuredClone(rows);
   assert.equal(project(rows, "2026-12-24"), 0);
   assert.deepEqual(rows, once);
@@ -31,11 +38,12 @@ test("preserves external aliases, a same-name place in another province, and his
     {id: "existing", date: "2027-01-01", plaza: "Zenon Montes Montes", country: "Perú"},
     {id: "other-patapampa", date: "2027-01-29", location: "Patapampa (Aymaraes, Apurímac)", country: "Perú"},
     {id: "old-velille", date: "2026-12-11", location: "Velille", country: "Perú"},
-    {id: "other-tv", date: "2027-01-29", title: "Patapampa", contentType: "programa"}
+    {id: "other-tv", date: "2027-01-29", title: "Patapampa", contentType: "programa"},
+    {id: "existing-atiquipa", date: "2027-01-01", location: "Atiquipa (Arequipa)", country: "Perú"}
   ];
   const before = structuredClone(rows);
   assert.equal(project(rows, "2026-12-24"), 1);
-  assert.deepEqual(rows.slice(0, 4), before);
+  assert.deepEqual(rows.slice(0, 5), before);
   assert.equal(rows.at(-1).id, "patapampa-2027-01-29-corrida");
   assert.equal(project([{id:"patapampa", date:"2027-01-29", location:"Patapampa Chumbivilcas"}], "2027-01-02"), 0);
   assert.equal(project([], "2027-01-30"), 0);

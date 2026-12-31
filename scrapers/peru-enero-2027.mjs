@@ -20,6 +20,18 @@ const cards = [
     description: "Seis toros anunciados: dos de Cuba Romero y uno de cada una de las otras cuatro ganaderías.",
     article: "https://lavozdeltoro.es/noticias/doble-presencia-espanola-en-la-corrida-de-patapampa",
     poster: "https://img.lavozdeltoro.es/1797759855421-binq0dn.webp"
+  },
+  {
+    slug: "atiquipa", date: "2027-01-01", hour: "15:00",
+    location: "Atiquipa (Caravelí, Arequipa) Perú",
+    title: "Corrida mano a mano de Atiquipa",
+    participants: ["Gustavo Zúñiga", "Kuntur Alfaro"],
+    breeding: ["El Salar", "Hermanos Navarrete", "Comunidad Campesina de Atiquipa"],
+    cattleCount: 4,
+    description: "Cuatro toros de casta anunciados, sin reparto por ganadería en el cartel.",
+    publisher: "Perú Taurino",
+    article: "https://perutaurino.blogspot.com/2026/12/corrida-mano-mano-en-atiquipa-arequipa.html",
+    poster: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxLrc_dVmKXEP_CPFvQuBmoDma-ptWVgXhCt5g-0einVxhvaDM07fpxLHNpj5tz2kRdiHUqkXc6_nqdZB5vhrhoRlV1vzekVrxhC5fGceGr-9leMtneDppFORHTYi8NflOUZZ7aCwF_5LBHctWW3YBzfBCNKrMFa7rIe84pqqAZ6EQcveqZZ6cOlBLtTMy/s1600/Atiquipa1ene.jpg"
   }
 ];
 const key = (s) => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "")
@@ -47,7 +59,7 @@ export function projectVerifiedPeruJanuary2027(events, todayKey) {
       ...(cattleCount ? {cattleCount} : {}), sourceDescription: description, image: null,
       sourceLocalDate: date, sourceLocalTime: hour, sourceTimeZone: "America/Lima",
       sourceUrl: article, eventUrl: article, confidence: 95, status: "confirmed",
-      sources: [sourceName], sourceDetails: [{name: sourceName, sourceUrl: article, confidence: 95, fetchedAt: null}],
+      sources: [card.publisher ?? sourceName], sourceDetails: [{name: card.publisher ?? sourceName, sourceUrl: article, confidence: 95, fetchedAt: null}],
       fieldSources: {date: poster, localTime: poster, location: poster, type: poster,
         participants: poster, breeding: poster, ...(plaza ? {plaza: poster} : {}),
         ...(cattleCount ? {cattleCount: poster} : {})}
