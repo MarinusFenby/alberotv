@@ -32,6 +32,17 @@ const cards = [
     sourceUrl: "https://lavozdeltoro.es/noticias/utrera-anuncia-una-corrida-de-rejones-con-tres-figuras",
     plazaSource: "https://www.utreradigital.com/web/corrida-de-rejones-el-proximo-27-de-febrero-en-utrera/",
     timeSource: null
+  },
+  {
+    id: "marbella-2027-02-28-corrida",
+    city: "marbella", date: "2027-02-28", time: "17:00",
+    location: "Marbella (Málaga)", plaza: "Plaza de Toros de Marbella",
+    title: "Corrida benéfica del Día de Andalucía", type: "Corrida de toros",
+    breeding: "Juan Pedro Domecq, Villamarta, Fermín Bohórquez, Luis Algarra, Santiago Domecq, El Parralejo",
+    cattleCount: 6, participants: ["David de Miranda"],
+    source: "Arenal Marbella Toros",
+    sourceUrl: "https://www.aplausos.es/david-de-miranda-gesta-con-seis-toros-en-marbella-el-dia-de-andalucia/",
+    timeSource: "https://www.aplausos.es/wp-content/uploads/2026/12/05b9c825-193d-4f15-bc44-24706cc54b75.jpeg"
   }
 ];
 
@@ -45,7 +56,8 @@ function coversSameCard(row, card) {
   // A different town in the province of Sevilla is not the city itself.
   if (!cityMatches && !(card.city === "sevilla" && /\b(?:real maestranza|maestranza de sevilla)\b/.test(arena)) &&
       !(card.city === "pozoblanco" && arena === "plaza de toros de los llanos") &&
-      !(card.city === "utrera" && arena === "plaza de toros de utrera")) return false;
+      !(card.city === "utrera" && arena === "plaza de toros de utrera") &&
+      !(card.city === "marbella" && arena === "plaza de toros de marbella")) return false;
   const type = normalize(row.type);
   if (card.city === "utrera") return true; // No dé de alta una segunda ficha con hora aún desconocida.
   if (type && !/\bcorrida\b/.test(type) && type !== "festejo mixto") return false;
@@ -62,12 +74,12 @@ export function projectPrimaveraEspana2027(events, todayKey) {
     events.push({
       id,date,time,sourceLocalDate: date,sourceLocalTime: time,sourceTimeZone: "Europe/Madrid",
       location,plaza,country: "España",name: title,title,type,contentType: "festejo",
-      breeding,participants: [...participants],image: null,deferred: false,
+      breeding, ...(card.cattleCount ? {cattleCount:card.cattleCount} : {}), participants: [...participants],image: null,deferred: false,
       televised: false,televisionUnconfirmed: true,channel: "Sin TV",
       sourceUrl,eventUrl: sourceUrl,sources: [source],
       sourceDetails: [{name:source,sourceUrl,confidence:96,fetchedAt:null}],
       fieldSources: {date:sourceUrl,plaza:card.plazaSource || sourceUrl,type:sourceUrl,breeding:sourceUrl,participants:sourceUrl,
-        ...(timeSource ? {localTime:timeSource} : {})},
+        ...(timeSource ? {localTime:timeSource} : {}), ...(card.cattleCount ? {cattleCount:sourceUrl} : {})},
       confidence:96,status:"confirmed"
     });
     added++;
