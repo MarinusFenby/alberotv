@@ -11,6 +11,8 @@ const gamarde = {
   slug: "gamarde-les-bains", place: "Gamarde-les-Bains", location: "Gamarde-les-Bains (Landes) Francia",
   venue: "Arènes de Gamarde-les-Bains", source: "Peña Gamardaise",
   url: "https://www.mundillo-taurino.com/gamarde-devoile-sa-ganaderia-pour-la-corrida-du-11-avril-2027/",
+  previousDate: "2027-04-11",
+  dateUrl: "https://www.aplausos.es/las-elecciones-presidenciales-de-francia-cambian-de-fecha-la-corrida-de-gamarde-les-bains/",
   lineup: ["Daniel Crespo", "Aarón Palacio", "Julio Norte"],
   lineupUrl: "https://feria.tv/news/3902/les-jeunes-valeurs-du-toreo-se-donnent-rendez-vous-a-gamarde/"
 };
@@ -19,12 +21,19 @@ const mimizan = {
   source: "Club Taurin Mimizannais (Feria TV)",
   url: "https://feria.tv/agenda/2356/corrida/"
 };
+const parentis = {
+  slug: "parentis-en-born", place: "Parentis-en-Born", location: "Parentis-en-Born (Landes) Francia",
+  venue: "Arènes Roland Portalier", source: "Ville de Parentis-en-Born",
+  url: "https://www.parentis.fr/actualites/parentis-en-born-fete-les-100-ans-de-ses-arenes-avec-sept-elevages/"
+};
 const entries = [
   [aignan, "2027-03-28", "novillada-sin-picadores", "Novillada sin picadores", "Pascua en Aignan", ""],
   [aignan, "2027-03-28", "corrida", "Corrida de toros", "Pascua en Aignan", ""],
   [garlin, "2027-04-04", "novillada", "Novillada con picadores", "Novillada de Primavera de Garlin", "El Palmeral"],
-  [gamarde, "2027-04-11", "corrida", "Corrida de toros", "Corrida de Gamarde-les-Bains", "Victoriano del Río"],
-  [mimizan, "2027-06-12", "corrida", "Corrida de toros", "Corrida de Mimizan", "Pagès-Mailhan"]
+  [gamarde, "2027-04-10", "corrida", "Corrida de toros", "Corrida de Gamarde-les-Bains", "Victoriano del Río"],
+  [mimizan, "2027-06-12", "corrida", "Corrida de toros", "Corrida de Mimizan", "Pagès-Mailhan"],
+  [parentis, "2027-08-07", "novillada-concurso", "Novillada", "Novillada concurso", "Saltillo, Prieto de la Cal, Dolores Aguirre, José Escolar Gil, Rehuelga, Los Maños", 6],
+  [parentis, "2027-08-08", "novillada-centenario", "Novillada", "Novillada del Centenario", "Santiago Domecq"]
 ];
 const key = (v) => String(v ?? "").normalize("NFD").replace(/\p{M}/gu, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -42,9 +51,31 @@ const family = (v) => {
 export function projectFrenchSpringDates2027(events, todayKey) {
   if (!todayKey) return 0;
   let added = 0;
-  for (const [site, date, session, type, title, breeding] of entries) {
+  for (const [site, date, session, type, title, breeding, cattleCount] of entries) {
     if (date < todayKey) continue;
-    const id = `${site.slug}-${date}-${session}`;
+    const id = `${site.slug}-${site.previousDate ?? date}-${session}`;
+    if (site.previousDate) {
+      const matchingDates = events.filter(row => row.id === id || (
+        [site.previousDate, date].includes(row.sourceLocalDate || row.date) &&
+        key(row.location) === key(site.location) && key(row.country) === "francia" &&
+        row.contentType === "festejo" && family(row.type) === family(type)
+      ));
+      if (matchingDates.length > 1) continue;
+      const [candidate] = matchingDates;
+      if (candidate && candidate.id !== id) continue;
+      if (candidate && (candidate.sourceLocalDate || candidate.date) === site.previousDate) {
+        if (candidate.status !== "confirmed" || candidate.deferred || candidate.contentType !== "festejo" ||
+            key(candidate.country) !== "francia" || key(candidate.location) !== key(site.location) ||
+            key(candidate.type) !== key(type) || key(candidate.breeding) !== key(breeding) ||
+            candidate.date !== site.previousDate || candidate.sourceTimeZone !== "Europe/Paris" ||
+            candidate.time || candidate.sourceLocalTime ||
+            !Array.isArray(candidate.participants) ||
+            (candidate.participants.length && candidate.participants.map(key).sort().join("|") !== site.lineup.map(key).sort().join("|"))) continue;
+        candidate.date = date;
+        candidate.sourceLocalDate = date;
+        candidate.fieldSources = {...candidate.fieldSources, date:site.dateUrl};
+      }
+    }
     if (site.lineup) {
       const matches = events.filter(row => row.id === id);
       const [row] = matches;
@@ -63,18 +94,21 @@ export function projectFrenchSpringDates2027(events, todayKey) {
       (row.sourceLocalDate || row.date) === date &&
       row.contentType !== "programa" &&
       (!row.country || ["francia", "france", "fr"].includes(key(row.country))) &&
-      [row.location, row.name, row.venue, row.venueName].some(where => ` ${key(where)} `.includes(` ${key(site.place)} `)) &&
+      [row.location, row.name, row.plaza, row.venue, row.venueName].some(where => ` ${key(where)} `.includes(` ${key(site.place)} `)) &&
       (!family(row.type) || family(row.type) === family(type))
     ));
     if (exists) continue;
     events.push({
       id, date, time: null, channel: "Sin TV", deferred: false, televised: false, televisionUnconfirmed: true,
       location: site.location, ...(site.venue ? { venue: site.venue } : {}),
+      ...(site === parentis ? {plaza: site.venue} : {}),
+      ...(cattleCount ? {cattleCount} : {}),
       type, contentType: "festejo", breeding, participants: [...(site.lineup ?? [])],
       name: `${type} · ${title}`, title, image: null, eventUrl: site.url, sourceUrl: site.url,
       sourceLocalDate: date, sourceLocalTime: null, sourceTimeZone: "Europe/Paris",
       sources: [site.source], sourceDetails: [{name: site.source, confidence: 96, sourceUrl: site.url, fetchedAt: null}],
-      fieldSources: {date: site.url, type: site.url, ...(breeding ? {breeding: site.url} : {}),
+      fieldSources: {date: site.dateUrl ?? site.url, type: site.url, ...(breeding ? {breeding: site.url} : {}),
+        ...(site === parentis ? {plaza: site.url} : {}), ...(cattleCount ? {cattleCount: site.url} : {}),
         ...(site.lineupUrl ? {participants: site.lineupUrl} : {})},
       country: "Francia", confidence: 96, status: "confirmed"
     });

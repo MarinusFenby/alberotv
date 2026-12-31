@@ -4,20 +4,22 @@ import { projectFrenchSpringDates2027 as add } from "../scrapers/francia-primave
 const today = "2026-12-18";
 const id = "gamarde-les-bains-2027-04-11-corrida";
 const lineup = ["Daniel Crespo", "Aarón Palacio", "Julio Norte"];
-test("cinco carteles separados y solo los datos respaldados", () => {
+test("siete carteles separados y solo los datos respaldados", () => {
   const rows = [];
-  assert.equal(add(rows,today),5);
+  assert.equal(add(rows,today),7);
   assert.deepEqual(rows.map(x=>[x.sourceLocalDate,x.type,x.breeding]),[
     ["2027-03-28","Novillada sin picadores",""],
     ["2027-03-28","Corrida de toros",""],
     ["2027-04-04","Novillada con picadores","El Palmeral"],
-    ["2027-04-11","Corrida de toros","Victoriano del Río"],
+    ["2027-04-10","Corrida de toros","Victoriano del Río"],
     ["2027-06-12","Corrida de toros","Pagès-Mailhan"],
+    ["2027-08-07","Novillada","Saltillo, Prieto de la Cal, Dolores Aguirre, José Escolar Gil, Rehuelga, Los Maños"],
+    ["2027-08-08","Novillada","Santiago Domecq"],
   ]);
-  assert.equal(new Set(rows.map(x=>x.id)).size,5);
+  assert.equal(new Set(rows.map(x=>x.id)).size,7);
   assert.ok(rows.every(x=>x.time === null && x.sourceLocalTime === null &&
     !x.televised && x.televisionUnconfirmed && x.sourceLocalTime === null &&
-    x.sourceTimeZone === "Europe/Paris" && x.cattleCount === undefined));
+    x.sourceTimeZone === "Europe/Paris"));
   assert.ok(rows.filter(x=>x.id !== id).every(x=>x.participants.length === 0));
   const gamarde = rows.find(x=>x.id === id);
   assert.deepEqual(gamarde.participants,lineup);
@@ -28,15 +30,16 @@ test("no duplica ni modifica una sesión exacta si ya hay cartel; no confunde la
   const original = [
     {id:"confirmada",sourceLocalDate:"2027-03-28",location:"Arènes d’Aignan",type:"Corrida de toros",time:"16:30"},
     {id:"campera",date:"2027-04-04",location:"Garlin",type:"Fiesta campera con novillos"},
-    {id:"anterior",date:"2027-04-10",location:"Gamarde-les-Bains",type:"Corrida de toros"},
+    {id:"anterior",date:"2027-04-09",location:"Gamarde-les-Bains",type:"Corrida de toros"},
   ];
   const rows = structuredClone(original);
-  assert.equal(add(rows,today),4);
+  assert.equal(add(rows,today),6);
   assert.deepEqual(rows.slice(0,3),original);
   assert.deepEqual(rows.slice(3).map(x=>x.id),[
-    "aignan-2027-03-28-novillada-sin-picadores","garlin-2027-04-04-novillada","gamarde-les-bains-2027-04-11-corrida","mimizan-2027-06-12-corrida"
+    "aignan-2027-03-28-novillada-sin-picadores","garlin-2027-04-04-novillada","gamarde-les-bains-2027-04-11-corrida","mimizan-2027-06-12-corrida",
+    "parentis-en-born-2027-08-07-novillada-concurso","parentis-en-born-2027-08-08-novillada-centenario"
   ]);
-  assert.equal(add([],"2027-06-13"),0);
+  assert.equal(add([],"2027-08-09"),0);
 });
 
 test("completa solo cartel y fuente del ID confirmado sin agregar otra ficha", () => {
@@ -63,7 +66,7 @@ test("protege cambios, cancelaciones, carteles existentes y coincidencias ambigu
   delete base.fieldSources.participants;
   for (const patch of [
     {status:"cancelled"}, {status:"postponed"}, {deferred:true}, {country:"España"},
-    {type:"Festival"}, {breeding:"Otra"}, {sourceLocalDate:"2027-04-10"},
+    {type:"Festival"}, {breeding:"Otra"}, {sourceLocalDate:"2027-04-12"},
     {participants:["Otro cartel"]}, {fieldSources:{participants:"otra fuente"}}, {id:"lector"}
   ]) {
     const candidate = {...structuredClone(base),...patch};
@@ -80,7 +83,7 @@ test("protege cambios, cancelaciones, carteles existentes y coincidencias ambigu
 
 test("Mimizan: conserva una ficha existente sin inventar hora, cartel o recuento", () => {
   const rows = [];
-  assert.equal(add(rows,"2027-06-12"),1);
+  assert.equal(add(rows,"2027-06-12"),3);
   const [e] = rows;
   assert.equal(e.id,"mimizan-2027-06-12-corrida");
   assert.equal(e.breeding,"Pagès-Mailhan");
@@ -89,6 +92,28 @@ test("Mimizan: conserva una ficha existente sin inventar hora, cartel o recuento
   assert.equal(e.cattleCount,undefined);
   assert.equal(e.fieldSources.breeding,e.sourceUrl);
   const latest = {...e,id:"otra-fuente",sourceLocalTime:"18:00",participants:["Cartel posterior"]};
-  assert.equal(add([latest],"2027-06-12"),0);
+  assert.equal(add([latest],"2027-06-12"),2);
   assert.equal(latest.sourceLocalTime,"18:00");
+});
+
+test("Parentis: seis el sábado; el domingo no se inventa recuento ni hora", () => {
+  const rows = [];
+  assert.equal(add(rows,"2027-08-07"),2);
+  assert.ok(rows.every(x => x.plaza === "Arènes Roland Portalier" && x.sourceLocalTime === null &&
+    x.participants.length === 0 && x.televisionUnconfirmed && x.type === "Novillada"));
+  assert.equal(rows[0].cattleCount,6);
+  assert.equal(rows[1].cattleCount,undefined);
+  assert.equal(add(rows,"2027-08-07"),0);
+});
+test("Gamarde: conserva ID y solo mueve la fecha con evidencia", () => {
+  const rows = [];
+  add(rows,today);
+  const row = rows.find(x=>x.id===id);
+  const expected = structuredClone(row);
+  row.date = row.sourceLocalDate = "2027-04-11";
+  row.fieldSources.date = row.sourceUrl;
+  assert.equal(add(rows,today),0);
+  assert.deepEqual(row,expected);
+  assert.match(row.fieldSources.date,/aplausos\.es/);
+  assert.equal(rows.filter(x=>x.id===id).length,1);
 });
