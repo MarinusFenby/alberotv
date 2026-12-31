@@ -106,7 +106,8 @@ test("repara las cuatro fichas del refresh sin crear IDs ni modificar horarios",
   assert.deepEqual([apizaco.plaza,apizaco.type,apizaco.cattleCount],
     ["Plaza de Toros Monumental Rodolfo Rodríguez El Pana","Novillada con picadores",6]);
   assert.equal(lerdo.plaza,"Plaza de Toros Alberto Balderas");
-  assert.equal(lerdo.cattleCount,undefined);
+  assert.equal(lerdo.cattleCount,5);
+  assert.match(lerdo.fieldSources.cattleCount,/torosenelmundo/);
   assert.equal(lerdo.breeding,"San Antonio de Triana");
   assert.equal(merida.participants.length,3);
   assert.equal(merida.plaza,"Plaza de Toros Monumental de Mérida");
@@ -404,4 +405,37 @@ test("León: no cambia un horario editorial independiente ni elige una ficha de 
   row.fieldSources.localTime="cartel municipal posterior";
   assert.equal(restore([row],today),1);
   assert.equal(row.sourceLocalTime,"17:00");
+});
+
+const mxDay = {"America/Monterrey":"2026-12-31","America/Mexico_City":"2026-12-31"};
+const baseMX = {country:"México",contentType:"festejo", status:"confirmed",deferred:false,sourceTimeZone:"America/Mexico_City",
+  fieldSources:{type:"Al Toro México",localTime:"Al Toro México"}};
+const makeMX=(id,date,time,location,type,breeding,participants,more={})=>({...baseMX,id,date,sourceLocalDate:date,sourceLocalTime:time,location,type,breeding,participants,...more});
+const lerdoMX=makeMX("altoromexico-2858e8423b949a","2027-01-01","17:00","Ciudad Lerdo (Durango) México","Novillada","San Antonio de Triana",
+  ["Emilio Ricaud","Julio Romero","Antolín Jiménez","Ángel Gabriel","Joaquín Manzur"],{sourceTimeZone:"America/Monterrey",plaza:"Plaza de Toros Alberto Balderas"});
+const grulloMX=makeMX("altoromexico-67ea6f1dce47d9","2027-01-22","17:00","El Grullo (Jalisco) México","Corrida de toros","Cerro Viejo",
+  ["Emiliano Gamero","Óscar Rodríguez El Sevillano","Manolo Muñoz"],{cattleCount:6});
+const villaMX=makeMX("altoromexico-a83fc5d61411ee","2027-01-31","16:30","Villa Hidalgo (Jalisco) México","Corrida de toros","Torreón de Cañas",
+  ["José Mauricio","Fermín Espinosa Armillita IV","Diego Sánchez"],{cattleCount:6});
+test("Lerdo: cinco anunciados en ambos IDs preservando hora, plaza y cartel",()=>{
+  for(const id of [lerdoMX.id,"mundotoro-a5f369931cc259"]) {
+    const original={...lerdoMX,id};const row=structuredClone(original);
+    assert.equal(restore([row],mxDay),1);
+    assert.deepEqual(row,{...original,cattleCount:5,fieldSources:{...original.fieldSources,cattleCount:"https://torosenelmundo.com/2026/11/30/el-cartel-de-ano-nuevo-para-ciudad-lerdo/"}});
+    assert.equal(restore([row],mxDay),0);
+  }
+  for (const patch of [{breeding:"Otra ganadería"},{cattleCount:6},{id:"distinto"},{sourceTimeZone:"America/Mexico_City"}]) {
+    assert.equal(restore([{...lerdoMX,...patch}],mxDay),0);
+  }
+});
+test("El Grullo: únicamente plaza y mixta; Villa Hidalgo: únicamente plaza",()=>{
+  const rows=structuredClone([grulloMX,villaMX]);
+  const gu="https://www.altoromexico.com/index.php?acc=noticiad&id=53083";
+  const vu="https://altoromexico.com/index.php?acc=noticiad&id=53194";
+  assert.equal(restore(rows,mxDay),2);
+  assert.deepEqual(rows,[{...grulloMX,type:"Festejo mixto",plaza:"Plaza de Toros El Relicario",fieldSources:{...baseMX.fieldSources,type:gu,plaza:gu}},
+    {...villaMX,plaza:"Plaza de Toros Rafael Rodríguez",fieldSources:{...baseMX.fieldSources,plaza:vu}}]);
+  assert.equal(restore(rows,mxDay),0);
+  assert.equal(restore([{...grulloMX,sourceLocalTime:"16:30"}],mxDay),0);
+  assert.equal(restore([villaMX,{...villaMX,id:"duplicado"}],mxDay),0);
 });
