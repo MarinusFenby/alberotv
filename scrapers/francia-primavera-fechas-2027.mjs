@@ -26,12 +26,19 @@ const parentis = {
   venue: "Arènes Roland Portalier", source: "Ville de Parentis-en-Born",
   url: "https://www.parentis.fr/actualites/parentis-en-born-fete-les-100-ans-de-ses-arenes-avec-sept-elevages/"
 };
+const saintPerdon = {
+  slug: "mont-de-marsan", place: "Mont-de-Marsan", location: "Mont-de-Marsan (Landes) Francia",
+  venue: "Arènes du Plumaçon", time: "16:30", source: "Peña La Muleta",
+  url: "https://www.vueltaalostoros.fr/saint-perdon-la-pena-la-muleta-a-choisi-une-ganaderia-qui-fera-ses-debuts-en-france/",
+  typeUrl: "https://www.mundillo-taurino.com/cartels-2027/"
+};
 const entries = [
   [aignan, "2027-03-28", "novillada-sin-picadores", "Novillada sin picadores", "Pascua en Aignan", ""],
   [aignan, "2027-03-28", "corrida", "Corrida de toros", "Pascua en Aignan", ""],
   [garlin, "2027-04-04", "novillada", "Novillada con picadores", "Novillada de Primavera de Garlin", "El Palmeral"],
   [gamarde, "2027-04-10", "corrida", "Corrida de toros", "Corrida de Gamarde-les-Bains", "Victoriano del Río"],
   [mimizan, "2027-06-12", "corrida", "Corrida de toros", "Corrida de Mimizan", "Pagès-Mailhan"],
+  [saintPerdon, "2027-04-03", "novillada-saint-perdon", "Novillada con picadores", "Novillada de Saint-Perdon", "José González"],
   [parentis, "2027-08-07", "novillada-concurso", "Novillada", "Novillada concurso", "Saltillo, Prieto de la Cal, Dolores Aguirre, José Escolar Gil, Rehuelga, Los Maños", 6],
   [parentis, "2027-08-08", "novillada-centenario", "Novillada", "Novillada del Centenario", "Santiago Domecq"]
 ];
@@ -99,16 +106,16 @@ export function projectFrenchSpringDates2027(events, todayKey) {
     ));
     if (exists) continue;
     events.push({
-      id, date, time: null, channel: "Sin TV", deferred: false, televised: false, televisionUnconfirmed: true,
+      id, date, time: site.time ?? null, channel: "Sin TV", deferred: false, televised: false, televisionUnconfirmed: true,
       location: site.location, ...(site.venue ? { venue: site.venue } : {}),
-      ...(site === parentis ? {plaza: site.venue} : {}),
+      ...((site === parentis || site === saintPerdon) ? {plaza: site.venue} : {}),
       ...(cattleCount ? {cattleCount} : {}),
       type, contentType: "festejo", breeding, participants: [...(site.lineup ?? [])],
       name: `${type} · ${title}`, title, image: null, eventUrl: site.url, sourceUrl: site.url,
-      sourceLocalDate: date, sourceLocalTime: null, sourceTimeZone: "Europe/Paris",
+      sourceLocalDate: date, sourceLocalTime: site.time ?? null, sourceTimeZone: "Europe/Paris",
       sources: [site.source], sourceDetails: [{name: site.source, confidence: 96, sourceUrl: site.url, fetchedAt: null}],
-      fieldSources: {date: site.dateUrl ?? site.url, type: site.url, ...(breeding ? {breeding: site.url} : {}),
-        ...(site === parentis ? {plaza: site.url} : {}), ...(cattleCount ? {cattleCount: site.url} : {}),
+      fieldSources: {date: site.dateUrl ?? site.url, type: site.typeUrl ?? site.url, ...(site.time ? {localTime: site.url} : {}), ...(breeding ? {breeding: site.url} : {}),
+        ...((site === parentis || site === saintPerdon) ? {plaza: site.url} : {}), ...(cattleCount ? {cattleCount: site.url} : {}),
         ...(site.lineupUrl ? {participants: site.lineupUrl} : {})},
       country: "Francia", confidence: 96, status: "confirmed"
     });

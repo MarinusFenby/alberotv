@@ -4,20 +4,21 @@ import { projectFrenchSpringDates2027 as add } from "../scrapers/francia-primave
 const today = "2026-12-18";
 const id = "gamarde-les-bains-2027-04-11-corrida";
 const lineup = ["Daniel Crespo", "Aarón Palacio", "Julio Norte"];
-test("siete carteles separados y solo los datos respaldados", () => {
+test("ocho carteles separados y solo los datos respaldados", () => {
   const rows = [];
-  assert.equal(add(rows,today),7);
+  assert.equal(add(rows,today),8);
   assert.deepEqual(rows.map(x=>[x.sourceLocalDate,x.type,x.breeding]),[
     ["2027-03-28","Novillada sin picadores",""],
     ["2027-03-28","Corrida de toros",""],
     ["2027-04-04","Novillada con picadores","El Palmeral"],
     ["2027-04-10","Corrida de toros","Victoriano del Río"],
     ["2027-06-12","Corrida de toros","Pagès-Mailhan"],
+    ["2027-04-03","Novillada con picadores","José González"],
     ["2027-08-07","Novillada","Saltillo, Prieto de la Cal, Dolores Aguirre, José Escolar Gil, Rehuelga, Los Maños"],
     ["2027-08-08","Novillada","Santiago Domecq"],
   ]);
-  assert.equal(new Set(rows.map(x=>x.id)).size,7);
-  assert.ok(rows.every(x=>x.time === null && x.sourceLocalTime === null &&
+  assert.equal(new Set(rows.map(x=>x.id)).size,8);
+  assert.ok(rows.filter(x=>!x.id.startsWith("mont-de-marsan-")).every(x=>x.time === null && x.sourceLocalTime === null &&
     !x.televised && x.televisionUnconfirmed && x.sourceLocalTime === null &&
     x.sourceTimeZone === "Europe/Paris"));
   assert.ok(rows.filter(x=>x.id !== id).every(x=>x.participants.length === 0));
@@ -33,10 +34,10 @@ test("no duplica ni modifica una sesión exacta si ya hay cartel; no confunde la
     {id:"anterior",date:"2027-04-09",location:"Gamarde-les-Bains",type:"Corrida de toros"},
   ];
   const rows = structuredClone(original);
-  assert.equal(add(rows,today),6);
+  assert.equal(add(rows,today),7);
   assert.deepEqual(rows.slice(0,3),original);
   assert.deepEqual(rows.slice(3).map(x=>x.id),[
-    "aignan-2027-03-28-novillada-sin-picadores","garlin-2027-04-04-novillada","gamarde-les-bains-2027-04-11-corrida","mimizan-2027-06-12-corrida",
+    "aignan-2027-03-28-novillada-sin-picadores","garlin-2027-04-04-novillada","gamarde-les-bains-2027-04-11-corrida","mimizan-2027-06-12-corrida","mont-de-marsan-2027-04-03-novillada-saint-perdon",
     "parentis-en-born-2027-08-07-novillada-concurso","parentis-en-born-2027-08-08-novillada-centenario"
   ]);
   assert.equal(add([],"2027-08-09"),0);
@@ -116,4 +117,15 @@ test("Gamarde: conserva ID y solo mueve la fecha con evidencia", () => {
   assert.deepEqual(row,expected);
   assert.match(row.fieldSources.date,/aplausos\.es/);
   assert.equal(rows.filter(x=>x.id===id).length,1);
+});
+
+test("Saint-Perdon: conserva lo anunciado sin elegir un hierro homónimo", () => {
+  const rows=[]; add(rows,today);
+  const row=rows.find(x=>x.id==="mont-de-marsan-2027-04-03-novillada-saint-perdon");
+  assert.deepEqual([row.sourceLocalDate,row.sourceLocalTime,row.plaza,row.type,row.breeding,row.cattleCount,row.participants],
+    ["2027-04-03","16:30","Arènes du Plumaçon","Novillada con picadores","José González",undefined,[]]);
+  assert.equal(row.image,null);
+  assert.ok(row.televisionUnconfirmed);
+  assert.match(row.fieldSources.localTime,/vueltaalostoros/);
+  assert.match(row.fieldSources.type,/mundillo-taurino/);
 });
