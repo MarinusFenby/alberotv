@@ -178,7 +178,8 @@ const tlaltenangoSource = "https://www.altoromexico.com/index.php?acc=noticiad&i
 const tlaltenangoCards = [
   {date:"2026-12-27", ids:["altoromexico-f40faccca77791","mundotoro-5fb8699490f9a8"], mixed:true,
     roster:["guillermo hermoso de mendoza","alfredo rios el conde","antonio garcia el chihuahua"]},
-  {date:"2027-01-03", ids:["altoromexico-ccb4ef1ed54fa2"],
+  {date:"2027-01-03", ids:["altoromexico-ccb4ef1ed54fa2","mundotoro-88faf72ffc7ba8"],
+    announcedCount:6, countSource:"https://www.altoromexico.com/index.php?acc=carteleria",
     roster:["emilio de frutos","angel jimenez","pablo paez","cesar montes","antonio romero","emmanuel cuenca"]},
 ];
 export function preserveVerifiedTlaltenango(events, todayKey) {
@@ -203,9 +204,16 @@ export function preserveVerifiedTlaltenango(events, todayKey) {
       e.type = "Corrida mixta";
       fields.type = tlaltenangoSource;
     }
-    if (!String(e.plaza ?? "").trim() && !e.fieldSources?.plaza) {
+    if (!String(e.plaza ?? "").trim() && !e.fieldSources?.plaza &&
+        (!String(e.venue ?? "").trim() || norm(e.venue) === "plaza de toros julian llaguno")) {
       e.plaza = "Plaza de Toros Julián Llaguno";
       fields.plaza = tlaltenangoSource;
+    }
+    if (r.announcedCount && e.sourceLocalTime === "16:30" &&
+        norm(e.plaza) === "plaza de toros julian llaguno" &&
+        e.cattleCount == null && !e.fieldSources?.cattleCount) {
+      e.cattleCount = r.announcedCount;
+      fields.cattleCount = r.countSource;
     }
     if (!Object.keys(fields).length) continue;
     e.fieldSources = {...e.fieldSources,...fields};
