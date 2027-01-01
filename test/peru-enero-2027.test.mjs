@@ -2,14 +2,16 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { projectVerifiedPeruJanuary2027 as project } from "../scrapers/peru-enero-2027.mjs";
 
-test("adds only the exact three poster fixtures with source-local dates and times", () => {
+test("adds only the exact five poster fixtures with source-local dates and times", () => {
   const rows = [];
-  assert.equal(project(rows, "2026-12-24"), 3);
+  assert.equal(project(rows, "2026-12-24"), 5);
   const [v, p, a] = rows;
   assert.deepEqual(rows.map(e => [e.id, e.sourceLocalDate, e.sourceLocalTime, e.sourceTimeZone]), [
     ["velille-2027-01-01-corrida", "2027-01-01", "14:00", "America/Lima"],
     ["patapampa-2027-01-29-corrida", "2027-01-29", "12:00", "America/Lima"],
-    ["atiquipa-2027-01-01-corrida", "2027-01-01", "15:00", "America/Lima"]
+    ["atiquipa-2027-01-01-corrida", "2027-01-01", "15:00", "America/Lima"],
+    ["san-anton-2027-01-19-corrida", "2027-01-19", "14:00", "America/Lima"],
+    ["san-anton-2027-01-20-corrida", "2027-01-20", null, "America/Lima"]
   ]);
   assert.equal(v.plaza, "Plaza de Toros Zenón Montes Montes");
   assert.deepEqual(v.breeding.split(", "), ["Santa Cruz de Costuro", "Guillermo Manrique", "Cóndorsenja", "Kajanuya", "Divina Trinidad", "Victorino Romero"]);
@@ -42,9 +44,9 @@ test("preserves external aliases, a same-name place in another province, and his
     {id: "existing-atiquipa", date: "2027-01-01", location: "Atiquipa (Arequipa)", country: "Perú"}
   ];
   const before = structuredClone(rows);
-  assert.equal(project(rows, "2026-12-24"), 1);
+  assert.equal(project(rows, "2026-12-24"), 3);
   assert.deepEqual(rows.slice(0, 5), before);
-  assert.equal(rows.at(-1).id, "patapampa-2027-01-29-corrida");
-  assert.equal(project([{id:"patapampa", date:"2027-01-29", location:"Patapampa Chumbivilcas"}], "2027-01-02"), 0);
+  assert.equal(rows.at(5).id, "patapampa-2027-01-29-corrida");
+  assert.equal(project([{id:"patapampa", date:"2027-01-29", location:"Patapampa Chumbivilcas"}], "2027-01-21"), 0);
   assert.equal(project([], "2027-01-30"), 0);
 });
