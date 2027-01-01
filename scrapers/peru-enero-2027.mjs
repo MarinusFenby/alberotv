@@ -32,6 +32,25 @@ const cards = [
     publisher: "Perú Taurino",
     article: "https://perutaurino.blogspot.com/2026/12/corrida-mano-mano-en-atiquipa-arequipa.html",
     poster: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjxLrc_dVmKXEP_CPFvQuBmoDma-ptWVgXhCt5g-0einVxhvaDM07fpxLHNpj5tz2kRdiHUqkXc6_nqdZB5vhrhoRlV1vzekVrxhC5fGceGr-9leMtneDppFORHTYi8NflOUZZ7aCwF_5LBHctWW3YBzfBCNKrMFa7rIe84pqqAZ6EQcveqZZ6cOlBLtTMy/s1600/Atiquipa1ene.jpg"
+  },
+  {
+    slug: "san-anton", date: "2027-01-19", hour: "14:00",
+    location: "San Antón (Azángaro, Puno) Perú", title: "Corrida de toros de San Antón",
+    participants: ["Fabio Castañeda", "Luis López", "David Martínez"],
+    breeding: ["Huallani Grande", "San Santiago"],
+    description: "Primera corrida de la feria de San Antonio Abad.",
+    article: "https://lavozdeltoro.es/noticias/lama-de-gongora-presencia-espanola-en-san-anton-2027",
+    poster: "https://img.lavozdeltoro.es/1798446296594-jmalyeq.webp"
+  },
+  {
+    slug: "san-anton", date: "2027-01-20", hour: null,
+    location: "San Antón (Azángaro, Puno) Perú", title: "Corrida de toros de San Antón",
+    participants: ["Lama de Góngora", "Jesús Enrique Colombo", "Óscar Quiñónez"],
+    breeding: ["Checayani", "Santa Isidora", "Apu Saywa", "Perlas de San Pedro"],
+    cattleCount: 6,
+    description: "Seis toros anunciados, sin reparto por ganadería. Hora pendiente de confirmar.",
+    article: "https://lavozdeltoro.es/noticias/lama-de-gongora-presencia-espanola-en-san-anton-2027",
+    poster: "https://img.lavozdeltoro.es/1798446296775-atohchz.webp"
   }
 ];
 const key = (s) => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "")
@@ -49,6 +68,7 @@ export function projectVerifiedPeruJanuary2027(events, todayKey) {
       if (row.country && !["peru", "pe"].includes(key(row.country))) return false;
       const place = key([row.location, row.city, row.plaza, row.venue, row.name, row.title].join(" "));
       if (slug === "patapampa" && /\b(?:aymaraes|apurimac)\b/.test(place)) return false;
+      if (slug === "san-anton") return /\bsan anton\b/.test(place) && !/\b(?:cusco|arequipa|lima|cajamarca|apurimac)\b/.test(place);
       return place.split(" ").includes(slug) || (slug === "velille" && /\bzenon montes montes\b/.test(place));
     })) continue;
     events.push({
@@ -60,7 +80,7 @@ export function projectVerifiedPeruJanuary2027(events, todayKey) {
       sourceLocalDate: date, sourceLocalTime: hour, sourceTimeZone: "America/Lima",
       sourceUrl: article, eventUrl: article, confidence: 95, status: "confirmed",
       sources: [card.publisher ?? sourceName], sourceDetails: [{name: card.publisher ?? sourceName, sourceUrl: article, confidence: 95, fetchedAt: null}],
-      fieldSources: {date: poster, localTime: poster, location: poster, type: poster,
+      fieldSources: {date: poster, ...(hour ? {localTime: poster} : {}), location: poster, type: poster,
         participants: poster, breeding: poster, ...(plaza ? {plaza: poster} : {}),
         ...(cattleCount ? {cattleCount: poster} : {})}
     });
