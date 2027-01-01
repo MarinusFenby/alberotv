@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T22:33:04.664Z",
-  "throughDate": "2026-12-31",
-  "eventCount": 859,
+  "generatedAt": "2027-01-01T11:38:50.752Z",
+  "throughDate": "2027-01-01",
+  "eventCount": 862,
   "events": [
     {
       "id": "cmm-2026-07-25-1245-1",
@@ -36238,6 +36238,131 @@
       },
       "confidence": 100,
       "status": "confirmed"
+    },
+    {
+      "id": "cmm-2026-12-31-0600-1",
+      "date": "2026-12-31",
+      "time": "06:00",
+      "channel": "CMM",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "NUESTRO CAMPO BRAVO (2009)",
+      "title": "NUESTRO CAMPO BRAVO (2009)",
+      "image": null,
+      "eventUrl": "https://www.cmmplay.es/live/469",
+      "sourceUrl": "https://www.cmmplay.es/live/469",
+      "sources": [
+        "CMM"
+      ],
+      "sourceDetails": [
+        {
+          "name": "CMM",
+          "confidence": 98,
+          "sourceUrl": "https://www.cmmplay.es/live/469",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "type": "CMM"
+      },
+      "confidence": 100,
+      "status": "confirmed"
+    },
+    {
+      "id": "cmm-2026-12-31-0620-2",
+      "date": "2026-12-31",
+      "time": "06:20",
+      "channel": "CMM",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "NUESTRO CAMPO BRAVO (2009)",
+      "title": "NUESTRO CAMPO BRAVO (2009)",
+      "image": null,
+      "eventUrl": "https://www.cmmplay.es/live/469",
+      "sourceUrl": "https://www.cmmplay.es/live/469",
+      "sources": [
+        "CMM"
+      ],
+      "sourceDetails": [
+        {
+          "name": "CMM",
+          "confidence": 98,
+          "sourceUrl": "https://www.cmmplay.es/live/469",
+          "fetchedAt": null
+        }
+      ],
+      "fieldSources": {
+        "type": "CMM"
+      },
+      "confidence": 100,
+      "status": "confirmed"
+    },
+    {
+      "id": "mundotoro-0117779961c7b6",
+      "date": "2026-12-31",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "San Miguel de Allende (Guanajuato) México",
+      "type": "Festejo mixto",
+      "contentType": "festejo",
+      "breeding": "Rancho Seco, La Venta de Romero",
+      "participants": [
+        "Guillermo Hermoso de Mendoza",
+        "Diego San Román",
+        "Arturo Gilio jr"
+      ],
+      "name": "San Miguel de Allende (Guanajuato) México",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sources": [
+        "Mundotoro",
+        "Al Toro México"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Mundotoro",
+          "confidence": 86,
+          "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
+          "fetchedAt": "2026-12-31T22:32:43.278Z"
+        },
+        {
+          "name": "Al Toro México",
+          "confidence": 92,
+          "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+          "fetchedAt": "2026-12-31T22:32:45.664Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "https://www.altoromexico.com/?acc=noticiad&id=53254",
+        "localTime": "Al Toro México",
+        "plaza": "https://www.santisticket.com.mx/eventos/tradicional-corrida-de-fin-de-anio-173df",
+        "cattleCount": "https://www.altoromexico.com/?acc=noticiad&id=53254"
+      },
+      "country": "México",
+      "confidence": 97,
+      "status": "confirmed",
+      "sourceLocalDate": "2026-12-31",
+      "sourceLocalTime": "17:00",
+      "sourceTimeZone": "America/Mexico_City",
+      "plaza": "Plaza de Toros Oriente",
+      "cattleCount": 6
     }
   ]
 }
