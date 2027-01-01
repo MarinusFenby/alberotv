@@ -49,6 +49,11 @@ const cards = [
     kinds:["Corrida de toros"], participants:["Israel Téllez","Juan Pedro Herrera"],
     venue:"Plaza de toros artesanal de Pocboc", breeding:"Quiriceo", count:4,
     source:"https://www.peninsulataurina.com/2026/10/pocboc-suma-otra-corrida-sus-fiestas.html"},
+  {ids:["altoromexico-3746c32345d2d7","mundotoro-99682c67ee6a60"],
+    date:"2027-01-06", hour:"18:00", zone:"America/Merida", place:"Pocboc (Campeche) México",
+    kinds:["Corrida de toros"], participants:["André Lagravere El Galo","Lalo de María"],
+    breeding:"Quiriceo", count:4, countOnly:true,
+    source:"https://www.peninsulataurina.com/2026/10/anuncian-corrida-de-postin-en-pocboc.html"},
   {ids:["altoromexico-25220c94a607f9","tepeapulco-2027-01-09-corrida-mixta","mundotoro-50bc29cdd4be37"],
     date:"2027-01-09", hour:"16:00", zone:"America/Mexico_City", place:"Tepeapulco (Hidalgo) México",
     kinds:["Corrida de toros","Festejo mixto","Corrida mixta"],
@@ -130,7 +135,7 @@ export function restoreVerifiedJanuaryAliasCards(events, todayByZone) {
       fields.participants = individuals;
       sources.participants = card.source;
     }
-    if (!row.fieldSources?.plaza && isEmpty(row.plaza) &&
+    if (card.venue && !row.fieldSources?.plaza && isEmpty(row.plaza) &&
         (isEmpty(row.venue) || key(row.venue) === key(card.venue))) {
       fields.plaza = card.venue;
       sources.plaza = card.source;
@@ -150,6 +155,7 @@ export function restoreVerifiedJanuaryAliasCards(events, todayByZone) {
       sources.localTime = card.source;
     }
     if (card.count && row.cattleCount == null && !row.fieldSources?.cattleCount &&
+        (!card.countOnly || (!row.cancelled && !row.postponed)) &&
         (!card.countBreeding || (breeding === key(card.countBreeding) && key(fields.plaza ?? row.plaza) === key(card.venue)))) {
       fields.cattleCount = card.count;
       sources.cattleCount = card.countSource ?? card.source;
