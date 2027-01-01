@@ -56,7 +56,8 @@ test("una página individual sin contenedor reconocible se descarta inmediatamen
   assert.equal(page.requested.includes("body"), false);
 });
 
-test("la página oficial de programación produce los cuatro festejos de septiembre", () => {
+test("la página oficial de programación produce los cuatro festejos de septiembre", (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-09-01T12:00:00Z") });
   const fixture = fs.readFileSync(new URL("./fixtures/lasventas-programacion-septiembre-2026.txt", import.meta.url), "utf8");
   const events = extractEventsFromBlocks([fixture], "https://www.las-ventas.com/actualidad/proximos-festejos-plaza-toros-las-ventas");
   assert.equal(events.length, 4, "una página oficial con programación válida nunca puede producir cero eventos");
@@ -68,7 +69,8 @@ test("la página oficial de programación produce los cuatro festejos de septiem
   ]);
 });
 
-test('programa mixto con fechas sin de no arrastra octubre al 27 de septiembre',()=>{
+test('programa mixto con fechas sin de no arrastra octubre al 27 de septiembre',(t)=>{
+ t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-09-01T12:00:00Z") });
  const fixture=fs.readFileSync(new URL('./fixtures/lasventas-otono-2026.txt',import.meta.url),'utf8');
  const events=extractEventsFromBlocks([fixture],'https://www.las-ventas.com/actualidad/proximos-festejos-plaza-toros-las-ventas');
  assert.equal(events.length,12);
