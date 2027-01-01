@@ -439,3 +439,26 @@ test("El Grullo: únicamente plaza y mixta; Villa Hidalgo: únicamente plaza",()
   assert.equal(restore([{...grulloMX,sourceLocalTime:"16:30"}],mxDay),0);
   assert.equal(restore([villaMX,{...villaMX,id:"duplicado"}],mxDay),0);
 });
+
+test("Pocboc 6/1 completa sólo el recuento anunciado en ambos IDs exactos", () => {
+  const raw = {
+    date:"2027-01-06", sourceLocalDate:"2027-01-06", sourceLocalTime:"18:00", sourceTimeZone:"America/Merida",
+    location:"Pocboc (Campeche) México", country:"México", contentType:"festejo", status:"confirmed",
+    type:"Corrida de toros", participants:["André Lagravere El Galo","Lalo de María"],
+    cattleCount:null, breeding:"Quiriceo", plaza:null, fieldSources:{localTime:"Al Toro México"}
+  };
+  const day = {"America/Merida":"2027-01-01"};
+  for (const id of ["altoromexico-3746c32345d2d7", "mundotoro-99682c67ee6a60"]) {
+    const row = structuredClone({...raw,id});
+    assert.equal(restore([row],day),1);
+    assert.deepEqual(row, {...raw,id,cattleCount:4,fieldSources:{...raw.fieldSources,
+      cattleCount:"https://www.peninsulataurina.com/2026/10/anuncian-corrida-de-postin-en-pocboc.html"}});
+    assert.equal(restore([row],day),0);
+  }
+  const id = "altoromexico-3746c32345d2d7";
+  for (const patch of [{sourceLocalDate:"2027-01-05"},{cattleCount:3},{cancelled:true},
+      {participants:["André Lagravere El Galo","Javier Herrero"]},{breeding:"Otra ganadería"}]) {
+    assert.equal(restore([{...raw,id,...patch}],day),0);
+  }
+  assert.equal(restore([{...raw,id},{...raw,id:"mundotoro-99682c67ee6a60"}],day),0);
+});
