@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2027-01-01T19:29:38.774Z",
+  "generatedAt": "2027-01-02T00:53:23.885Z",
   "degraded": true,
-  "eventCount": 1004,
-  "bullfightingEventCount": 828,
-  "programCount": 176,
+  "eventCount": 1007,
+  "bullfightingEventCount": 829,
+  "programCount": 178,
   "mergeStats": {
-    "historicalCandidates": 1724,
-    "historicalPreserved": 862,
+    "historicalCandidates": 1735,
+    "historicalPreserved": 873,
     "historicalDuplicatesMerged": 862,
     "historicalRetiredCmmProgrammes": 0,
-    "added": 152,
+    "added": 144,
     "merged": 36,
     "skippedUncorroborated": 22,
     "verifiedStartTimesApplied": 0,
@@ -21,21 +21,21 @@
   "sources": {
     "elMuletazo": 2,
     "oneToro": 1,
-    "programasTaurinos": 1,
+    "programasTaurinos": 3,
     "canalSur": 0,
-    "cmm": 9,
+    "cmm": 7,
     "canalExtremadura": 0,
     "mundoToro": 18,
     "lasVentas": 12,
     "vaDeToros": 21,
     "aplausos": 0,
-    "alToroMexico": 45
+    "alToroMexico": 40
   },
   "sourceHealth": {
     "elMuletazo": {
       "label": "El Muletazo",
       "eventCount": 2,
-      "fetchedAt": "2027-01-01T19:29:00.308Z",
+      "fetchedAt": "2027-01-02T00:52:47.511Z",
       "status": "ok",
       "error": null
     },
@@ -45,26 +45,26 @@
       "fetchedAt": "2026-10-25T23:26:11.070Z",
       "status": "stale",
       "error": "No se pudo verificar OneToro en este intento; los datos conservados no son una actualización nueva.",
-      "lastAttemptAt": "2027-01-01T19:29:38.918Z"
+      "lastAttemptAt": "2027-01-02T00:53:23.980Z"
     },
     "programasTaurinos": {
       "label": "Programas taurinos",
-      "eventCount": 1,
-      "fetchedAt": "2027-01-01T19:29:36.486Z",
+      "eventCount": 3,
+      "fetchedAt": "2027-01-02T00:53:22.015Z",
       "status": "ok",
       "error": null
     },
     "canalSur": {
       "label": "Canal Sur",
       "eventCount": 0,
-      "fetchedAt": "2027-01-01T19:29:07.439Z",
+      "fetchedAt": "2027-01-02T00:52:54.554Z",
       "status": "ok",
       "error": null
     },
     "cmm": {
       "label": "CMM",
-      "eventCount": 9,
-      "fetchedAt": "2027-01-01T19:29:07.484Z",
+      "eventCount": 7,
+      "fetchedAt": "2027-01-02T00:52:55.021Z",
       "status": "ok",
       "error": null
     },
@@ -78,7 +78,7 @@
     "mundoToro": {
       "label": "Mundotoro",
       "eventCount": 18,
-      "fetchedAt": "2027-01-01T19:29:17.713Z",
+      "fetchedAt": "2027-01-02T00:53:04.050Z",
       "status": "ok",
       "error": null
     },
@@ -119,8 +119,8 @@
     },
     "alToroMexico": {
       "label": "Al Toro México",
-      "eventCount": 45,
-      "fetchedAt": "2027-01-01T19:29:20.309Z",
+      "eventCount": 40,
+      "fetchedAt": "2027-01-02T00:53:06.581Z",
       "status": "ok",
       "error": null
     }
@@ -37032,7 +37032,7 @@
       "plaza": "Plaza de Toros José González «Carnicerito»"
     },
     {
-      "id": "cmm-2027-01-02-0730-3",
+      "id": "cmm-2027-01-02-0730-1",
       "date": "2027-01-02",
       "time": "07:30",
       "channel": "CMM",
@@ -37067,7 +37067,7 @@
       "status": "confirmed"
     },
     {
-      "id": "cmm-2027-01-02-0800-4",
+      "id": "cmm-2027-01-02-0800-2",
       "date": "2027-01-02",
       "time": "08:00",
       "channel": "CMM",
@@ -37102,7 +37102,7 @@
       "status": "confirmed"
     },
     {
-      "id": "cmm-2027-01-02-1245-5",
+      "id": "cmm-2027-01-02-1245-3",
       "date": "2027-01-02",
       "time": "12:45",
       "channel": "CMM",
@@ -37255,7 +37255,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -37319,7 +37319,7 @@
       "status": "confirmed"
     },
     {
-      "id": "cmm-2027-01-03-0715-6",
+      "id": "cmm-2027-01-03-0715-4",
       "date": "2027-01-03",
       "time": "07:15",
       "channel": "CMM",
@@ -37354,7 +37354,7 @@
       "status": "confirmed"
     },
     {
-      "id": "cmm-2027-01-03-0730-7",
+      "id": "cmm-2027-01-03-0730-5",
       "date": "2027-01-03",
       "time": "07:30",
       "channel": "CMM",
@@ -37389,7 +37389,7 @@
       "status": "confirmed"
     },
     {
-      "id": "cmm-2027-01-03-0800-8",
+      "id": "cmm-2027-01-03-0800-6",
       "date": "2027-01-03",
       "time": "08:00",
       "channel": "CMM",
@@ -37452,7 +37452,7 @@
           "name": "Canal Sur",
           "confidence": 98,
           "sourceUrl": "https://www.canalsur.es/guia-programacion/canal-sur-television-79/",
-          "fetchedAt": "2027-01-01T19:29:36.486Z"
+          "fetchedAt": "2027-01-02T00:53:22.015Z"
         }
       ],
       "fieldSources": {
@@ -37603,7 +37603,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -37696,13 +37696,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2027-01-01T19:29:17.713Z"
+          "fetchedAt": "2027-01-02T00:53:04.050Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -37755,13 +37755,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2027-01-01T19:29:17.713Z"
+          "fetchedAt": "2027-01-02T00:53:04.050Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -37780,7 +37780,54 @@
       "cattleCount": 6
     },
     {
-      "id": "cmm-2027-01-04-0600-9",
+      "id": "toros-para-todos-2027-01-04-0050-andalucia-television",
+      "date": "2027-01-04",
+      "time": "00:50",
+      "channel": "Andalucía Televisión",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Toros para Todos",
+      "title": "Toros para Todos",
+      "image": null,
+      "eventUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "sourceLocalDate": "2027-01-04",
+      "sourceLocalTime": "00:50",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "Andalucía Televisión"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Andalucía Televisión",
+          "confidence": 80,
+          "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+          "fetchedAt": "2027-01-02T00:53:22.015Z"
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Andalucía Televisión",
+        "type": "Andalucía Televisión"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "channels": [
+        "Andalucía Televisión"
+      ],
+      "scheduleSourceUrls": [
+        "https://www.canalsur.es/guia-programacion/andalucia-television-75/"
+      ],
+      "sourceLocalEndDate": "2027-01-04",
+      "sourceLocalEndTime": "01:40"
+    },
+    {
+      "id": "cmm-2027-01-04-0600-7",
       "date": "2027-01-04",
       "time": "06:00",
       "channel": "CMM",
@@ -37856,6 +37903,53 @@
       "sourceLocalEndTime": "11:20"
     },
     {
+      "id": "toros-para-todos-2027-01-04-1330-andalucia-television",
+      "date": "2027-01-04",
+      "time": "13:30",
+      "channel": "Andalucía Televisión",
+      "deferred": false,
+      "televised": true,
+      "televisionUnconfirmed": false,
+      "location": "Televisión",
+      "type": "Programa taurino",
+      "contentType": "programa",
+      "breeding": "",
+      "participants": [],
+      "name": "Toros para Todos",
+      "title": "Toros para Todos",
+      "image": null,
+      "eventUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+      "sourceLocalDate": "2027-01-04",
+      "sourceLocalTime": "13:30",
+      "sourceTimeZone": "Europe/Madrid",
+      "sources": [
+        "Andalucía Televisión"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Andalucía Televisión",
+          "confidence": 80,
+          "sourceUrl": "https://www.canalsur.es/guia-programacion/andalucia-television-75/",
+          "fetchedAt": "2027-01-02T00:53:22.015Z"
+        }
+      ],
+      "fieldSources": {
+        "localTime": "Andalucía Televisión",
+        "type": "Andalucía Televisión"
+      },
+      "confidence": 94,
+      "status": "confirmed",
+      "channels": [
+        "Andalucía Televisión"
+      ],
+      "scheduleSourceUrls": [
+        "https://www.canalsur.es/guia-programacion/andalucia-television-75/"
+      ],
+      "sourceLocalEndDate": "2027-01-04",
+      "sourceLocalEndTime": "14:15"
+    },
+    {
       "id": "mundotoro-c9d1bd0acac283",
       "date": "2027-01-04",
       "time": null,
@@ -37886,7 +37980,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2027-01-01T19:29:17.713Z"
+          "fetchedAt": "2027-01-02T00:53:04.050Z"
         }
       ],
       "fieldSources": {
@@ -37895,6 +37989,52 @@
       "country": "Colombia",
       "confidence": 89,
       "status": "probable"
+    },
+    {
+      "id": "altoromexico-3aea263601dec5",
+      "date": "2027-01-04",
+      "time": null,
+      "channel": "Sin TV",
+      "deferred": false,
+      "televised": false,
+      "televisionUnconfirmed": false,
+      "location": "Yuriria (Guanajuato) México",
+      "type": "Corrida de toros",
+      "contentType": "festejo",
+      "breeding": "José Garfias",
+      "participants": [
+        "Israel Téllez",
+        "Arturo Saldívar",
+        "Eduardo Neyra"
+      ],
+      "name": "Yuriria (Guanajuato) México",
+      "title": null,
+      "image": null,
+      "eventUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+      "sourceLocalDate": "2027-01-04",
+      "sourceLocalTime": "16:30",
+      "sourceTimeZone": "America/Mexico_City",
+      "cattleCount": 6,
+      "sourceDescription": "Corrida de feria",
+      "sources": [
+        "Al Toro México"
+      ],
+      "sourceDetails": [
+        {
+          "name": "Al Toro México",
+          "confidence": 92,
+          "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
+        }
+      ],
+      "fieldSources": {
+        "type": "Al Toro México",
+        "localTime": "Al Toro México"
+      },
+      "country": "México",
+      "confidence": 95,
+      "status": "confirmed"
     },
     {
       "id": "mundotoro-1dae410034bcf3",
@@ -37926,7 +38066,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2027-01-01T19:29:17.713Z"
+          "fetchedAt": "2027-01-02T00:53:04.050Z"
         }
       ],
       "fieldSources": {
@@ -37966,13 +38106,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2027-01-01T19:29:17.713Z"
+          "fetchedAt": "2027-01-02T00:53:04.050Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38020,7 +38160,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2027-01-01T19:29:17.713Z"
+          "fetchedAt": "2027-01-02T00:53:04.050Z"
         }
       ],
       "fieldSources": {
@@ -38060,13 +38200,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2027-01-01T19:29:17.713Z"
+          "fetchedAt": "2027-01-02T00:53:04.050Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38112,7 +38252,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2027-01-01T19:29:17.713Z"
+          "fetchedAt": "2027-01-02T00:53:04.050Z"
         }
       ],
       "fieldSources": {
@@ -38160,7 +38300,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38204,7 +38344,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2027-01-01T19:29:17.713Z"
+          "fetchedAt": "2027-01-02T00:53:04.050Z"
         }
       ],
       "fieldSources": {
@@ -38245,13 +38385,13 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2027-01-01T19:29:17.713Z"
+          "fetchedAt": "2027-01-02T00:53:04.050Z"
         },
         {
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38299,7 +38439,7 @@
           "name": "Mundotoro",
           "confidence": 86,
           "sourceUrl": "https://www.mundotoro.com/carteles-taurinos",
-          "fetchedAt": "2027-01-01T19:29:17.713Z"
+          "fetchedAt": "2027-01-02T00:53:04.050Z"
         }
       ],
       "fieldSources": {
@@ -38344,7 +38484,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38392,7 +38532,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38441,7 +38581,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38488,7 +38628,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38536,7 +38676,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38584,7 +38724,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38632,7 +38772,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38674,7 +38814,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38723,7 +38863,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38871,7 +39011,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -38919,7 +39059,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39053,7 +39193,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39098,7 +39238,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39248,7 +39388,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39297,7 +39437,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39344,7 +39484,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39392,7 +39532,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39441,7 +39581,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39489,7 +39629,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39537,7 +39677,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39585,7 +39725,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39633,7 +39773,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39681,7 +39821,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39729,7 +39869,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39777,7 +39917,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39825,7 +39965,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39874,7 +40014,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -39922,7 +40062,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -40064,7 +40204,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -40162,7 +40302,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
@@ -41580,7 +41720,7 @@
           "name": "Al Toro México",
           "confidence": 92,
           "sourceUrl": "https://www.altoromexico.com/index.php?acc=carteleria",
-          "fetchedAt": "2027-01-01T19:29:20.309Z"
+          "fetchedAt": "2027-01-02T00:53:06.581Z"
         }
       ],
       "fieldSources": {
